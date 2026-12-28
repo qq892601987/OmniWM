@@ -76,7 +76,7 @@ private let sponsors: [Sponsor] = [
         githubUsername: nil,
         imageName: nil,
         imageExtension: nil,
-        creditMessage: "Contact Barut for public credit"
+        creditMessage: String(ui: "Contact Barut for public credit")
     )
 ]
 

@@ -221,7 +221,7 @@ extension OverviewLayerRenderer {
         let isEmpty = state.searchQuery.isEmpty
         let isCompact = layout.searchBarFrame.width < OverviewLayoutMetrics.searchBarMinimumWidth
         let status = isCompact
-            ? (!isEmpty && layout.searchResultCount == 0 ? "No matches" : "")
+            ? (!isEmpty && layout.searchResultCount == 0 ? String(ui: "No matches") : "")
             : layout.searchFeedback(query: state.searchQuery)
         let field = SearchFieldLayout(
             frame: layout.searchBarFrame, scale: OverviewLayoutCalculator.clampedScale(layout.scale),

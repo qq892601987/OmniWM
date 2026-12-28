@@ -11,7 +11,7 @@ extension ShellSettingsPreview {
         request: Request
     ) async throws -> CGImage {
         guard !images.isEmpty else {
-            throw ShellScriptFailure(kind: .runtime, message: "Add a widget to preview the bar.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "Add a widget to preview the bar."))
         }
         let vertical = request.style.vertical
         let sizes = images.map { vertical ? $0.size.height : $0.size.width }
@@ -31,7 +31,10 @@ extension ShellSettingsPreview {
                   space: space,
                   bitmapInfo: CGBitmapInfo(alpha: .premultipliedLast)
               )
-        else { throw ShellScriptFailure(kind: .memory, message: "The bar preview image could not be created.") }
+        else { throw ShellScriptFailure(
+            kind: .memory,
+            message: String(ui: "The bar preview image could not be created.")
+        ) }
         context.scaleBy(x: scale, y: scale)
         drawBackground(in: context, size: size, thickness: thickness, request: request)
         try await drawShader(in: context, size: size, scale: scale, request: request)
@@ -39,7 +42,7 @@ extension ShellSettingsPreview {
         let spans = spans(of: images, sizes: sizes, length: length, zones: geometry.zones, request: request)
         drawWidgets(images, in: context, size: size, spans: spans, request: request)
         guard let image = context.makeImage() else {
-            throw ShellScriptFailure(kind: .memory, message: "The bar preview could not be rendered.")
+            throw ShellScriptFailure(kind: .memory, message: String(ui: "The bar preview could not be rendered."))
         }
         return image
     }
@@ -150,7 +153,10 @@ extension ShellSettingsPreview {
             })
             await ShellSettingsPreviewRaster.wait(for: [program], in: resources.shaders)
             guard let pipeline = program.pipeline else {
-                throw ShellScriptFailure(kind: .runtime, message: program.failure ?? "The bar shader is unavailable.")
+                throw ShellScriptFailure(
+                    kind: .runtime,
+                    message: program.failure ?? String(ui: "The bar shader is unavailable.")
+                )
             }
             let background = try await ShellSettingsPreviewShader.shared.render(
                 pipeline: pipeline, input: .init(

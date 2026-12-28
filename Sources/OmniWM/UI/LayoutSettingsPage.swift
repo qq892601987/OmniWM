@@ -14,7 +14,7 @@ struct LayoutSettingsPage: View {
 
     var body: some View {
         SettingsTabs(selection: selection, tabs: [
-            ("Spacing", "spacing"), ("Niri", "niri"), ("Dwindle", "dwindle")
+            (String(ui: "Spacing"), "spacing"), ("Niri", "niri"), ("Dwindle", "dwindle")
         ]) { tab in
             switch tab {
             case "niri": NiriSettingsTab(settings: settings, controller: controller)

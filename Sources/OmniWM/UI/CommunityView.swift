@@ -33,23 +33,25 @@ struct CommunityView: View {
         .sheet(isPresented: $addingRepository) { CommunityGitHubForm(catalog: catalog) }
         .sheet(item: $catalog.confirmingInstall) { listing in
             CommunityConfirmation(
-                title: "Install \(listing.title)?", listing: listing,
-                lines: listing.capabilityLines, intro: "It can:",
-                note: nil, programs: catalog.programs(confirming: listing), action: "Install"
+                title: String(ui: "Install \(listing.title)?"), listing: listing,
+                lines: listing.capabilityLines, intro: String(ui: "It can:"),
+                note: nil, programs: catalog.programs(confirming: listing), action: String(ui: "Install")
             ) { confirmed in
                 if confirmed { Task { await catalog.install(listing) } } else { catalog.cancelConfirmation() }
             }
         }
         .sheet(item: $catalog.pendingUpdate) { pending in
             CommunityConfirmation(
-                title: "Update \(pending.listing.title)\(pending.listing.version.map { " to \($0)" } ?? "")?",
+                title: String(
+                    ui: "Update \(pending.listing.title)\(pending.listing.version.map { String(ui: " to \($0)") } ?? "")?"
+                ),
                 listing: pending.listing, lines: pending.addedCapabilities,
-                intro: "This version can also:",
+                intro: String(ui: "This version can also:"),
                 note: pending.editedLocally
-                    ? "You changed its files. Your copy is kept as a backup." : nil,
+                    ? String(ui: "You changed its files. Your copy is kept as a backup.") : nil,
                 hosts: pending.addedHosts,
                 programs: pending.programs,
-                action: "Update"
+                action: String(ui: "Update")
             ) { confirmed in
                 if confirmed {
                     Task { await catalog.update(pending.listing, confirmedEdits: pending.editedLocally) }
@@ -65,9 +67,10 @@ struct CommunityView: View {
         }
         .sheet(item: $catalog.confirmingReplace) { listing in
             CommunityConfirmation(
-                title: "Replace your copy of \(listing.title)?", listing: listing,
-                lines: listing.capabilityLines, intro: "It can:",
-                note: replacementNote(for: listing), programs: catalog.programs(confirming: listing), action: "Replace"
+                title: String(ui: "Replace your copy of \(listing.title)?"), listing: listing,
+                lines: listing.capabilityLines, intro: String(ui: "It can:"),
+                note: replacementNote(for: listing), programs: catalog.programs(confirming: listing),
+                action: String(ui: "Replace")
             ) { confirmed in
                 if confirmed { Task { await catalog.replace(listing) } } else { catalog.cancelConfirmation() }
             }
@@ -126,9 +129,9 @@ struct CommunityView: View {
                 symbol: critical ? "exclamationmark.octagon.fill" : "exclamationmark.triangle.fill",
                 tint: critical ? .red : .orange,
                 text: removed.count == 1
-                    ? "1 installed package was removed from the catalog."
-                    : "\(removed.count) installed packages were removed from the catalog.",
-                actionTitle: "Show",
+                    ? String(ui: "1 installed package was removed from the catalog.")
+                    : String(ui: "\(removed.count) installed packages were removed from the catalog."),
+                actionTitle: String(ui: "Show"),
                 action: { catalog.showRemoved() }
             )
         }
@@ -145,7 +148,7 @@ struct CommunityView: View {
                     symbol: "exclamationmark.triangle", tint: .orange,
                     text: Self.warningText(warnings, showingAll: showsAllWarnings),
                     actionTitle: warnings.count > Self
-                        .shownWarnings ? (showsAllWarnings ? "Show Less" : "Show All") : nil,
+                        .shownWarnings ? (showsAllWarnings ? String(ui: "Show Less") : String(ui: "Show All")) : nil,
                     action: { showsAllWarnings.toggle() }
                 )
             }
@@ -195,9 +198,9 @@ struct CommunityView: View {
 
     private func replacementNote(for listing: CommunityListing) -> String {
         guard case let .otherCopy(from?) = catalog.status(of: listing) else {
-            return "Your current copy moves to the .backups folder in your shell folder."
+            return String(ui: "Your current copy moves to the .backups folder in your shell folder.")
         }
-        return "Your current copy, from \(from), moves to the .backups folder in your shell folder."
+        return String(ui: "Your current copy, from \(from), moves to the .backups folder in your shell folder.")
     }
 
     private var showsListings: Bool {
@@ -207,9 +210,11 @@ struct CommunityView: View {
     private var deferredText: String? {
         let deferred = catalog.deferredSources
         guard let until = deferred.map(\.until).max() else { return nil }
-        let sources = deferred.count == 1 ? "\(deferred[0].repository) wasn't" : "\(deferred.count) sources weren't"
+        let sources = deferred
+            .count == 1 ? String(ui: "\(deferred[0].repository) wasn't") :
+            String(ui: "\(deferred.count) sources weren't")
         let time = until.formatted(date: .omitted, time: .shortened)
-        return "GitHub is limiting requests, so \(sources) checked. Try again after \(time)."
+        return String(ui: "GitHub is limiting requests, so \(sources) checked. Try again after \(time).")
     }
 
     private static let shownWarnings = 3
@@ -217,7 +222,7 @@ struct CommunityView: View {
     private static func warningText(_ warnings: [String], showingAll: Bool) -> String {
         guard !showingAll, warnings.count > shownWarnings else { return warnings.joined(separator: "\n") }
         let shown = warnings.prefix(shownWarnings).joined(separator: "\n")
-        return "\(shown)\nand \(warnings.count - shownWarnings) more"
+        return String(ui: "\(shown)\nand \(warnings.count - shownWarnings) more")
     }
 }
 
@@ -273,9 +278,9 @@ private struct CommunityConfirmation: View {
 
     private static func label(_ principal: ShellWidgetPrincipal) -> String {
         switch principal.role {
-        case .root: "\(principal.name) (style)"
-        case .bar: "\(principal.name) (bar)"
-        case .component: "\(principal.name) (widget)"
+        case .root: String(ui: "\(principal.name) (style)")
+        case .bar: String(ui: "\(principal.name) (bar)")
+        case .component: String(ui: "\(principal.name) (widget)")
         }
     }
 }

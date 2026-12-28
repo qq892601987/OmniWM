@@ -49,6 +49,6 @@ struct SettingsView: View {
                 catch { refreshError = error.localizedDescription }
             }
         }
-        .shellSettingsError($refreshError, title: "Unable to Refresh Shell Settings")
+        .shellSettingsError($refreshError, title: String(ui: "Unable to Refresh Shell Settings"))
     }
 }

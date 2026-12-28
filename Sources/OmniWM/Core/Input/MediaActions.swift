@@ -8,12 +8,12 @@ import OmniWMIPC
 extension IPCMediaCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .volumeUp: "Volume Up"
-        case .volumeDown: "Volume Down"
-        case .volumeMute: "Mute or Unmute Volume"
-        case .playPause: "Play or Pause Media"
-        case .next: "Next Track"
-        case .previous: "Previous Track"
+        case .volumeUp: String(ui: "Volume Up")
+        case .volumeDown: String(ui: "Volume Down")
+        case .volumeMute: String(ui: "Mute or Unmute Volume")
+        case .playPause: String(ui: "Play or Pause Media")
+        case .next: String(ui: "Next Track")
+        case .previous: String(ui: "Previous Track")
         }
     }
 

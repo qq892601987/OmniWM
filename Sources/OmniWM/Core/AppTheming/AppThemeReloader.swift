@@ -24,7 +24,7 @@ struct AppThemeReloader: Sendable {
         guard !apps.isEmpty else {
             return AppThemeReloadOutcome(
                 succeeded: true,
-                message: "Ghostty isn’t running; it uses the new theme when it opens"
+                message: String(ui: "Ghostty isn’t running; it uses the new theme when it opens")
             )
         }
         var problems: [String] = []
@@ -32,19 +32,21 @@ struct AppThemeReloader: Sendable {
             guard app.reloadsOnSignal else {
                 problems.append(
                     app.version.map {
-                        "Ghostty \($0) doesn’t reload on a signal; update it, or reload its config with ⌘⇧,"
+                        String(ui: "Ghostty \($0) doesn’t reload on a signal; update it, or reload its config with ⌘⇧,")
                     } ??
-                        "OmniWM can’t tell which Ghostty version is running, so it didn’t signal it; reload its config with ⌘⇧,"
+                        String(
+                            ui: "OmniWM can’t tell which Ghostty version is running, so it didn’t signal it; reload its config with ⌘⇧,"
+                        )
                 )
                 continue
             }
             let error = environment.signal(app.process, SIGUSR2)
             if error != 0, error != ESRCH {
-                problems.append(failure("Ghostty didn’t reload", error: error).message)
+                problems.append(failure(String(ui: "Ghostty didn’t reload"), error: error).message)
             }
         }
         return problems.isEmpty
-            ? AppThemeReloadOutcome(succeeded: true, message: "Reloaded Ghostty")
+            ? AppThemeReloadOutcome(succeeded: true, message: String(ui: "Reloaded Ghostty"))
             : AppThemeReloadOutcome(succeeded: false, message: problems.joined(separator: " · "))
     }
 
@@ -53,17 +55,17 @@ struct AppThemeReloader: Sendable {
         case .notRunning:
             AppThemeReloadOutcome(
                 succeeded: true,
-                message: "kitty isn’t running; it uses the new theme when it opens"
+                message: String(ui: "kitty isn’t running; it uses the new theme when it opens")
             )
         case .signalled:
             AppThemeReloadOutcome(
                 succeeded: true,
                 message: newFiles
-                    ? "Reloaded kitty; kitty 0.49 or older uses new theme files after a restart"
-                    : "Reloaded kitty"
+                    ? String(ui: "Reloaded kitty; kitty 0.49 or older uses new theme files after a restart")
+                    : String(ui: "Reloaded kitty")
             )
         case let .failed(error):
-            failure("kitty didn’t reload", error: error)
+            failure(String(ui: "kitty didn’t reload"), error: error)
         }
     }
 
@@ -72,12 +74,12 @@ struct AppThemeReloader: Sendable {
         case .notRunning:
             AppThemeReloadOutcome(
                 succeeded: true,
-                message: "Neovim isn’t running; it loads the new colors when it starts"
+                message: String(ui: "Neovim isn’t running; it loads the new colors when it starts")
             )
         case .signalled:
-            AppThemeReloadOutcome(succeeded: true, message: "Reloaded Neovim")
+            AppThemeReloadOutcome(succeeded: true, message: String(ui: "Reloaded Neovim"))
         case let .failed(error):
-            failure("Neovim didn’t reload", error: error)
+            failure(String(ui: "Neovim didn’t reload"), error: error)
         }
     }
 

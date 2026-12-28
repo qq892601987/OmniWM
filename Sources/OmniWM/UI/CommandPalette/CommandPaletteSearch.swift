@@ -14,8 +14,14 @@ enum CommandPaletteSearch {
         let recency: Int
     }
 
-    private static let unassignedShortcut = "Unassigned"
-    private static let noShortcut = "No shortcut"
+    private static var unassignedShortcut: String {
+        String(ui: "Unassigned")
+    }
+
+    private static var noShortcut: String {
+        String(ui: "No shortcut")
+    }
+
     private static let hiddenSearchTerms = ActionCatalog.uniqueTerms([
         "hidden".lowercased(),
         "hidden"
@@ -348,7 +354,7 @@ extension CommandPaletteSearch {
                 id: entry.token,
                 handle: handle,
                 title: presentation.title ?? "",
-                appName: presentation.name ?? "Unknown",
+                appName: presentation.name ?? String(ui: "Unknown"),
                 workspaceName: workspaceName,
                 isAppHidden: wmController.workspaceManager.isAppHidden(pid: entry.pid),
                 markNames: wmController.windowMarkRegistry.names(for: entry.token),

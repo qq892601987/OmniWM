@@ -102,8 +102,12 @@ struct CommunityDetail: View {
         case .installed:
             installedActions
         case let .otherCopy(from):
-            Text(from.map { "A copy from \($0) is installed." } ?? "Your own copy with this name is installed.")
-                .foregroundStyle(.secondary)
+            Text(
+                from
+                    .map { String(ui: "A copy from \($0) is installed.") } ??
+                    String(ui: "Your own copy with this name is installed.")
+            )
+            .foregroundStyle(.secondary)
             if catalog.canReplace(listing) {
                 Button("Replace…") { Task { await catalog.requestReplace(listing) } }
             }
@@ -126,7 +130,7 @@ struct CommunityDetail: View {
 
     private func updateActions(from installed: String) -> some View {
         HStack(spacing: 8) {
-            Button(listing.version.map { "Update from \(installed) to \($0)" } ?? "Update") {
+            Button(listing.version.map { String(ui: "Update from \(installed) to \($0)") } ?? String(ui: "Update")) {
                 Task { await catalog.requestUpdate(listing) }
             }
             .buttonStyle(.borderedProminent)
@@ -154,7 +158,7 @@ struct CommunityDetail: View {
 
     private func open(_ listing: CommunityListing) async {
         guard await catalog.openApp?(listing.name) == true else {
-            catalog.notice = "\(listing.name) couldn't open. Check that its files load."
+            catalog.notice = String(ui: "\(listing.name) couldn't open. Check that its files load.")
             return
         }
     }
@@ -198,17 +202,17 @@ private struct CommunityPreviews: View {
 
 extension CommunityListing {
     var subtitle: String {
-        [kind.title, category?.rawValue, author, stars.map { "\($0) stars" }, origin]
+        [kind.title, category?.rawValue, author, stars.map { String(ui: "\($0) stars") }, origin]
             .compactMap(\.self)
             .joined(separator: " · ")
     }
 
     var versionLine: String {
         [
-            version.map { "Version \($0)" },
+            version.map { String(ui: "Version \($0)") },
             license,
-            firstListedAt.map { "listed \($0.formatted(date: .abbreviated, time: .omitted))" },
-            lastPublishedAt.map { "updated \($0.formatted(date: .abbreviated, time: .omitted))" }
+            firstListedAt.map { String(ui: "listed \($0.formatted(date: .abbreviated, time: .omitted))") },
+            lastPublishedAt.map { String(ui: "updated \($0.formatted(date: .abbreviated, time: .omitted))") }
         ]
         .compactMap(\.self)
         .joined(separator: " · ")
@@ -217,7 +221,7 @@ extension CommunityListing {
     private var origin: String? {
         switch self {
         case .catalog: nil
-        default: isOfficial ? "Official" : repositoryName
+        default: isOfficial ? String(ui: "Official") : repositoryName
         }
     }
 }
@@ -225,11 +229,11 @@ extension CommunityListing {
 extension CatalogKind {
     var title: String {
         switch self {
-        case .style: "Style"
-        case .widget: "Widget"
-        case .palette: "Palette"
-        case .app: "App"
-        case .flex: "OmniFlex Recipe"
+        case .style: String(ui: "Style")
+        case .widget: String(ui: "Widget")
+        case .palette: String(ui: "Palette")
+        case .app: String(ui: "App")
+        case .flex: String(ui: "OmniFlex Recipe")
         }
     }
 }

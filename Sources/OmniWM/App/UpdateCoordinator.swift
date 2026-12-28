@@ -186,7 +186,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
             alert.alertStyle = .informational
             alert.messageText = title
             alert.informativeText = message
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: String(ui: "OK"))
             NSApplication.shared.activate(ignoringOtherApps: true)
             _ = alert.runModal()
         },
@@ -248,8 +248,8 @@ final class UpdateCoordinator: AppUpdateCoordinating {
         else {
             if source == .manual {
                 infoAlertPresenter(
-                    "Could Not Check for Updates",
-                    "OmniWM could not determine its current version."
+                    String(ui: "Could Not Check for Updates"),
+                    String(ui: "OmniWM could not determine its current version.")
                 )
             }
             return
@@ -273,7 +273,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
             }
 
             infoAlertPresenter(
-                "Could Not Check for Updates",
+                String(ui: "Could Not Check for Updates"),
                 error.localizedDescription
             )
         }
@@ -288,8 +288,8 @@ final class UpdateCoordinator: AppUpdateCoordinating {
             knownAvailableRelease = nil
             if source == .manual {
                 infoAlertPresenter(
-                    "You're Up to Date",
-                    "OmniWM \(currentVersion) is already the latest available release."
+                    String(ui: "You're Up to Date"),
+                    String(ui: "OmniWM \(currentVersion) is already the latest available release.")
                 )
             }
             return
@@ -307,10 +307,10 @@ final class UpdateCoordinator: AppUpdateCoordinating {
     }
 
     private func showUpdatePopup(for release: GitHubRelease) {
-        let currentVersion = currentVersionProvider() ?? "Unknown"
+        let currentVersion = currentVersionProvider() ?? String(ui: "Unknown")
         let publishedDateText = release.publishedAt.map(Self.formattedDate)
         let releaseNotes = release.body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? "No release notes were provided for this release."
+            ? String(ui: "No release notes were provided for this release.")
             : release.body
 
         var installUpdate: (() -> Void)?
@@ -365,8 +365,8 @@ final class UpdateCoordinator: AppUpdateCoordinating {
                 guard !Task.isCancelled else { return }
                 windowController.close(markingActionHandled: true)
                 let title = installer.isInstalled(release)
-                    ? "Could Not Relaunch OmniWM"
-                    : "Could Not Install Update"
+                    ? String(ui: "Could Not Relaunch OmniWM")
+                    : String(ui: "Could Not Install Update")
                 infoAlertPresenter(title, error.localizedDescription)
             }
         }
@@ -438,11 +438,11 @@ enum UpdateCoordinatorError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidTag:
-            return "GitHub returned an update tag OmniWM could not parse."
+            return String(ui: "GitHub returned an update tag OmniWM could not parse.")
         case .invalidResponse:
-            return "GitHub returned an invalid response."
+            return String(ui: "GitHub returned an invalid response.")
         case let .badStatus(statusCode):
-            return "GitHub returned HTTP \(statusCode) while checking for updates."
+            return String(ui: "GitHub returned HTTP \(statusCode) while checking for updates.")
         }
     }
 }

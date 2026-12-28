@@ -63,9 +63,9 @@ struct AppThemingCustomSection: View {
 
     private func reloadText(_ custom: SettingsExport.AppTheming.Custom) -> String {
         switch custom.reload {
-        case .none: "Writes the file only"
-        case .ghostty: "Then reloads Ghostty"
-        case .kitty: "Then reloads kitty"
+        case .none: String(ui: "Writes the file only")
+        case .ghostty: String(ui: "Then reloads Ghostty")
+        case .kitty: String(ui: "Then reloads kitty")
         }
     }
 

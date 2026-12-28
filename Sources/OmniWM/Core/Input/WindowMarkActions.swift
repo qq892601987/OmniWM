@@ -6,8 +6,8 @@ import Foundation
 extension WindowMarkHotkeyAction {
     func actionDisplayName() -> String {
         switch self {
-        case .set: "Set Mark on Focused Window"
-        case .remove: "Remove Mark from Focused Window"
+        case .set: String(ui: "Set Mark on Focused Window")
+        case .remove: String(ui: "Remove Mark from Focused Window")
         }
     }
 }

@@ -20,7 +20,7 @@ actor WiFiSettingsJoiner {
 
     @MainActor
     static func join(_ network: ShellWiFiNetwork) async -> String? {
-        let failure = "Join this network in Wi-Fi Settings"
+        let failure = String(ui: "Join this network in Wi-Fi Settings")
         guard let url = ShellSettingsPane.wifi.url, NSWorkspace.shared.open(url) else { return failure }
         guard AccessibilityAccess.isGranted,
               let bytes = ShellWiFiNetwork.ssidData(id: network.id),

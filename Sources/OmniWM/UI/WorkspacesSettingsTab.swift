@@ -25,14 +25,14 @@ enum WorkspaceConfigurationDeletePolicy {
         workspaceManager: WorkspaceManager
     ) -> String {
         if settings.workspaces.configurations.count <= 1 {
-            return "OmniWM requires at least one configured workspace"
+            return String(ui: "OmniWM requires at least one configured workspace")
         }
         guard let workspaceId = workspaceManager.workspaceId(named: config.name) else {
-            return "Delete workspace"
+            return String(ui: "Delete workspace")
         }
         return workspaceManager.entries(in: workspaceId).isEmpty
-            ? "Delete workspace"
-            : "Move or close all windows in this workspace before deleting it"
+            ? String(ui: "Delete workspace")
+            : String(ui: "Move or close all windows in this workspace before deleting it")
     }
 
     static func assignedRuleCount(_ config: WorkspaceConfiguration, in rules: [AppRule]) -> Int {
@@ -49,9 +49,14 @@ enum WorkspaceConfigurationAddPolicy {
         WorkspaceIDPolicy.lowestUnusedRawID(in: configurations.map(\.name))
     }
 
-    static let addButtonHelp = "Add the lowest unused workspace ID"
+    static var addButtonHelp: String {
+        String(ui: "Add the lowest unused workspace ID")
+    }
+
     static let footerText =
-        "Workspace IDs use positive numeric slots. Display Name stays editable. Workspaces 10+ start with unassigned direct hotkeys; add them here or through IPC/CLI."
+        String(
+            ui: "Workspace IDs use positive numeric slots. Display Name stays editable. Workspaces 10+ start with unassigned direct hotkeys; add them here or through IPC/CLI."
+        )
 }
 
 struct WorkspacesSettingsTab: View {
@@ -233,12 +238,14 @@ struct WorkspacesSettingsTab: View {
     private func deleteConfirmationMessage(for config: WorkspaceConfiguration) -> String {
         let matchingRuleCount = WorkspaceConfigurationDeletePolicy.assignedRuleCount(config, in: settings.appRules)
         guard matchingRuleCount > 0 else {
-            return "Delete workspace \(config.effectiveDisplayName)?"
+            return String(ui: "Delete workspace \(config.effectiveDisplayName)?")
         }
         let ruleText = matchingRuleCount == 1
-            ? "1 app rule"
-            : "\(matchingRuleCount) app rules"
-        return "Delete workspace \(config.effectiveDisplayName)? This also clears workspace assignments from \(ruleText)."
+            ? String(ui: "1 app rule")
+            : String(ui: "\(matchingRuleCount) app rules")
+        return String(
+            ui: "Delete workspace \(config.effectiveDisplayName)? This also clears workspace assignments from \(ruleText)."
+        )
     }
 
     private func canDeleteConfiguration(_ config: WorkspaceConfiguration) -> Bool {
@@ -361,7 +368,7 @@ struct WorkspaceHomeSelection {
 
     func displayName(labels: [Monitor.ID: MonitorDisplayLabel]) -> String {
         guard case let .specificDisplay(output) = assignment else { return assignment.displayName }
-        guard let monitor else { return "\(output.name) (Disconnected)" }
+        guard let monitor else { return String(ui: "\(output.name) (Disconnected)") }
         return labels[monitor.id]?.numberedName ?? monitor.name
     }
 

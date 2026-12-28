@@ -72,7 +72,7 @@ struct ShellDrawerInspector: View {
                 let depth = editor.pending(editor.drawerTarget(drawer.id, key: "reach"), as: Double.self)
                     ?? Double(drawer.reach)
                 SettingsSliderRow(
-                    label: "Hover Area Depth",
+                    label: String(ui: "Hover Area Depth"),
                     value: Binding(get: { depth }, set: {
                         editor.setDrawer(drawer.id, key: "reach", value: $0, continuous: true)
                     }),
@@ -84,7 +84,7 @@ struct ShellDrawerInspector: View {
                 ))
                 if let width = drawer.width {
                     SettingsNumberStepperRow(
-                        label: "Length",
+                        label: String(ui: "Length"),
                         value: Binding(get: { Double(width) }, set: {
                             guard $0.isFinite, $0 >= 1 else { return }
                             editor.setDrawer(drawer.id, key: "width", value: $0)

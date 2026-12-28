@@ -7,7 +7,9 @@ import OmniWMExternalClaims
 @MainActor
 enum ClaimProviderIdentity {
     static let missingStatus =
-        "External Claims is off in this copy. Run OmniWM.app so tools such as Agent Screen can recognize it."
+        String(
+            ui: "External Claims is off in this copy. Run OmniWM.app so tools such as Agent Screen can recognize it."
+        )
     static let isCurrentProcessRecognized = isRecognized(NSRunningApplication.current.bundleIdentifier)
 
     static func isRecognized(_ bundleIdentifier: String?) -> Bool {
@@ -28,7 +30,8 @@ extension ServiceLifecycleManager {
             let result = await Self.removeStaleClaimAdvertisement()
             guard let self else { return }
             if case let .failed(code) = result {
-                controller?.externalClaimsStatus = "Could not clear stale External Claims data (error \(code))."
+                controller?
+                    .externalClaimsStatus = String(ui: "Could not clear stale External Claims data (error \(code)).")
             }
             await reconcileExternalClaims()
         }
@@ -70,13 +73,13 @@ extension ServiceLifecycleManager {
         defer { claimsTransition = nil }
         while let controller, needsClaimsTransition() {
             if let active = externalClaims {
-                controller.externalClaimsStatus = "Returning displays and windows…"
+                controller.externalClaimsStatus = String(ui: "Returning displays and windows…")
                 await active.stop()
                 externalClaims = nil
                 controller.externalClaimsStatus = nil
             } else {
                 let runtime = ExternalClaims(controller: controller)
-                controller.externalClaimsStatus = "Preparing External Claims…"
+                controller.externalClaimsStatus = String(ui: "Preparing External Claims…")
                 do {
                     try await runtime.start(root: URL(fileURLWithPath: ClaimPaths.live.root))
                     externalClaims = runtime
@@ -95,10 +98,10 @@ extension ServiceLifecycleManager {
     }
 
     private static func activationFailure(_ error: Error) -> String {
-        if error is ClaimSessionError { return "Another OmniWM instance is providing External Claims." }
+        if error is ClaimSessionError { return String(ui: "Another OmniWM instance is providing External Claims.") }
         if let failure = error as? ClaimFileError {
-            return "External Claims could not \(failure.operation) \(failure.path) (error \(failure.code))."
+            return String(ui: "External Claims could not \(failure.operation) \(failure.path) (error \(failure.code)).")
         }
-        return "External Claims could not start. Toggle off and on to try again."
+        return String(ui: "External Claims could not start. Toggle off and on to try again.")
     }
 }

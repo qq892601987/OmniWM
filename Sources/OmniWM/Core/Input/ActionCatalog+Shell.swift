@@ -5,11 +5,11 @@ import Foundation
 
 extension ActionCatalog {
     static var shellAppExampleTitle: String {
-        "Open OmniShell Example"
+        String(ui: "Open OmniShell Example")
     }
 
     static var shellAppNewWindowExampleTitle: String {
-        "New OmniShell Example Window"
+        String(ui: "New OmniShell Example Window")
     }
 
     static let shellTogglePrefix = "toggleShellWidget."
@@ -34,8 +34,8 @@ extension ActionCatalog {
         }
         let name = title ?? appID
         let resource = newWindow
-            ? "New \(name) Window"
-            : "Open \(name)"
+            ? String(ui: "New \(name) Window")
+            : String(ui: "Open \(name)")
         return action(
             id: (newWindow ? shellAppNewWindowPrefix : shellAppOpenPrefix) + appID,
             command: newWindow ? .shellAppNewWindow(appID) : .shellAppOpen(appID),

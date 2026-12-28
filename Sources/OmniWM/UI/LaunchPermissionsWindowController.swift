@@ -22,9 +22,9 @@ enum LaunchPermissionKind: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .accessibility: "Accessibility"
-        case .inputMonitoring: "Input Monitoring"
-        case .screenRecording: "Screen Recording"
+        case .accessibility: String(ui: "Accessibility")
+        case .inputMonitoring: String(ui: "Input Monitoring")
+        case .screenRecording: String(ui: "Screen Recording")
         }
     }
 
@@ -39,11 +39,17 @@ enum LaunchPermissionKind: CaseIterable, Identifiable {
     var detail: String {
         switch self {
         case .accessibility:
-            "Lets OmniWM inspect, focus, move, and resize windows. Window management cannot start until OmniWM may control all apps."
+            String(
+                ui: "Lets OmniWM inspect, focus, move, and resize windows. Window management cannot start until OmniWM may control all apps."
+            )
         case .inputMonitoring:
-            "Lets OmniWM receive global keyboard, mouse, and trackpad input. Window management cannot start without it."
+            String(
+                ui: "Lets OmniWM receive global keyboard, mouse, and trackpad input. Window management cannot start without it."
+            )
         case .screenRecording:
-            "Enables Overview thumbnails, drag previews, and captured Hidden Bar glyphs. These visuals are unavailable without it; a restart may be required after granting access."
+            String(
+                ui: "Enables Overview thumbnails, drag previews, and captured Hidden Bar glyphs. These visuals are unavailable without it; a restart may be required after granting access."
+            )
         }
     }
 
@@ -133,8 +139,8 @@ final class LaunchPermissionsModel {
 
     var primaryActionTitle: String {
         snapshot.screenRecordingGranted
-            ? "Start OmniWM"
-            : "Continue Without Screen Recording"
+            ? String(ui: "Start OmniWM")
+            : String(ui: "Continue Without Screen Recording")
     }
 
     func refresh() {
@@ -186,7 +192,7 @@ final class LaunchPermissionsWindowController {
         quitAction = onQuit
         model.refresh()
         presenter.present(
-            title: "OmniWM Permissions",
+            title: String(ui: "OmniWM Permissions"),
             styleMask: [.titled, .resizable],
             contentSize: NSSize(width: 640, height: 500),
             minSize: NSSize(width: 640, height: 500),

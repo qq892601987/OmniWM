@@ -13,15 +13,15 @@ enum AppThemeOutputError: Error, Equatable, LocalizedError {
     var errorDescription: String? {
         switch self {
         case let .notAbsolute(path):
-            "\(path) must be a full path starting with / or ~/"
+            String(ui: "\(path) must be a full path starting with / or ~/")
         case let .parentReference(path):
-            "\(path) must not contain .. or . folders"
+            String(ui: "\(path) must not contain .. or . folders")
         case let .outsideAllowedFolders(path):
-            "\(path) is outside ~/.config and ~/Library/Application Support, so OmniWM won’t write it"
+            String(ui: "\(path) is outside ~/.config and ~/Library/Application Support, so OmniWM won’t write it")
         case let .protectedFolder(path):
-            "\(path) is in a folder OmniWM never writes app themes to"
+            String(ui: "\(path) is in a folder OmniWM never writes app themes to")
         case let .notRegularFile(path):
-            "\(path) is not a regular file, so OmniWM won’t replace it"
+            String(ui: "\(path) is not a regular file, so OmniWM won’t replace it")
         }
     }
 }

@@ -73,7 +73,7 @@ struct GhosttyClipboardPayload: Equatable {
         if let text = GhosttyClipboardContent.firstPlainText(in: contents) {
             return text
         }
-        return contents.map { "\($0.mime) (\($0.data.count) bytes)" }.joined(separator: "\n")
+        return contents.map { String(ui: "\($0.mime) (\($0.data.count) bytes)") }.joined(separator: "\n")
     }
 
     var previewImage: NSImage? {

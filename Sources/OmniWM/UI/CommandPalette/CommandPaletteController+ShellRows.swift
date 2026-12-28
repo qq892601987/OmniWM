@@ -59,13 +59,13 @@ extension CommandPaletteController {
             actions: [
                 .init(
                     id: "paste " + id,
-                    title: "Paste",
+                    title: String(ui: "Paste"),
                     symbol: "arrow.turn.down.left",
                     shortcut: ""
                 ),
                 .init(
                     id: "menu " + id,
-                    title: "More actions for \(item.title)",
+                    title: String(ui: "More actions for \(item.title)"),
                     symbol: "ellipsis",
                     shortcut: ""
                 )

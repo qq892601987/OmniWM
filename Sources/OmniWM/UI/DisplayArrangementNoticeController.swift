@@ -66,15 +66,21 @@ final class DisplayArrangementNoticeController {
 }
 
 struct DisplayArrangementNoticeView: View {
-    static let title = "Your displays share an edge"
+    static var title: String {
+        String(ui: "Your displays share an edge")
+    }
 
     let turnsMouseWarpOn: Bool
     let fix: () -> Void
     let dismiss: () -> Void
 
     var message: String {
-        let offer = "OmniWM hides windows that would stick out onto the display beside them, so you see empty space. It can keep your displays corner to corner while it runs. macOS puts them back when OmniWM quits."
-        return turnsMouseWarpOn ? "\(offer) Mouse Warp comes with it, so the pointer still crosses between them." :
+        let offer =
+            String(
+                ui: "OmniWM hides windows that would stick out onto the display beside them, so you see empty space. It can keep your displays corner to corner while it runs. macOS puts them back when OmniWM quits."
+            )
+        return turnsMouseWarpOn ?
+            String(ui: "\(offer) Mouse Warp comes with it, so the pointer still crosses between them.") :
             offer
     }
 

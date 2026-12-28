@@ -5,9 +5,17 @@ import AppKit
 
 @MainActor
 enum WorkspaceRenamePrompt {
-    static let title = "Rename Workspace"
-    static let confirmTitle = "Save"
-    static let cancelTitle = "Cancel"
+    static var title: String {
+        String(ui: "Rename Workspace")
+    }
+
+    static var confirmTitle: String {
+        String(ui: "Save")
+    }
+
+    static var cancelTitle: String {
+        String(ui: "Cancel")
+    }
 
     static func requestName(currentName: String?, rawName: String) -> String? {
         let nameField = NSTextField(string: currentName ?? "")

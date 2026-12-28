@@ -30,7 +30,7 @@ struct ShellDesktopBarInspector: View {
                 }
                 if let row = display.settings(in: editor.settings.workspaceBar.monitorOverrides) {
                     SavedBarOverridesSection(
-                        title: "All styles",
+                        title: String(ui: "All styles"),
                         row: row,
                         shared: true
                     ) { _, change in
@@ -98,9 +98,9 @@ struct ShellDesktopBarInspector: View {
             }
             .help(WorkspaceBarWindowLevel.overMenuBarHelp)
             SettingsDisclosure("Advanced Positioning") {
-                offset("X Offset", key: "xOffset", value: style?.settings.xOffset ?? bar.xOffset)
+                offset(String(ui: "X Offset"), key: "xOffset", value: style?.settings.xOffset ?? bar.xOffset)
                     .help("Horizontal offset (negative = left, positive = right)")
-                offset("Y Offset", key: "yOffset", value: style?.settings.yOffset ?? bar.yOffset)
+                offset(String(ui: "Y Offset"), key: "yOffset", value: style?.settings.yOffset ?? bar.yOffset)
                     .help("Vertical offset (negative = down, positive = up)")
             }
         }
@@ -129,7 +129,7 @@ struct ShellDesktopBarInspector: View {
                 }
                 if (style?.settings.notchMode ?? bar.notchMode).isSplit {
                     slider(
-                        "Active Zone Width",
+                        String(ui: "Active Zone Width"),
                         key: "notchActiveZoneWidth",
                         value: style?.settings.notchActiveZoneWidth ?? bar.notchActiveZoneWidth,
                         range: 100 ... 400,
@@ -191,7 +191,7 @@ struct ShellDesktopBarInspector: View {
                 Text("Text").tag(WorkspaceBarNotificationBadgeMode.text)
             }
             slider(
-                "Refresh Interval",
+                String(ui: "Refresh Interval"),
                 key: "notificationBadgeRefreshIntervalSeconds",
                 value: style?.notificationBadgeRefreshIntervalSeconds ?? bar.notificationBadgeRefreshIntervalSeconds,
                 range: 1 ... 60,
@@ -225,20 +225,20 @@ struct ShellDesktopBarInspector: View {
             {
                 Toggle("Reveal at Screen Edge", isOn: binding("edgeReveal", value: style?.edgeReveal ?? bar.edgeReveal))
                 slider(
-                    "Auto-Hide Reveal Delay",
+                    String(ui: "Auto-Hide Reveal Delay"),
                     key: "autoHideRevealDelayMilliseconds",
                     value: style?.autoHideRevealDelayMilliseconds ?? bar.autoHideRevealDelayMilliseconds,
                     range: 0 ... 1000,
                     step: 50,
-                    format: { "\(Int($0)) ms" }
+                    format: { String(ui: "\(Int($0)) ms") }
                 )
                 slider(
-                    "Auto-Hide Hide Delay",
+                    String(ui: "Auto-Hide Hide Delay"),
                     key: "autoHideHideDelayMilliseconds",
                     value: style?.autoHideHideDelayMilliseconds ?? bar.autoHideHideDelayMilliseconds,
                     range: 0 ... 1000,
                     step: 50,
-                    format: { "\(Int($0)) ms" }
+                    format: { String(ui: "\(Int($0)) ms") }
                 )
             }
             Picker("Reveal on Modifier Hold", selection: binding(
@@ -249,12 +249,12 @@ struct ShellDesktopBarInspector: View {
             .help("Reveal the workspace bar while holding these modifiers. Can be combined with automatic hiding.")
             if bar.resolvedRevealModifier != .off {
                 slider(
-                    "Reveal Hold Delay",
+                    String(ui: "Reveal Hold Delay"),
                     key: "revealHoldMilliseconds",
                     value: style?.revealHoldMilliseconds ?? bar.revealHoldMilliseconds,
                     range: 0 ... 1000,
                     step: 50,
-                    format: { "\(Int($0)) ms" }
+                    format: { String(ui: "\(Int($0)) ms") }
                 )
             }
             Toggle("Hide in Native Fullscreen", isOn: binding(

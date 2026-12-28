@@ -86,7 +86,7 @@ private struct LauncherCapturePipe: Sendable {
             return (buffer[0], buffer[1])
         }
         guard let (readFD, writeFD) = descriptors else {
-            throw LauncherFailure("The command output pipe could not be opened.")
+            throw LauncherFailure(String(ui: "The command output pipe could not be opened."))
         }
         #if OMNIWM_SCRIPT_ARC_AUDIT
             script_arc_capture_pipe()
@@ -97,7 +97,7 @@ private struct LauncherCapturePipe: Sendable {
         else {
             close(readFD)
             close(writeFD)
-            throw LauncherFailure("The command output pipe could not be configured.")
+            throw LauncherFailure(String(ui: "The command output pipe could not be configured."))
         }
         reading = FileHandle(fileDescriptor: readFD, closeOnDealloc: true)
         writing = FileHandle(fileDescriptor: writeFD, closeOnDealloc: true)
@@ -120,7 +120,7 @@ private struct LauncherCaptureBuffer: ~Copyable {
 
     init() throws(LauncherFailure) {
         guard let bytes = malloc(LauncherProcess.captureStreamLimit) else {
-            throw LauncherFailure("The command output buffer could not be allocated.")
+            throw LauncherFailure(String(ui: "The command output buffer could not be allocated."))
         }
         self.bytes = bytes
     }
@@ -191,7 +191,7 @@ private final class LauncherCaptureOperation: Sendable {
             let stdout = try LauncherCaptureBuffer()
             let stderr = try LauncherCaptureBuffer()
             guard let scratch = malloc(LauncherCaptureBuffer.chunkSize) else {
-                throw LauncherFailure("The command output buffer could not be allocated.")
+                throw LauncherFailure(String(ui: "The command output buffer could not be allocated."))
             }
             return Self(
                 stdout: consume stdout, stderr: consume stderr, scratch: scratch,
@@ -253,7 +253,7 @@ private final class LauncherCaptureOperation: Sendable {
                 return
             }
             guard deadline > .now(), expiry?.registerIfPending({ [weak self] in self?.requestExpiry() }) != false else {
-                endBeforeLaunch(.timedOut, error: "The command exceeded its output capture deadline.")
+                endBeforeLaunch(.timedOut, error: String(ui: "The command exceeded its output capture deadline."))
                 return
             }
             do {
@@ -266,7 +266,7 @@ private final class LauncherCaptureOperation: Sendable {
                 script_arc_capture_spawn()
             #endif
             if !closeWriters() {
-                failIO("The command output pipe could not be closed.")
+                failIO(String(ui: "The command output pipe could not be closed."))
             }
         }
     }
@@ -317,8 +317,8 @@ private final class LauncherCaptureOperation: Sendable {
         publish(
             .timedOut,
             error: stopped
-                ? "The command exceeded its output capture deadline."
-                : "The timed-out command could not be stopped.",
+                ? String(ui: "The command exceeded its output capture deadline.")
+                : String(ui: "The timed-out command could not be stopped."),
             includesCapture: true
         )
     }
@@ -328,7 +328,7 @@ private final class LauncherCaptureOperation: Sendable {
         case .end:
             (stream == .stdout ? stdoutReader : stderrReader).cancel()
         case .failed:
-            failIO("The command output could not be read.")
+            failIO(String(ui: "The command output could not be read."))
         case .pending:
             break
         }
@@ -353,7 +353,7 @@ private final class LauncherCaptureOperation: Sendable {
         let output = drain(.stdout, descriptor: stdout.descriptor, final: true)
         let errors = drain(.stderr, descriptor: stderr.descriptor, final: true)
         if output == .failed || errors == .failed {
-            publish(.ioFailed, error: "The command output could not be read.", includesCapture: true)
+            publish(.ioFailed, error: String(ui: "The command output could not be read."), includesCapture: true)
         } else {
             publish(signaled ? .signaled : .exited, number: status, includesCapture: true)
         }
@@ -362,7 +362,7 @@ private final class LauncherCaptureOperation: Sendable {
 
     private func failIO(_ message: String) {
         let stopped = stopChild()
-        let error = stopped ? message : "\(message) The command could not be stopped."
+        let error = stopped ? message : String(ui: "\(message) The command could not be stopped.")
         publish(.ioFailed, error: error, includesCapture: true)
     }
 

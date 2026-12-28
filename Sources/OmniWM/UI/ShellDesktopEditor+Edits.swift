@@ -349,7 +349,7 @@ extension ShellDesktopEditor {
     @discardableResult
     func run(_ operation: @escaping @MainActor () async throws -> Void) async -> Bool {
         guard await writes.drain() else {
-            problem = "A change could not be saved. Retry or discard it first."
+            problem = String(ui: "A change could not be saved. Retry or discard it first.")
             return false
         }
         do {

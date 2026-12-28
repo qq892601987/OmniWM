@@ -60,7 +60,7 @@ struct WorkspaceBarDropResolution: Equatable {
 
     static let cancelled = WorkspaceBarDropResolution(
         action: .cancel,
-        label: "Can’t drop here",
+        label: String(ui: "Can’t drop here"),
         highlights: []
     )
 }
@@ -87,7 +87,7 @@ enum WorkspaceBarDropResolver {
         }
         return WorkspaceBarDropResolution(
             action: .moveToWorkspace(workspace.id),
-            label: "Move to \(workspace.name)",
+            label: String(ui: "Move to \(workspace.name)"),
             highlights: [.workspace(workspace.id)]
         )
     }
@@ -141,13 +141,13 @@ enum WorkspaceBarDropResolver {
             guard let target = workspace.icons[index].tokens.first else { return nil }
             return WorkspaceBarDropResolution(
                 action: .niriStack(workspace.id, target: target, position: position),
-                label: "Stack with \(workspace.icons[index].appName)",
+                label: String(ui: "Stack with \(workspace.icons[index].appName)"),
                 highlights: [.workspace(workspace.id), .icon(workspace.id, target)]
             )
         case let .gap(beforeIcon):
             return WorkspaceBarDropResolution(
                 action: .niriNewColumn(workspace.id, gap: columnGap(beforeIcon: beforeIcon, in: workspace)),
-                label: "New column in \(workspace.name)",
+                label: String(ui: "New column in \(workspace.name)"),
                 highlights: [.workspace(workspace.id), .gap(workspace.id, beforeIcon: beforeIcon)]
             )
         }
@@ -167,7 +167,7 @@ enum WorkspaceBarDropResolver {
         }
         return WorkspaceBarDropResolution(
             action: .dwindleSwap(workspace.id, target: target),
-            label: "Swap with \(icon.appName)",
+            label: String(ui: "Swap with \(icon.appName)"),
             highlights: [.workspace(workspace.id), .icon(workspace.id, target)]
         )
     }
@@ -190,7 +190,7 @@ enum WorkspaceBarDropResolver {
             }
             return WorkspaceBarDropResolution(
                 action: .niriStack(workspace.id, target: target, position: position),
-                label: "Stack with \(icon.appName)",
+                label: String(ui: "Stack with \(icon.appName)"),
                 highlights: [.workspace(workspace.id), .icon(workspace.id, target)]
             )
         case let .gap(beforeIcon):
@@ -206,7 +206,7 @@ enum WorkspaceBarDropResolver {
                 : .niriNewColumn(workspace.id, gap: gap)
             return WorkspaceBarDropResolution(
                 action: action,
-                label: "New column",
+                label: String(ui: "New column"),
                 highlights: [.workspace(workspace.id), .gap(workspace.id, beforeIcon: beforeIcon)]
             )
         }

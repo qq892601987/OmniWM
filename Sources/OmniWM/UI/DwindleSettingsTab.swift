@@ -73,7 +73,7 @@ private struct GlobalDwindleSettingsSection: View {
 
             SettingsSliderRow(
                 field: .init(.dwindleDefaultSplitRatio),
-                label: "Default Split Ratio",
+                label: String(ui: "Default Split Ratio"),
                 value: Bindable(settings.dwindle).defaultSplitRatio,
                 range: 0.1 ... 1.9,
                 step: 0.1,
@@ -88,7 +88,7 @@ private struct GlobalDwindleSettingsSection: View {
 
             SettingsSliderRow(
                 field: .init(.dwindleSplitWidthMultiplier),
-                label: "Split Width Multiplier",
+                label: String(ui: "Split Width Multiplier"),
                 value: Bindable(settings.dwindle).splitWidthMultiplier,
                 range: 0.5 ... 2.0,
                 step: 0.1,
@@ -102,7 +102,7 @@ private struct GlobalDwindleSettingsSection: View {
             SettingsCaption("Affects when to prefer vertical vs horizontal splits")
 
             SingleWindowFitControls(
-                label: "Single Window",
+                label: String(ui: "Single Window"),
                 field: .dwindleSingleWindowFit,
                 fit: Binding(
                     get: { settings.dwindle.singleWindowFit },
@@ -165,7 +165,7 @@ private struct MonitorDwindleSettingsSection: View {
         Section("Dwindle Layout") {
             OverridableToggle(
                 field: .init(.monitorDwindleOverrides, row: row, leaf: "smartSplit"),
-                label: "Smart Split",
+                label: String(ui: "Smart Split"),
                 value: ms.smartSplit,
                 globalValue: settings.dwindle.smartSplit,
                 onChange: { newValue in updateSetting { $0.smartSplit = newValue } },
@@ -175,7 +175,7 @@ private struct MonitorDwindleSettingsSection: View {
 
             OverridableSlider(
                 field: .init(.monitorDwindleOverrides, row: row, leaf: "defaultSplitRatio"),
-                label: "Default Split Ratio",
+                label: String(ui: "Default Split Ratio"),
                 value: ms.defaultSplitRatio,
                 globalValue: settings.dwindle.defaultSplitRatio,
                 range: 0.1 ... 1.9,
@@ -188,7 +188,7 @@ private struct MonitorDwindleSettingsSection: View {
 
             OverridableSlider(
                 field: .init(.monitorDwindleOverrides, row: row, leaf: "splitWidthMultiplier"),
-                label: "Split Width Multiplier",
+                label: String(ui: "Split Width Multiplier"),
                 value: ms.splitWidthMultiplier,
                 globalValue: settings.dwindle.splitWidthMultiplier,
                 range: 0.5 ... 2.0,
@@ -200,7 +200,7 @@ private struct MonitorDwindleSettingsSection: View {
             SettingsCaption("Affects when to prefer vertical vs horizontal splits")
 
             SingleWindowFitControls(
-                label: "Single Window",
+                label: String(ui: "Single Window"),
                 field: .monitorDwindleOverrides,
                 row: row,
                 fit: Binding(
@@ -217,7 +217,7 @@ private struct MonitorDwindleSettingsSection: View {
 
             OverridableToggle(
                 field: .init(.monitorDwindleOverrides, row: row, leaf: "useGlobalGaps"),
-                label: "Use Global Gap Settings",
+                label: String(ui: "Use Global Gap Settings"),
                 value: ms.useGlobalGaps,
                 globalValue: settings.dwindle.useGlobalGaps,
                 onChange: { newValue in updateSetting { $0.useGlobalGaps = newValue } },
@@ -231,7 +231,7 @@ private struct MonitorDwindleSettingsSection: View {
             Section("Dwindle Gaps") {
                 OverridableSlider(
                     field: .init(.monitorDwindleOverrides, row: row, leaf: "innerGap"),
-                    label: "Inner Gap",
+                    label: String(ui: "Inner Gap"),
                     value: ms.innerGap,
                     globalValue: settings.gaps.size,
                     range: 0 ... 32,

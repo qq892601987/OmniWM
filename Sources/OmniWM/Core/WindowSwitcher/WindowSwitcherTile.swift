@@ -50,7 +50,7 @@ final class WindowSwitcherTile: NSView {
         closeButton.frame = CGRect(x: 6, y: size.height - 28, width: 24, height: 24)
         closeButton.target = self
         closeButton.action = #selector(closeWindow)
-        closeButton.toolTip = "Close Window"
+        closeButton.toolTip = String(ui: "Close Window")
         closeButton.isHidden = true
         addSubview(closeButton)
         unavailable.alignment = .center
@@ -62,7 +62,7 @@ final class WindowSwitcherTile: NSView {
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
         setAccessibilityLabel("\(item.appName), \(item.title), \(item.workspaceName)")
-        if item.isMinimized { setAccessibilityHelp("Minimized") }
+        if item.isMinimized { setAccessibilityHelp(String(ui: "Minimized")) }
         toolTip = item.title
     }
 
@@ -82,7 +82,7 @@ final class WindowSwitcherTile: NSView {
         layer?.borderWidth = selected ? Self.selectedBorderWidth : 1
         layer?.borderColor = (selected ? NSColor.controlAccentColor : NSColor.separatorColor).cgColor
         layer?.backgroundColor = NSColor.black.withAlphaComponent(selected ? 0.2 : 0.1).cgColor
-        setAccessibilityValue(selected ? "Selected" : "")
+        setAccessibilityValue(selected ? String(ui: "Selected") : "")
     }
 
     private func layoutCaption(size: CGSize) {
@@ -149,12 +149,12 @@ final class WindowSwitcherTile: NSView {
 
     func setCapturePending(_ pending: Bool) {
         if item.isMinimized {
-            unavailable.stringValue = "Minimized"
+            unavailable.stringValue = String(ui: "Minimized")
             return
         }
         unavailable.stringValue = !hasCaptureAccess
-            ? "Screen Recording permission required"
-            : (pending ? "Loading preview…" : "Preview unavailable")
+            ? String(ui: "Screen Recording permission required")
+            : (pending ? String(ui: "Loading preview…") : String(ui: "Preview unavailable"))
     }
 
     func updatePreview(_ frame: OverviewPreviewFrame?) {

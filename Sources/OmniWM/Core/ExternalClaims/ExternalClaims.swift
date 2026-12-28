@@ -32,7 +32,10 @@ final class ExternalClaims {
         .milliseconds(50), .milliseconds(100), .milliseconds(200), .milliseconds(400),
         .milliseconds(800), .seconds(1), .seconds(1)
     ]
-    private static let receiptFailure = "Could not confirm all external claims."
+    private static var receiptFailure: String {
+        String(ui: "Could not confirm all external claims.")
+    }
+
     var dirty = false
     var installed = false
     var stopping = false

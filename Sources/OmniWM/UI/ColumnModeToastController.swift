@@ -196,10 +196,11 @@ struct ColumnModeToastView: View {
 
     private var text: String {
         switch message {
-        case let .columnMode(isTabbed, _): isTabbed ? "Tabbed mode on" : "Tabbed mode off"
+        case let .columnMode(isTabbed, _): isTabbed ? String(ui: "Tabbed mode on") : String(ui: "Tabbed mode off")
         case let .stackRefused(swapped, _):
-            swapped ? "Not enough room to stack. Swapped positions." : "Not enough room to stack. Swap unavailable."
-        case .overflowUndone: "Not enough room for these windows, so the change was undone."
+            swapped ? String(ui: "Not enough room to stack. Swapped positions.") :
+                String(ui: "Not enough room to stack. Swap unavailable.")
+        case .overflowUndone: String(ui: "Not enough room for these windows, so the change was undone.")
         }
     }
 

@@ -112,10 +112,11 @@ extension ShellConfigurationCoordinator {
 
     func removeStyle(_ name: String, expected: ShellStyleInstaller.Receipt? = nil) async throws -> URL {
         if let removalGuard, !(await removalGuard(name)) {
-            throw ShellStyleInstaller.Failure("Save or discard your changes to this style in Settings first.")
+            throw ShellStyleInstaller
+                .Failure(String(ui: "Save or discard your changes to this style in Settings first."))
         }
         guard ShellProfiles.isStyleName(name) else {
-            throw ShellStyleInstaller.Failure("\(name) is not installed")
+            throw ShellStyleInstaller.Failure(String(ui: "\(name) is not installed"))
         }
         return try await ordered { [self] in
             let target = shellDirectory.appendingPathComponent(name, isDirectory: true)
@@ -142,7 +143,7 @@ extension ShellConfigurationCoordinator {
 
     func removeWidget(_ name: String, expected: ShellStyleInstaller.Receipt) async throws -> URL {
         guard ShellComponentCatalog.validName(name) else {
-            throw ShellStyleInstaller.Failure("\(name) is not installed")
+            throw ShellStyleInstaller.Failure(String(ui: "\(name) is not installed"))
         }
         return try await ordered { [self] in
             let widgets = shellDirectory.appendingPathComponent(ShellStyleInstaller.widgetsFolder, isDirectory: true)
@@ -173,7 +174,7 @@ extension ShellConfigurationCoordinator {
             where ShellStyleInstaller.isSameItem(widgets.appendingPathComponent(reference), target)
         {
             throw ShellStyleInstaller.Failure(
-                "Take \(name) off the bar, drawers and island of your current style first."
+                String(ui: "Take \(name) off the bar, drawers and island of your current style first.")
             )
         }
     }
@@ -215,11 +216,12 @@ extension ShellConfigurationCoordinator {
 
     func removeApp(_ id: String, expected: ShellStyleInstaller.Receipt) async throws -> URL {
         guard ShellComponentCatalog.validName(id) else {
-            throw ShellStyleInstaller.Failure("\(id) is not installed")
+            throw ShellStyleInstaller.Failure(String(ui: "\(id) is not installed"))
         }
         return try await ordered { [self] in
             guard !changingApps.contains(id) else {
-                throw ShellStyleInstaller.Failure("Recover the previous package operation before removing \(id).")
+                throw ShellStyleInstaller
+                    .Failure(String(ui: "Recover the previous package operation before removing \(id)."))
             }
             let target = ShellStyleInstaller.appsDirectory(for: shellDirectory).appendingPathComponent(id)
             let writer = persistence()
@@ -236,7 +238,7 @@ extension ShellConfigurationCoordinator {
         try await edit { directory in
             guard try ShellStyleInstaller.paletteReceipt(name, in: directory) == expected else {
                 throw ShellStyleInstaller
-                    .Failure("\(name) changed since Community was opened. Reopen it and try again.")
+                    .Failure(String(ui: "\(name) changed since Community was opened. Reopen it and try again."))
             }
             let request = try ShellProfiles.preparePaletteRemoval(name, in: directory)
             let backup = try ShellStyleInstaller.removePalette(

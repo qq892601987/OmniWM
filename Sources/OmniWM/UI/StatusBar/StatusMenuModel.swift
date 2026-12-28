@@ -30,7 +30,7 @@ final class StatusMenuModel {
             alert.alertStyle = .informational
             alert.messageText = title
             alert.informativeText = message
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: String(ui: "OK"))
             NSApplication.shared.activate(ignoringOtherApps: true)
             _ = alert.runModal()
         }
@@ -209,7 +209,7 @@ final class StatusMenuModel {
                                     )
                                 } catch {
                                     infoAlertPresenter(
-                                        "Unable to Save Shell Settings",
+                                        String(ui: "Unable to Save Shell Settings"),
                                         error.localizedDescription
                                     )
                                 }
@@ -271,8 +271,8 @@ final class StatusMenuModel {
     var communityTitle: String {
         switch communityService.updateCount {
         case 0: StatusMenuItem.community.title
-        case 1: "Community · 1 update"
-        case let count: "Community · \(count) updates"
+        case 1: String(ui: "Community · 1 update")
+        case let count: String(ui: "Community · \(count) updates")
         }
     }
 
@@ -297,8 +297,8 @@ final class StatusMenuModel {
             case let .writeFailed(reason):
                 infoAlertPresenter(
                     wasRecording
-                        ? "Recording could not be saved"
-                        : "Recording could not be started",
+                        ? String(ui: "Recording could not be saved")
+                        : String(ui: "Recording could not be started"),
                     reason
                 )
             }
@@ -328,17 +328,19 @@ extension StatusMenuModel {
 
         let directoryURL = linkURL.deletingLastPathComponent()
         var message =
-            "OmniWM will create a symlink at \(linkURL.path) pointing to its bundled omniwmctl binary."
+            String(ui: "OmniWM will create a symlink at \(linkURL.path) pointing to its bundled omniwmctl binary.")
         if !directoryOnPath {
             message +=
-                "\n\n\(directoryURL.path) is not currently in your PATH, so Terminal may not find `omniwmctl` until you add that directory."
+                String(
+                    ui: "\n\n\(directoryURL.path) is not currently in your PATH, so Terminal may not find `omniwmctl` until you add that directory."
+                )
         }
 
         guard confirmationAlertPresenter(
-            "Install CLI to PATH?",
+            String(ui: "Install CLI to PATH?"),
             message,
-            "Install",
-            "Cancel"
+            String(ui: "Install"),
+            String(ui: "Cancel")
         ) else {
             return
         }
@@ -346,19 +348,19 @@ extension StatusMenuModel {
         do {
             let result = try cliManager.installCLIToPATH()
             cliStatus = cliManager.exposureStatus()
-            infoAlertPresenter("CLI Installed", installResultMessage(result))
+            infoAlertPresenter(String(ui: "CLI Installed"), installResultMessage(result))
         } catch {
-            infoAlertPresenter("CLI Install Failed", error.localizedDescription)
+            infoAlertPresenter(String(ui: "CLI Install Failed"), error.localizedDescription)
         }
     }
 
     func removeCLI() {
         guard let cliManager else { return }
         guard confirmationAlertPresenter(
-            "Remove CLI from PATH?",
-            "OmniWM will remove the symlink it created for `omniwmctl`.",
-            "Remove",
-            "Cancel"
+            String(ui: "Remove CLI from PATH?"),
+            String(ui: "OmniWM will remove the symlink it created for `omniwmctl`."),
+            String(ui: "Remove"),
+            String(ui: "Cancel")
         ) else {
             return
         }
@@ -366,9 +368,9 @@ extension StatusMenuModel {
         do {
             let result = try cliManager.removeInstalledCLI()
             cliStatus = cliManager.exposureStatus()
-            infoAlertPresenter("CLI Link Updated", installResultMessage(result))
+            infoAlertPresenter(String(ui: "CLI Link Updated"), installResultMessage(result))
         } catch {
-            infoAlertPresenter("CLI Removal Failed", error.localizedDescription)
+            infoAlertPresenter(String(ui: "CLI Removal Failed"), error.localizedDescription)
         }
     }
 
@@ -377,16 +379,18 @@ extension StatusMenuModel {
         case let .installed(linkURL, directoryOnPath),
              let .alreadyInstalled(linkURL, directoryOnPath):
             let state = directoryOnPath
-                ? "You can now run `omniwmctl` from Terminal."
+                ? String(ui: "You can now run `omniwmctl` from Terminal.")
                 :
-                "Add \(linkURL.deletingLastPathComponent().path) to PATH before using `omniwmctl` in Terminal."
+                String(
+                    ui: "Add \(linkURL.deletingLastPathComponent().path) to PATH before using `omniwmctl` in Terminal."
+                )
             return "\(linkURL.path)\n\n\(state)"
         case let .homebrewManaged(linkURL):
-            return "Homebrew already manages `omniwmctl` at \(linkURL.path)."
+            return String(ui: "Homebrew already manages `omniwmctl` at \(linkURL.path).")
         case let .notInstalled(linkURL):
-            return "No OmniWM-managed CLI symlink was found at \(linkURL.path)."
+            return String(ui: "No OmniWM-managed CLI symlink was found at \(linkURL.path).")
         case let .removed(linkURL):
-            return "Removed OmniWM's CLI symlink at \(linkURL.path)."
+            return String(ui: "Removed OmniWM's CLI symlink at \(linkURL.path).")
         }
     }
 }

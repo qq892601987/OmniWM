@@ -20,7 +20,8 @@ struct FlexRecipe: Equatable, Sendable {
 @MainActor @Observable
 final class FlexRecipeStore {
     struct Failure: LocalizedError, Equatable {
-        static let registryChanged = Failure("\(FlexRecipeStore.registryName) changed outside OmniWM. Review it again.")
+        static let registryChanged =
+            Failure(String(ui: "\(FlexRecipeStore.registryName) changed outside OmniWM. Review it again."))
 
         let message: String
 
@@ -171,11 +172,11 @@ final class FlexRecipeStore {
     func setEnabled(_ name: String, _ enabled: Bool, approving recipe: FlexRecipe? = nil) throws {
         try save(approvals: recipe.map { try approvals(adding: $0) }) { rows in
             guard let index = rows.firstIndex(where: { $0.name == name }) else {
-                throw Failure("\(name) is not installed")
+                throw Failure(String(ui: "\(name) is not installed"))
             }
             guard rows[index].enabled != enabled else { return }
             if enabled, rows.lazy.filter(\.enabled).count >= Self.maximumEnabled {
-                throw Failure("At most \(Self.maximumEnabled) OmniFlex recipes can be on at once")
+                throw Failure(String(ui: "At most \(Self.maximumEnabled) OmniFlex recipes can be on at once"))
             }
             rows[index].enabled = enabled
         }
@@ -188,7 +189,8 @@ final class FlexRecipeStore {
                 rows.append(Row(name: recipe.name, version: recipe.version, enabled: false))
                 return
             }
-            guard problems[rows[index].name] != nil else { throw Failure("\(recipe.name) is already installed") }
+            guard problems[rows[index].name] != nil
+            else { throw Failure(String(ui: "\(recipe.name) is already installed")) }
             rows[index] = Row(name: recipe.name, version: recipe.version, enabled: rows[index].enabled)
         }
     }
@@ -196,7 +198,7 @@ final class FlexRecipeStore {
     func replace(_ recipe: FlexRecipe, approving: Bool = false) throws {
         try save(approvals: approving ? approvals(adding: recipe) : nil) { rows in
             guard let index = rows.firstIndex(where: { $0.name == recipe.name }) else {
-                throw Failure("\(recipe.name) is not installed")
+                throw Failure(String(ui: "\(recipe.name) is not installed"))
             }
             rows[index] = Row(name: recipe.name, version: recipe.version, enabled: recipe.enabled)
         }

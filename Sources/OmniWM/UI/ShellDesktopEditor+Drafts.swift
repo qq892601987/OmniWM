@@ -109,7 +109,7 @@ extension ShellDesktopEditor {
             return true
         }
         guard draft.value.valid, fits(draft) else {
-            draft.error = "Check the highlighted values before saving."
+            draft.error = String(ui: "Check the highlighted values before saving.")
             setDraft(draft)
             return false
         }
@@ -119,7 +119,7 @@ extension ShellDesktopEditor {
         do {
             guard await writes.drain() else {
                 draft.saving = false
-                draft.error = "A change could not be saved. Retry or discard it first."
+                draft.error = String(ui: "A change could not be saved. Retry or discard it first.")
                 setDraft(draft)
                 return false
             }
@@ -167,7 +167,7 @@ extension ShellDesktopEditor {
             _ = try await configuration.islandCommit(.rootSetting(key: option, value: value), profile: draft.profile) {
                 guard $0.island?.root == root else {
                     throw ShellComponentCatalog
-                        .Failure("The island root changed before this draft was saved")
+                        .Failure(String(ui: "The island root changed before this draft was saved"))
                 }
             }
         } else {

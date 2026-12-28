@@ -20,24 +20,24 @@ extension CommandPaletteController {
         switch selectedMode {
         case .windows:
             return searchText.isEmpty
-                ? "No windows available"
-                : "No windows found. Check the mark name or try a title, app, or workspace."
+                ? String(ui: "No windows available")
+                : String(ui: "No windows found. Check the mark name or try a title, app, or workspace.")
         case .menu:
             if !isMenuModeAvailable {
                 return menuStatusText
             }
             return searchText.isEmpty
-                ? "No menu items available" : "No menu items found"
+                ? String(ui: "No menu items available") : String(ui: "No menu items found")
         case .clipboard:
             return searchText.isEmpty
-                ? "No clipboard items available" : "No clipboard items found"
+                ? String(ui: "No clipboard items available") : String(ui: "No clipboard items found")
         case .commands:
             return searchText.isEmpty
-                ? "No commands available" : "No commands found"
+                ? String(ui: "No commands available") : String(ui: "No commands found")
         case .applications:
-            return "No applications found"
+            return String(ui: "No applications found")
         case .files:
-            return "No files found"
+            return String(ui: "No files found")
         }
     }
 
@@ -106,7 +106,7 @@ extension CommandPaletteController {
         case .menu:
             if isMenuLoading {
                 data.state = "loading"
-                data.emptyText = "Loading menu items..."
+                data.emptyText = String(ui: "Loading menu items...")
                 return
             }
             menuRows(into: &data, limit: Float(size.height))
@@ -114,7 +114,7 @@ extension CommandPaletteController {
             data.error = clipboardErrorText
             guard isClipboardHistoryEnabled else {
                 data.state = "disabled"
-                data.emptyText = "Clipboard history is off"
+                data.emptyText = String(ui: "Clipboard history is off")
                 data.emptySymbol = "clipboard"
                 data.emptyAction = Self.shellEnableAction
                 return
@@ -128,7 +128,7 @@ extension CommandPaletteController {
     }
 
     private static let shellEnableAction = ShellCommandPaletteData.Action(
-        id: "enable", title: "Enable", symbol: "power", shortcut: ""
+        id: "enable", title: String(ui: "Enable"), symbol: "power", shortcut: ""
     )
 
     private func shellHeader() -> CommandPaletteShellHeader {
@@ -310,13 +310,13 @@ extension CommandPaletteController {
         [
             ShellCommandPaletteData.Action(
                 id: "mark set",
-                title: "Mark selected window…",
+                title: String(ui: "Mark selected window…"),
                 symbol: "tag",
                 shortcut: shortcuts.paletteLabel(for: .setMark)
             ),
             ShellCommandPaletteData.Action(
                 id: "mark remove",
-                title: "Remove mark…",
+                title: String(ui: "Remove mark…"),
                 symbol: "tag.slash",
                 shortcut: shortcuts.paletteLabel(for: .removeMark)
             )
@@ -326,7 +326,7 @@ extension CommandPaletteController {
     private static func shellRow(_ item: CommandPaletteWindowItem) -> ShellCommandPaletteData.Row {
         var badges: [ShellCommandPaletteData.Badge] = []
         if item.isAppHidden {
-            badges.append(.init(text: "App hidden", tone: .danger, symbol: "eye.slash.fill"))
+            badges.append(.init(text: String(ui: "App hidden"), tone: .danger, symbol: "eye.slash.fill"))
         }
         badges.append(.init(text: item.workspaceName, tone: .neutral, symbol: nil))
         return ShellCommandPaletteData.Row(
@@ -340,7 +340,7 @@ extension CommandPaletteController {
                 symbol: item.hostedSymbol
             ),
             badges: badges,
-            marks: item.markNames.map { .init(text: "Mark: \($0)", tone: .accent, symbol: nil) },
+            marks: item.markNames.map { .init(text: String(ui: "Mark: \($0)"), tone: .accent, symbol: nil) },
             hint: nil,
             hintShortcut: nil,
             selected: false,

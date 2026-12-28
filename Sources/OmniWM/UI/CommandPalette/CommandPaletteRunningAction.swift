@@ -66,25 +66,25 @@ enum CommandPaletteRunningAction: CaseIterable {
     ) -> Restart? {
         let failure = environment.presentCommandFailure
         guard Self.eligible(app, for: item, environment: environment) else {
-            failure("The application is no longer available for this action.")
+            failure(String(ui: "The application is no longer available for this action."))
             return nil
         }
         switch self {
         case .hide:
-            if !app.hide() { failure("Could not hide \(item.displayName).") }
+            if !app.hide() { failure(String(ui: "Could not hide \(item.displayName).")) }
         case .quit:
-            if !app.terminate() { failure("Could not quit \(item.displayName).") }
+            if !app.terminate() { failure(String(ui: "Could not quit \(item.displayName).")) }
         case .restart:
             let restart = Restart(target: app) { [open = environment.openApplication] in
                 guard app.isTerminated else {
-                    failure("\(item.displayName) did not quit, so it was not restarted.")
+                    failure(String(ui: "\(item.displayName) did not quit, so it was not restarted."))
                     return
                 }
                 open(item.bundleURL) { if let message = $0 { failure(message) } }
             }
             guard app.terminate() else {
                 restart.cancel()
-                failure("Could not quit \(item.displayName).")
+                failure(String(ui: "Could not quit \(item.displayName)."))
                 return nil
             }
             restart.waitForExit(alreadyExited: app.isTerminated)

@@ -83,7 +83,7 @@ struct LauncherSettingsPage: View {
                             "CLI search uses the selected shell’s PATH, Homebrew, and active Nix profiles. Extra folders are searched after PATH."
                         )
                         Divider()
-                        fileField("Custom Shell Executable", path: $settings.launcher.shellExecutable)
+                        fileField(String(ui: "Custom Shell Executable"), path: $settings.launcher.shellExecutable)
                             .settingsField(.launcherShellExecutable)
                     }
                     .padding(.vertical, 8)

@@ -158,10 +158,10 @@ struct ShellDesktopWidgetInspector: View {
 
     private var source: String {
         switch editor.layout?.source(of: widget) {
-        case .builtIn: "Built-in"
+        case .builtIn: String(ui: "Built-in")
         case let .profile(name): editor.configuration.styleTitle(name)
-        case .yours: "Your shell folder"
-        case nil: "Unavailable"
+        case .yours: String(ui: "Your shell folder")
+        case nil: String(ui: "Unavailable")
         }
     }
 }

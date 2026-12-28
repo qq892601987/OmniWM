@@ -56,14 +56,14 @@ struct MonitorNiriSettingsSection: View {
                     leaf: "visibleContainerCount",
                     "fitToVisibleContainerCount"
                 ),
-                label: "Visible Containers",
+                label: String(ui: "Visible Containers"),
                 value: ms?.visibleContainerCount == nil && ms?.fitToVisibleContainerCount == nil
                     ? nil
                     : resolved.fitsVisibleContainerCount ? Double(resolved.visibleContainerCount) : 0,
                 globalValue: settings.niri.fitToVisibleContainerCount ? Double(settings.niri.visibleContainerCount) : 0,
                 range: 0 ... 5,
                 step: 1,
-                formatter: { $0 > 0 ? "\(Int($0))" : "Off" },
+                formatter: { $0 > 0 ? "\(Int($0))" : String(ui: "Off") },
                 onChange: { newValue in
                     updateSetting {
                         $0.fitToVisibleContainerCount = newValue > 0
@@ -89,7 +89,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridableToggle(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "infiniteLoop"),
-                label: "Infinite Loop Navigation",
+                label: String(ui: "Infinite Loop Navigation"),
                 value: ms?.infiniteLoop,
                 globalValue: settings.niri.infiniteLoop,
                 onChange: { newValue in updateSetting { $0.infiniteLoop = newValue } },
@@ -98,7 +98,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridablePicker(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "centerFocusedColumn"),
-                label: "Center Focused Column",
+                label: String(ui: "Center Focused Column"),
                 value: ms?.centerFocusedColumn,
                 globalValue: settings.niri.centerFocusedColumn,
                 options: CenterFocusedColumn.allCases,
@@ -109,7 +109,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridableToggle(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "alwaysCenterSingleColumn"),
-                label: "Always Center Single Column",
+                label: String(ui: "Always Center Single Column"),
                 value: ms?.alwaysCenterSingleColumn,
                 globalValue: settings.niri.alwaysCenterSingleColumn,
                 onChange: { newValue in updateSetting { $0.alwaysCenterSingleColumn = newValue } },
@@ -118,7 +118,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridableToggle(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "allowOverscroll"),
-                label: "Allow Overscroll",
+                label: String(ui: "Allow Overscroll"),
                 value: ms?.allowOverscroll,
                 globalValue: settings.niri.allowOverscroll,
                 onChange: { newValue in updateSetting { $0.allowOverscroll = newValue } },
@@ -127,7 +127,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridableSlider(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "overscrollVisibleStripPercent"),
-                label: "Overscroll Visible Strip",
+                label: String(ui: "Overscroll Visible Strip"),
                 value: ms?.overscrollVisibleStripPercent.map(Double.init),
                 globalValue: Double(settings.niri.overscrollVisibleStripPercent),
                 range: 1 ... 100,
@@ -142,7 +142,7 @@ struct MonitorNiriSettingsSection: View {
             )
 
             SingleWindowFitControls(
-                label: "Single Window",
+                label: String(ui: "Single Window"),
                 field: .monitorNiriOverrides,
                 row: row,
                 fit: Binding(
@@ -159,7 +159,7 @@ struct MonitorNiriSettingsSection: View {
 
             OverridableSlider(
                 field: .init(.monitorNiriOverrides, row: row, leaf: "edgePeekPercent"),
-                label: "Peripheral Vision",
+                label: String(ui: "Peripheral Vision"),
                 value: ms?.edgePeekPercent,
                 globalValue: settings.niri.edgePeekPercent,
                 range: 0 ... 10,

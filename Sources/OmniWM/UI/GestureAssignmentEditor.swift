@@ -7,15 +7,15 @@ import Observation
 extension WorkspaceSwipeAxis {
     var localizedDisplayName: String {
         switch self {
-        case .horizontal: "Horizontal"
-        case .vertical: "Vertical"
+        case .horizontal: String(ui: "Horizontal")
+        case .vertical: String(ui: "Vertical")
         }
     }
 
     var localizedSwipePhrase: String {
         switch self {
-        case .horizontal: "horizontal swipes"
-        case .vertical: "vertical swipes"
+        case .horizontal: String(ui: "horizontal swipes")
+        case .vertical: String(ui: "vertical swipes")
         }
     }
 }
@@ -23,9 +23,9 @@ extension WorkspaceSwipeAxis {
 extension WorkspaceSwipeEdgeBehavior {
     var localizedDisplayName: String {
         switch self {
-        case .cycle: "Wrap Around"
-        case .none: "Stop"
-        case .onePast: "Open One Empty Workspace"
+        case .cycle: String(ui: "Wrap Around")
+        case .none: String(ui: "Stop")
+        case .onePast: String(ui: "Open One Empty Workspace")
         }
     }
 }
@@ -39,11 +39,11 @@ enum GestureAssignmentAction: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .columns: "Scroll columns"
-        case .workspaces: "Switch workspaces"
-        case .overview: "Overview"
-        case .move: "Move windows"
-        case .resize: "Resize windows"
+        case .columns: String(ui: "Scroll columns")
+        case .workspaces: String(ui: "Switch workspaces")
+        case .overview: String(ui: "Overview")
+        case .move: String(ui: "Move windows")
+        case .resize: String(ui: "Resize windows")
         }
     }
 
@@ -90,10 +90,10 @@ struct GestureAssignmentEdit: Equatable {
 
     var summary: String {
         switch change {
-        case .enabled(true): "Enable \(action.title)"
-        case .enabled(false): "Disable \(action.title)"
-        case let .fingers(count): "Set \(action.title) to \(count) fingers"
-        case let .workspaceAxis(axis): "Set \(action.title) to \(axis.localizedSwipePhrase)"
+        case .enabled(true): String(ui: "Enable \(action.title)")
+        case .enabled(false): String(ui: "Disable \(action.title)")
+        case let .fingers(count): String(ui: "Set \(action.title) to \(count) fingers")
+        case let .workspaceAxis(axis): String(ui: "Set \(action.title) to \(axis.localizedSwipePhrase)")
         }
     }
 
@@ -147,13 +147,13 @@ struct GestureAssignmentResolution: Equatable, Identifiable {
         let joinedNames = ListFormatter.localizedString(byJoining: disabledActions.map(\.title))
         switch edit.change {
         case .enabled(true):
-            return "Turn off \(joinedNames) and enable \(edit.action.title)"
+            return String(ui: "Turn off \(joinedNames) and enable \(edit.action.title)")
         case .enabled(false):
-            return "Turn off \(joinedNames) and disable \(edit.action.title)"
+            return String(ui: "Turn off \(joinedNames) and disable \(edit.action.title)")
         case let .fingers(count):
-            return "Turn off \(joinedNames) and set \(edit.action.title) to \(count) fingers"
+            return String(ui: "Turn off \(joinedNames) and set \(edit.action.title) to \(count) fingers")
         case let .workspaceAxis(axis):
-            return "Turn off \(joinedNames) and set \(edit.action.title) to \(axis.localizedSwipePhrase)"
+            return String(ui: "Turn off \(joinedNames) and set \(edit.action.title) to \(axis.localizedSwipePhrase)")
         }
     }
 

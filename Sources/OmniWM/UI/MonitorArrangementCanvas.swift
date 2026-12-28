@@ -56,7 +56,7 @@ struct MonitorArrangementTile: View {
     private var accessibilityName: String {
         let name = displayLabel?.accessibilityName ?? fallbackName
         guard let identifierNumber else { return name }
-        return "Display \(identifierNumber), \(name)"
+        return String(ui: "Display \(identifierNumber), \(name)")
     }
 
     var body: some View {
@@ -264,10 +264,10 @@ struct RoutingAccessibleEditor: View {
         ForEach(rows) { row in
             LabeledContent(row.name) {
                 HStack(spacing: 6) {
-                    moveButton(row, .left, symbol: "arrow.left", label: "left")
-                    moveButton(row, .up, symbol: "arrow.up", label: "up")
-                    moveButton(row, .down, symbol: "arrow.down", label: "down")
-                    moveButton(row, .right, symbol: "arrow.right", label: "right")
+                    moveButton(row, .left, symbol: "arrow.left", label: String(ui: "left"))
+                    moveButton(row, .up, symbol: "arrow.up", label: String(ui: "up"))
+                    moveButton(row, .down, symbol: "arrow.down", label: String(ui: "down"))
+                    moveButton(row, .right, symbol: "arrow.right", label: String(ui: "right"))
                 }
                 .environment(\.layoutDirection, .leftToRight)
             }

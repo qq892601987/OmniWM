@@ -18,7 +18,7 @@ struct KittyQuakeSettingsSections: View {
     private var placementSection: some View {
         Section("Kitty Placement") {
             QuakePlacementOverrideControls(
-                title: "Override Kitty Placement",
+                title: String(ui: "Override Kitty Placement"),
                 provider: .kitty,
                 placement: Bindable(quake).kitty.placement
             )
@@ -38,7 +38,7 @@ struct KittyQuakeSettingsSections: View {
     private var behaviorSection: some View {
         Section("Kitty Behavior") {
             QuakeAutoHideOverridePicker(
-                configTitle: "Kitty Config",
+                configTitle: String(ui: "Kitty Config"),
                 provider: .kitty,
                 autoHide: Bindable(quake).kitty.autoHide
             )
@@ -49,7 +49,7 @@ struct KittyQuakeSettingsSections: View {
     private var appearanceSection: some View {
         Section("Kitty Appearance") {
             QuakeOpacityOverrideControls(
-                title: "Override Kitty Opacity",
+                title: String(ui: "Override Kitty Opacity"),
                 provider: .kitty,
                 opacity: Bindable(quake).kitty.opacity
             )

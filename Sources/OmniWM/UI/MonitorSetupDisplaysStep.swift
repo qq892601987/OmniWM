@@ -17,8 +17,10 @@ struct MonitorSetupDisplaysStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             MonitorSetupExplanation(
-                title: "Is this how they stand on your desk?",
-                text: "Shortcuts, the mouse and windows you move follow this picture. If something is off, drag your displays into place in Display Settings."
+                title: String(ui: "Is this how they stand on your desk?"),
+                text: String(
+                    ui: "Shortcuts, the mouse and windows you move follow this picture. If something is off, drag your displays into place in Display Settings."
+                )
             )
             desk
             arranging
@@ -67,7 +69,7 @@ struct MonitorSetupDisplaysStep: View {
                     Toggle(isOn: $arrangesAutomatically) {
                         HStack(spacing: 8) {
                             Text("Arrange Displays Automatically")
-                            MonitorSetupBadge(text: "Recommended")
+                            MonitorSetupBadge(text: String(ui: "Recommended"))
                         }
                     }
                     .settingsField(.monitorsArrangeAutomatically)
@@ -96,8 +98,10 @@ struct MonitorSetupDisplaysStep: View {
     }
 
     private var hint: String? {
-        if monitors.count < 2 { return "Connect at least two displays to continue." }
+        if monitors.count < 2 { return String(ui: "Connect at least two displays to continue.") }
         guard MonitorSetupDraft.touchOnlyAtCorners(monitors) else { return nil }
-        return "Here they touch only at their corners. If you built that staircase by hand, arrange them the way they really stand. OmniWM does the staircase for you."
+        return String(
+            ui: "Here they touch only at their corners. If you built that staircase by hand, arrange them the way they really stand. OmniWM does the staircase for you."
+        )
     }
 }

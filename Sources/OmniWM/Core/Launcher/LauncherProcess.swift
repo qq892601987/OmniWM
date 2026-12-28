@@ -74,13 +74,14 @@ enum LauncherProcess {
     ) throws(LauncherFailure) -> LauncherLaunchRequest {
         let environment = environment ?? ProcessInfo.processInfo.environment
         let directory = FileManager.default.currentDirectoryPath
-        guard let program = argv.first, !program.isEmpty else { throw LauncherFailure("Missing executable.") }
+        guard let program = argv.first,
+              !program.isEmpty else { throw LauncherFailure(String(ui: "Missing executable.")) }
         let executable: String
         if program.hasPrefix("/") {
             executable = program
         } else {
             guard !program.contains("/"), let path = environment["PATH"] else {
-                throw LauncherFailure("No executable for '\(program)' on OmniWM's PATH.")
+                throw LauncherFailure(String(ui: "No executable for '\(program)' on OmniWM's PATH."))
             }
             let workingDirectory = URL(fileURLWithPath: directory, isDirectory: true)
             let folders = path.components(separatedBy: ":")
@@ -94,7 +95,7 @@ enum LauncherProcess {
                 var isDirectory: ObjCBool = false
                 return FileManager.default.fileExists(atPath: candidate, isDirectory: &isDirectory)
                     && !isDirectory.boolValue && FileManager.default.isExecutableFile(atPath: candidate)
-            }) else { throw LauncherFailure("No executable for '\(program)' on OmniWM's PATH.") }
+            }) else { throw LauncherFailure(String(ui: "No executable for '\(program)' on OmniWM's PATH.")) }
             executable = match
         }
         return LauncherLaunchRequest(
@@ -153,7 +154,7 @@ enum LauncherProcess {
             let queue = DispatchQueue(label: "com.omniwm.launcher.process", qos: .userInitiated)
             descriptor = pipe.fileHandleForReading.fileDescriptor
             guard LauncherProcess.makeNonblocking(descriptor) else {
-                throw LauncherFailure("The command output pipe could not be configured.")
+                throw LauncherFailure(String(ui: "The command output pipe could not be configured."))
             }
             self.pipe = pipe
             self.queue = queue
@@ -225,7 +226,7 @@ enum LauncherProcess {
                 } else {
                     state
                         .withLock {
-                            $0.failure = LauncherFailure("The command output could not be read.")
+                            $0.failure = LauncherFailure(String(ui: "The command output could not be read."))
                         }
                     return
                 }
@@ -238,12 +239,12 @@ enum LauncherProcess {
                 .withLock {
                     $0
                         .failure =
-                        LauncherFailure("The shell did not finish loading its environment in time.")
+                        LauncherFailure(String(ui: "The shell did not finish loading its environment in time."))
                 }
             if !LauncherProcess.killDirectChild(process.processIdentifier) {
                 state
                     .withLock {
-                        $0.failure = LauncherFailure("The timed-out shell could not be stopped.")
+                        $0.failure = LauncherFailure(String(ui: "The timed-out shell could not be stopped."))
                     }
             }
         }
@@ -296,7 +297,7 @@ struct LauncherEnvironment: Sendable {
         )
         let prefix = Data((marker + "\0").utf8)
         guard result.status == 0, !result.truncated, let range = result.output.range(of: prefix) else {
-            throw LauncherFailure("The selected shell could not provide its environment.")
+            throw LauncherFailure(String(ui: "The selected shell could not provide its environment."))
         }
         var values: [String: String] = [:]
         for item in result.output[range.upperBound...].split(separator: 0) {
@@ -305,7 +306,7 @@ struct LauncherEnvironment: Sendable {
             values[key] = String(decoding: item[item.index(after: separator)...], as: UTF8.self)
         }
         guard let path = values["PATH"], !path.isEmpty else {
-            throw LauncherFailure("The selected shell did not provide PATH.")
+            throw LauncherFailure(String(ui: "The selected shell did not provide PATH."))
         }
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         var seen: Set<String> = []

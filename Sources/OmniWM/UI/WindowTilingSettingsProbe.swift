@@ -22,9 +22,9 @@ final class WindowTilingSettingsProbe {
 
         var localizedName: String {
             switch self {
-            case .screenEdges: "Drag windows to screen edges to tile"
-            case .menuBar: "Drag windows to menu bar to fill screen"
-            case .optionKey: "Hold ⌥ key while dragging windows to tile"
+            case .screenEdges: String(ui: "Drag windows to screen edges to tile")
+            case .menuBar: String(ui: "Drag windows to menu bar to fill screen")
+            case .optionKey: String(ui: "Hold ⌥ key while dragging windows to tile")
             }
         }
     }

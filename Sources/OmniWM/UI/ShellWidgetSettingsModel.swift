@@ -48,92 +48,92 @@ enum ShellWidgetSettingsModel {
 
     static func title(_ value: String, for option: String? = nil) -> String {
         if option == "clickMode", let mode = StatusItemClickMode(rawValue: value) {
-            return mode == .menu ? "OmniWM" : "Native"
+            return mode == .menu ? "OmniWM" : String(ui: "Native")
         }
         return titles[value] ?? ShellBarLayout.widgetTitle(value)
     }
 
     private static let titles: [String: String] = [
-        "icon_and_text": "Icon and Title",
-        "icon_only": "Icon Only",
-        "text_only": "Title Only",
-        "themed": "Themed Icon and Readout",
-        "mirror": "Live Menu-Bar Capture",
-        "native": "App Popover / Click",
-        "meters": "Meters",
-        "gauge": "Gauges",
-        "graph": "Graphs",
-        "beside": "Beside Icon",
-        "inside": "Inside Icon",
-        "off": "Off",
-        "none": "Off",
-        "auto": "Automatic",
-        "main": "Main",
-        "side": "Side",
-        "expanded": "Expanded Only",
-        "toggle": "Toggle Expansion",
-        "expand": "Expand",
-        "collapse": "Collapse",
-        "settings": "Settings",
-        "next": "Next Widget",
-        "previous": "Previous Widget",
-        "pills": "Pills",
-        "underline": "Underline",
-        "dots": "Dots",
-        "numbers": "Numbers",
-        "minimal": "Minimal",
-        "solid": "Solid",
-        "translucent": "Translucent",
-        "up": "Up",
-        "down": "Down",
-        "left": "Left",
-        "right": "Right",
-        "both": "Both",
-        "pointer": "Pointer",
-        "scroll": "Scroll",
-        "overview": "Overview",
-        "audio": "Audio",
-        "media": "Media",
-        "calendar": "Calendar",
-        "weather": "Weather",
-        "system": "System",
-        "commands": "Commands",
-        "windows": "Windows",
-        "menu": "Menu",
-        "clipboard": "Clipboard",
-        "applications": "Applications",
-        "files": "Files",
-        "loaded": "Loaded",
-        "loading": "Loading",
-        "failed": "Failed",
-        "fallback": "Using built-in fallback"
+        "icon_and_text": String(ui: "Icon and Title"),
+        "icon_only": String(ui: "Icon Only"),
+        "text_only": String(ui: "Title Only"),
+        "themed": String(ui: "Themed Icon and Readout"),
+        "mirror": String(ui: "Live Menu-Bar Capture"),
+        "native": String(ui: "App Popover / Click"),
+        "meters": String(ui: "Meters"),
+        "gauge": String(ui: "Gauges"),
+        "graph": String(ui: "Graphs"),
+        "beside": String(ui: "Beside Icon"),
+        "inside": String(ui: "Inside Icon"),
+        "off": String(ui: "Off"),
+        "none": String(ui: "Off"),
+        "auto": String(ui: "Automatic"),
+        "main": String(ui: "Main"),
+        "side": String(ui: "Side"),
+        "expanded": String(ui: "Expanded Only"),
+        "toggle": String(ui: "Toggle Expansion"),
+        "expand": String(ui: "Expand"),
+        "collapse": String(ui: "Collapse"),
+        "settings": String(ui: "Settings"),
+        "next": String(ui: "Next Widget"),
+        "previous": String(ui: "Previous Widget"),
+        "pills": String(ui: "Pills"),
+        "underline": String(ui: "Underline"),
+        "dots": String(ui: "Dots"),
+        "numbers": String(ui: "Numbers"),
+        "minimal": String(ui: "Minimal"),
+        "solid": String(ui: "Solid"),
+        "translucent": String(ui: "Translucent"),
+        "up": String(ui: "Up"),
+        "down": String(ui: "Down"),
+        "left": String(ui: "Left"),
+        "right": String(ui: "Right"),
+        "both": String(ui: "Both"),
+        "pointer": String(ui: "Pointer"),
+        "scroll": String(ui: "Scroll"),
+        "overview": String(ui: "Overview"),
+        "audio": String(ui: "Audio"),
+        "media": String(ui: "Media"),
+        "calendar": String(ui: "Calendar"),
+        "weather": String(ui: "Weather"),
+        "system": String(ui: "System"),
+        "commands": String(ui: "Commands"),
+        "windows": String(ui: "Windows"),
+        "menu": String(ui: "Menu"),
+        "clipboard": String(ui: "Clipboard"),
+        "applications": String(ui: "Applications"),
+        "files": String(ui: "Files"),
+        "loaded": String(ui: "Loaded"),
+        "loading": String(ui: "Loading"),
+        "failed": String(ui: "Failed"),
+        "fallback": String(ui: "Using built-in fallback")
     ]
 
     static func description(_ widget: String) -> String {
         switch ShellSlotID.base(widget) {
-        case "workspaces": "Workspaces, app icons, and window navigation."
-        case "active-window": "The focused app and window title."
-        case "clock": "Local time and an optional date."
-        case "world-clock": "Time in the places you choose."
+        case "workspaces": String(ui: "Workspaces, app icons, and window navigation.")
+        case "active-window": String(ui: "The focused app and window title.")
+        case "clock": String(ui: "Local time and an optional date.")
+        case "world-clock": String(ui: "Time in the places you choose.")
         case "stats",
-             "system-stats": "CPU, memory, and system activity."
-        case "volume": "Volume, audio devices, and per-app levels."
-        case "weather": "Current weather and the forecast for your location."
-        case "media": "Now Playing and playback controls."
-        case "calendar": "Upcoming events and your calendar."
-        case "privacy": "Camera, microphone, recording, and location in use."
-        case "control-center": "Audio, media, calendar, weather, and system controls."
+             "system-stats": String(ui: "CPU, memory, and system activity.")
+        case "volume": String(ui: "Volume, audio devices, and per-app levels.")
+        case "weather": String(ui: "Current weather and the forecast for your location.")
+        case "media": String(ui: "Now Playing and playback controls.")
+        case "calendar": String(ui: "Upcoming events and your calendar.")
+        case "privacy": String(ui: "Camera, microphone, recording, and location in use.")
+        case "control-center": String(ui: "Audio, media, calendar, weather, and system controls.")
         case "battery",
-             "battery-details": "Battery charge and power information."
-        case "launcher": "Open the command palette."
-        case "apple-menu": "Native Apple menu commands and privacy indicators."
-        case "app-menu": "Menus for the focused app."
-        case "scratchpads": "Your scratchpad windows."
-        case "wifi-networks": "Wi-Fi status and nearby networks you can join."
-        case "status-item": "Pin any macOS menu-bar app icon or live readout to the bar."
+             "battery-details": String(ui: "Battery charge and power information.")
+        case "launcher": String(ui: "Open the command palette.")
+        case "apple-menu": String(ui: "Native Apple menu commands and privacy indicators.")
+        case "app-menu": String(ui: "Menus for the focused app.")
+        case "scratchpads": String(ui: "Your scratchpad windows.")
+        case "wifi-networks": String(ui: "Wi-Fi status and nearby networks you can join.")
+        case "status-item": String(ui: "Pin any macOS menu-bar app icon or live readout to the bar.")
         case "hidden-bar",
-             "hidden-bar-menu": "Show the menu-bar items you have hidden."
-        default: "A widget from the selected style or your shell folder."
+             "hidden-bar-menu": String(ui: "Show the menu-bar items you have hidden.")
+        default: String(ui: "A widget from the selected style or your shell folder.")
         }
     }
 

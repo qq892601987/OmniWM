@@ -25,17 +25,20 @@ struct ConfigScriptShortcutConflicts {
         let chord = first.chord.humanReadableString
         let command = first.command.displayName
         let location = "\(first.source):\(first.line)"
-        let assignment = first.field == .modeKey ? "mode key" : "shortcut"
-        let detail = "Settings \(assignment) '\(chord)' for \(command) is overridden by \(location)."
+        let assignment = first.field == .modeKey ? String(ui: "mode key") : String(ui: "shortcut")
+        let detail = String(ui: "Settings \(assignment) '\(chord)' for \(command) is overridden by \(location).")
         let mode: String
         if let name = first.modeName {
-            mode = " It is unavailable outside the \(name) key mode while that binding is loaded."
+            mode = String(ui: " It is unavailable outside the \(name) key mode while that binding is loaded.")
         } else if overrides.contains(where: { $0.modeName != nil }) {
-            mode = " Shortcuts overridden by a key mode are also unavailable outside that mode while it is loaded."
+            mode =
+                String(
+                    ui: " Shortcuts overridden by a key mode are also unavailable outside that mode while it is loaded."
+                )
         } else {
             mode = ""
         }
-        let total = overrides.count > 1 ? " \(overrides.count) Settings assignments are overridden." : ""
+        let total = overrides.count > 1 ? String(ui: " \(overrides.count) Settings assignments are overridden.") : ""
         message = detail + mode + total
     }
 }

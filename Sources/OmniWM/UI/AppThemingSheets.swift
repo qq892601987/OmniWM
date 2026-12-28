@@ -110,11 +110,11 @@ struct AppThemingCustomEditor: View {
             Form {
                 TextField("Name", text: $custom.name)
                     .settingsField(.appThemingCustom, row: row, leaf: "name")
-                fileRow("Template", path: $custom.template, save: false)
+                fileRow(String(ui: "Template"), path: $custom.template, save: false)
                     .settingsField(.appThemingCustom, row: row, leaf: "template")
-                fileRow("Dark Template (optional)", path: darkTemplate, save: false)
+                fileRow(String(ui: "Dark Template (optional)"), path: darkTemplate, save: false)
                     .settingsField(.appThemingCustom, row: row, leaf: "darkTemplate")
-                fileRow("Output File", path: $custom.output, save: true)
+                fileRow(String(ui: "Output File"), path: $custom.output, save: true)
                     .settingsField(.appThemingCustom, row: row, leaf: "output")
                 if let problem = outputProblem {
                     Label { Text(verbatim: problem).font(.caption) } icon: {

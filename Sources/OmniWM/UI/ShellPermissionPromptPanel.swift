@@ -136,20 +136,24 @@ struct ShellPermissionPromptView: View {
 
     private var title: String {
         switch request {
-        case .network: "Allow “\(name)” to connect to the internet?"
-        case .program: "Allow “\(name)” to run a program?"
-        case .link: "Allow “\(name)” to open links without a click?"
+        case .network: String(ui: "Allow “\(name)” to connect to the internet?")
+        case .program: String(ui: "Allow “\(name)” to run a program?")
+        case .link: String(ui: "Allow “\(name)” to open links without a click?")
         }
     }
 
     private var message: String {
         switch request {
         case .network:
-            "This widget asks to send requests to the servers below."
+            String(ui: "This widget asks to send requests to the servers below.")
         case let .program(approval):
-            "“\(name)” runs “\(approval.command.joined(separator: " "))” as you, with full access to your files and network. Only allow programs you trust."
+            String(
+                ui: "“\(name)” runs “\(approval.command.joined(separator: " "))” as you, with full access to your files and network. Only allow programs you trust."
+            )
         case .link:
-            "It tried to open a web page or another app’s link on its own. Links it opens when you click it always work."
+            String(
+                ui: "It tried to open a web page or another app’s link on its own. Links it opens when you click it always work."
+            )
         }
     }
 

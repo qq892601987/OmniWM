@@ -9,7 +9,7 @@ struct QuakeTerminalSettingsTab: View {
 
     private var blurValueText: String {
         settings.quakeTerminal.backgroundBlurRadius == QuakeTerminalAppearancePolicy.disabledBackgroundBlurRadius
-            ? "Off"
+            ? String(ui: "Off")
             : "\(settings.quakeTerminal.backgroundBlurRadius)"
     }
 
@@ -98,7 +98,7 @@ struct QuakeTerminalSettingsTab: View {
 
                     SettingsSliderRow(
                         field: .init(.quakeTerminalWidthPercent),
-                        label: "Width",
+                        label: String(ui: "Width"),
                         value: Bindable(settings.quakeTerminal).widthPercent,
                         range: 10 ... 100,
                         step: 5,
@@ -108,7 +108,7 @@ struct QuakeTerminalSettingsTab: View {
 
                     SettingsSliderRow(
                         field: .init(.quakeTerminalHeightPercent),
-                        label: "Height",
+                        label: String(ui: "Height"),
                         value: Bindable(settings.quakeTerminal).heightPercent,
                         range: 10 ... 100,
                         step: 5,
@@ -139,7 +139,7 @@ struct QuakeTerminalSettingsTab: View {
 
                     SettingsSliderRow(
                         field: .init(.quakeTerminalOpacity),
-                        label: "Quake Background Opacity",
+                        label: String(ui: "Quake Background Opacity"),
                         value: Bindable(settings.quakeTerminal).opacity,
                         range: 0.1 ... 1.0,
                         step: 0.05,
@@ -152,7 +152,7 @@ struct QuakeTerminalSettingsTab: View {
 
                     SettingsSliderRow(
                         field: .init(.quakeTerminalBackgroundBlurRadius),
-                        label: "Background Blur",
+                        label: String(ui: "Background Blur"),
                         value: Binding(
                             get: { [settings] in Double(settings.quakeTerminal.backgroundBlurRadius) },
                             set: { [settings] in settings.quakeTerminal.backgroundBlurRadius = Int($0.rounded()) }
@@ -230,7 +230,7 @@ struct QuakeAnimationDurationRow: View {
     var body: some View {
         SettingsSliderRow(
             field: .init(.quakeTerminalAnimationDuration),
-            label: "Animation Duration",
+            label: String(ui: "Animation Duration"),
             value: Bindable(quake).animationDuration,
             range: 0 ... 1,
             step: 0.1,

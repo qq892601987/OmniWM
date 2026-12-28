@@ -7,7 +7,9 @@ import Foundation
 struct ResizeEdge: OptionSet, Hashable, CustomStringConvertible {
     let rawValue: UInt32
 
-    private static let diagonalAccessibilityDescription = "Resize diagonally"
+    private static var diagonalAccessibilityDescription: String {
+        String(ui: "Resize diagonally")
+    }
 
     static let top = ResizeEdge(rawValue: 0b0001)
     static let bottom = ResizeEdge(rawValue: 0b0010)
@@ -16,7 +18,12 @@ struct ResizeEdge: OptionSet, Hashable, CustomStringConvertible {
     static let all: ResizeEdge = [.top, .bottom, .left, .right]
 
     var description: String {
-        let names: [(ResizeEdge, String)] = [(.left, "left"), (.right, "right"), (.top, "top"), (.bottom, "bottom")]
+        let names: [(ResizeEdge, String)] = [
+            (.left, String(ui: "left")),
+            (.right, String(ui: "right")),
+            (.top, "top"),
+            (.bottom, String(ui: "bottom"))
+        ]
         let present = names.filter { contains($0.0) }.map(\.1)
         return present.isEmpty ? "none" : present.joined(separator: "+")
     }

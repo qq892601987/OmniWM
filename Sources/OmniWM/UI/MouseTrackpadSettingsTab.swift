@@ -27,7 +27,7 @@ struct MouseTrackpadSettingsTab: View {
     var body: some View {
         SettingsTabs(
             selection: Binding(get: { navigation.route.tab ?? "trackpad" }, set: { navigation.selectTab($0) }),
-            tabs: [("Trackpad", "trackpad"), ("Mouse & Focus", "mouse")]
+            tabs: [(String(ui: "Trackpad"), "trackpad"), (String(ui: "Mouse & Focus"), "mouse")]
         ) { tab in
             if tab == "mouse" {
                 Form {
@@ -169,7 +169,7 @@ struct MouseTrackpadSettingsTab: View {
 
             SettingsSliderRow(
                 field: .init(.focusEdgeNavigationInterval),
-                label: "Edge navigation interval",
+                label: String(ui: "Edge navigation interval"),
                 value: Bindable(settings.focus).edgeNavigationInterval,
                 range: FocusSettings.edgeNavigationIntervalRange,
                 step: FocusSettings.edgeNavigationIntervalStep,

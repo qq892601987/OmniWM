@@ -62,19 +62,19 @@ extension ActionCatalog {
 extension PaletteShortcut {
     var title: String {
         switch self {
-        case let .mode(mode): "Switch to \(mode.localizedDisplayName) mode"
-        case let .topHit(index): "Open top hit \(index + 1)"
-        case .nextGroup: "Next mode or section"
-        case .previousGroup: "Previous mode or section"
-        case .nextResult: "Next result"
-        case .previousResult: "Previous result"
-        case .togglePreview: "Toggle file preview"
-        case .quickLook: "Quick Look"
-        case .reveal: "Reveal in Finder"
-        case .applicationActions: "Application Actions"
-        case .alternate: "Alternate action"
-        case .setMark: "Set window mark"
-        case .removeMark: "Remove window mark"
+        case let .mode(mode): String(ui: "Switch to \(mode.localizedDisplayName) mode")
+        case let .topHit(index): String(ui: "Open top hit \(index + 1)")
+        case .nextGroup: String(ui: "Next mode or section")
+        case .previousGroup: String(ui: "Previous mode or section")
+        case .nextResult: String(ui: "Next result")
+        case .previousResult: String(ui: "Previous result")
+        case .togglePreview: String(ui: "Toggle file preview")
+        case .quickLook: String(ui: "Quick Look")
+        case .reveal: String(ui: "Reveal in Finder")
+        case .applicationActions: String(ui: "Application Actions")
+        case .alternate: String(ui: "Alternate action")
+        case .setMark: String(ui: "Set window mark")
+        case .removeMark: String(ui: "Remove window mark")
         }
     }
 }
@@ -82,11 +82,11 @@ extension PaletteShortcut {
 extension OverviewShortcut {
     var title: String {
         switch self {
-        case .nextDisplay: "Next display"
-        case .previousDisplay: "Previous display"
-        case .nextSelection: "Next selection"
-        case .previousSelection: "Previous selection"
-        case .closeSelection: "Close selected window"
+        case .nextDisplay: String(ui: "Next display")
+        case .previousDisplay: String(ui: "Previous display")
+        case .nextSelection: String(ui: "Next selection")
+        case .previousSelection: String(ui: "Previous selection")
+        case .closeSelection: String(ui: "Close selected window")
         }
     }
 }

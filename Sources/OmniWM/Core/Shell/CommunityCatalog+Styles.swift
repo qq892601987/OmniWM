@@ -73,7 +73,7 @@ extension CommunityCatalog {
             fetched.insert(CommunityListing.comparisonID(offer.id))
         }
         guard !fetched.isEmpty else {
-            browseProblem = "Every style in \(repository.id) was removed from the community catalog."
+            browseProblem = String(ui: "Every style in \(repository.id) was removed from the community catalog.")
             return false
         }
         service.styles.remember(repository, session: session)

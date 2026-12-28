@@ -6,16 +6,16 @@ import SwiftUI
 extension StatusMenuItem {
     var title: String {
         switch self {
-        case .hiddenIcons: "Show Hidden Icons"
-        case .settings: "Settings"
-        case .appRules: "App Rules"
-        case .openShellFolder: "Open Shell Folder"
-        case .community: "Community"
-        case .checkForUpdates: "Check for Updates..."
-        case .advanced: "Advanced"
-        case .diagnostics: "Diagnostics"
-        case .helpLinks: "Help & Links"
-        case .sponsors: "Omni Sponsors"
+        case .hiddenIcons: String(ui: "Show Hidden Icons")
+        case .settings: String(ui: "Settings")
+        case .appRules: String(ui: "App Rules")
+        case .openShellFolder: String(ui: "Open Shell Folder")
+        case .community: String(ui: "Community")
+        case .checkForUpdates: String(ui: "Check for Updates...")
+        case .advanced: String(ui: "Advanced")
+        case .diagnostics: String(ui: "Diagnostics")
+        case .helpLinks: String(ui: "Help & Links")
+        case .sponsors: String(ui: "Omni Sponsors")
         }
     }
 

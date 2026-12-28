@@ -161,7 +161,7 @@ extension CommandPaletteController {
         }
         guard isExpanded else {
             expandResults()
-            actionFeedbackText = "Select a window row before changing its marks."
+            actionFeedbackText = String(ui: "Select a window row before changing its marks.")
             return true
         }
         if action == .setMark {

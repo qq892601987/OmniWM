@@ -9,8 +9,8 @@ import OmniWMIPC
 extension IPCFullscreenCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .managed: "Toggle OmniWM Fullscreen"
-        case .native: "Toggle Native Fullscreen"
+        case .managed: String(ui: "Toggle OmniWM Fullscreen")
+        case .native: String(ui: "Toggle Native Fullscreen")
         }
     }
 

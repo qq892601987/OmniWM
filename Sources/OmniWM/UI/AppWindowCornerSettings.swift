@@ -117,11 +117,11 @@ struct AppWindowCornerSettings: View {
     private var externalConfigurationReason: String {
         switch preferences.state {
         case .mixed:
-            "The two macOS corner preferences do not match."
+            String(ui: "The two macOS corner preferences do not match.")
         case .malformed:
-            "A macOS corner preference has an invalid value."
+            String(ui: "A macOS corner preference has an invalid value.")
         case .outOfRange:
-            "The existing macOS corner value is outside OmniWM’s supported range."
+            String(ui: "The existing macOS corner value is outside OmniWM’s supported range.")
         case .systemDefault,
              .custom:
             ""
@@ -200,7 +200,7 @@ struct AppWindowCornerSettings: View {
 
 enum AppWindowCornerRadiusFormatting {
     static func string(for radius: Double) -> String {
-        guard radius != 0 else { return "Square" }
+        guard radius != 0 else { return String(ui: "Square") }
         let formattedRadius = radius.formatted(.number.precision(.significantDigits(1 ... 6)))
         return "\(formattedRadius) pt"
     }

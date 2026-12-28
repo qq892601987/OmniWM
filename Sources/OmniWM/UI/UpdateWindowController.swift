@@ -23,7 +23,7 @@ final class UpdateWindowController: UpdateWindowControlling {
         }
 
         presenter.present(
-            title: "Update Available",
+            title: String(ui: "Update Available"),
             styleMask: [.titled, .closable, .fullSizeContentView],
             contentSize: UpdatePopupView.size,
             minSize: NSSize(width: 620, height: 460),
@@ -115,8 +115,8 @@ struct UpdatePopupView: View {
     private var versionStrip: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 12) {
-                versionCard(label: "Current", value: configuration.currentVersion)
-                versionCard(label: "Latest", value: configuration.latestVersion)
+                versionCard(label: String(ui: "Current"), value: configuration.currentVersion)
+                versionCard(label: String(ui: "Latest"), value: configuration.latestVersion)
             }
             commandChip
         }

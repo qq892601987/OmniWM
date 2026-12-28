@@ -15,9 +15,9 @@ enum CenterFocusedColumn: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .never: "Never"
-        case .always: "Always"
-        case .onOverflow: "On Overflow"
+        case .never: String(ui: "Never")
+        case .always: String(ui: "Always")
+        case .onOverflow: String(ui: "On Overflow")
         }
     }
 }

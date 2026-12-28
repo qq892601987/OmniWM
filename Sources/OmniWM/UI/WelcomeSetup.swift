@@ -14,17 +14,17 @@ enum WelcomeProfile: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .macOS: "Mouse-first tiling"
-        case .tiling: "Keyboard-first tiling"
-        case .scrolling: "Scrolling columns"
+        case .macOS: String(ui: "Mouse-first tiling")
+        case .tiling: String(ui: "Keyboard-first tiling")
+        case .scrolling: String(ui: "Scrolling columns")
         }
     }
 
     var detail: String {
         switch self {
-        case .macOS: "Dwindle tiles with roomy gaps and click to focus."
-        case .tiling: "Dwindle with keyboard controls familiar from AeroSpace, i3, yabai and Amethyst."
-        case .scrolling: "Niri columns for users of niri, PaperWM or Paneru."
+        case .macOS: String(ui: "Dwindle tiles with roomy gaps and click to focus.")
+        case .tiling: String(ui: "Dwindle with keyboard controls familiar from AeroSpace, i3, yabai and Amethyst.")
+        case .scrolling: String(ui: "Niri columns for users of niri, PaperWM or Paneru.")
         }
     }
 }

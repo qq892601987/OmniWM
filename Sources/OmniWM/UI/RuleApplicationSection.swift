@@ -138,7 +138,7 @@ private struct RunningAppRow: View {
                 Text(app.appName)
                     .font(.body)
                     .foregroundStyle(.primary)
-                Text(app.bundleId ?? "No bundle ID")
+                Text(app.bundleId ?? String(ui: "No bundle ID"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -153,14 +153,14 @@ private struct RunningAppRow: View {
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(app.appName), \(app.bundleId ?? "no bundle ID")")
+        .accessibilityLabel("\(app.appName), \(app.bundleId ?? String(ui: "no bundle ID"))")
         .accessibilityValue(accessibilityValue)
     }
 
     private var accessibilityValue: String {
         guard let windowSize = app.trackedWindowSize else {
-            return "Running application"
+            return String(ui: "Running application")
         }
-        return "\(Int(windowSize.width)) by \(Int(windowSize.height)) pixels"
+        return String(ui: "\(Int(windowSize.width)) by \(Int(windowSize.height)) pixels")
     }
 }

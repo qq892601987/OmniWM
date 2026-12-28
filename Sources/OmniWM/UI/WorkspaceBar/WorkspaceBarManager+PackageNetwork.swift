@@ -49,7 +49,7 @@ extension WorkspaceBarManager {
     private func configurePackageNetworkUpdates(settings: SettingsStore) {
         shellConfiguration.commitNetworkDecisions = { [weak self, weak settings] delta in
             guard let self, let settings else {
-                throw ShellStyleInstaller.Failure("Network permissions are unavailable. Try again.")
+                throw ShellStyleInstaller.Failure(String(ui: "Network permissions are unavailable. Try again."))
             }
             try settings.commitPackageNetworkDecisions(delta)
             if shellPermissions.retireSessionDecisions(delta.retiredSessions) {

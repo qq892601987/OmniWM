@@ -10,15 +10,15 @@ struct CommandPaletteApplicationActions {
 
         var title: String {
             switch self {
-            case .open: "Open"
-            case .reveal: "Show in Finder"
-            case .copy: "Copy"
-            case .copyPath: "Copy Path"
-            case .copyName: "Copy Name"
-            case .copyIdentifier: "Copy Bundle Identifier"
-            case .running(.hide): "Hide"
-            case .running(.quit): "Quit"
-            case .running(.restart): "Restart"
+            case .open: String(ui: "Open")
+            case .reveal: String(ui: "Show in Finder")
+            case .copy: String(ui: "Copy")
+            case .copyPath: String(ui: "Copy Path")
+            case .copyName: String(ui: "Copy Name")
+            case .copyIdentifier: String(ui: "Copy Bundle Identifier")
+            case .running(.hide): String(ui: "Hide")
+            case .running(.quit): String(ui: "Quit")
+            case .running(.restart): String(ui: "Restart")
             }
         }
 
@@ -204,11 +204,11 @@ extension CommandPaletteController {
     ) {
         data.mode = CommandPaletteMode.commands.rawValue
         data.query = panel.query
-        data.placeholder = "Actions for \(panel.item.displayName)"
-        data.actions = [.init(id: "back", title: "Back", symbol: "chevron.left", shortcut: "Esc")]
+        data.placeholder = String(ui: "Actions for \(panel.item.displayName)")
+        data.actions = [.init(id: "back", title: String(ui: "Back"), symbol: "chevron.left", shortcut: "Esc")]
         guard !panel.filtered.isEmpty else {
             data.state = "empty"
-            data.emptyText = "No matching actions for \(panel.item.displayName)"
+            data.emptyText = String(ui: "No matching actions for \(panel.item.displayName)")
             data.emptySymbol = "magnifyingglass"
             return
         }
@@ -235,17 +235,17 @@ extension CommandPaletteController {
             guard available else { return }
         }
         if row.hint == nil {
-            row.hint = "Actions"
+            row.hint = String(ui: "Actions")
             row.hintShortcut = shortcut
         } else {
-            row.badges.append(.init(text: "Actions \(shortcut)", tone: .shortcut, symbol: nil))
+            row.badges.append(.init(text: String(ui: "Actions \(shortcut)"), tone: .shortcut, symbol: nil))
         }
     }
 
     func addApplicationActionsHint(to row: inout ShellCommandPaletteData.Row) {
         let shortcut = shortcuts.paletteLabel(for: .applicationActions)
         guard !shortcut.isEmpty else { return }
-        row.hint = "Actions"
+        row.hint = String(ui: "Actions")
         row.hintShortcut = shortcut
     }
 }

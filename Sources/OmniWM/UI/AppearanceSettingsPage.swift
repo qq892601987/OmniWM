@@ -15,7 +15,10 @@ struct AppearanceSettingsPage: View {
     }
 
     var body: some View {
-        SettingsTabs(selection: selection, tabs: [("App & Motion", "app"), ("Window Borders", "borders")]) { tab in
+        SettingsTabs(
+            selection: selection,
+            tabs: [(String(ui: "App & Motion"), "app"), (String(ui: "Window Borders"), "borders")]
+        ) { tab in
             if tab == "borders" {
                 BorderSettingsTab(settings: settings, controller: controller)
             } else {
@@ -102,7 +105,7 @@ struct AppearanceSettingsPage: View {
 
                 SettingsSliderRow(
                     field: .init(.generalAnimationSpeed),
-                    label: "Tiling Animation Speed",
+                    label: String(ui: "Tiling Animation Speed"),
                     value: Binding(
                         get: { controller.motionPolicy.animationSpeed },
                         set: { controller.setAnimationSpeed($0) }

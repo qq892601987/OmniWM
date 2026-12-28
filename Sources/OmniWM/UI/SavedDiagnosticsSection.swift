@@ -80,17 +80,17 @@ struct SavedDiagnosticsSection: View {
         let name = file.name
         if name.hasPrefix("omniwm-trace-") {
             return name.hasSuffix(".partial.log")
-                ? "Trace (incomplete)"
-                : "Trace"
+                ? String(ui: "Trace (incomplete)")
+                : String(ui: "Trace")
         }
         if name.hasPrefix("omniwm-performance-") {
-            return "Performance"
+            return String(ui: "Performance")
         }
         if name.hasPrefix("omniwm-crash-") {
-            return "Crash"
+            return String(ui: "Crash")
         }
         if name.hasPrefix("omniwm-diagnostics-") {
-            return "Diagnostics"
+            return String(ui: "Diagnostics")
         }
         return name
     }

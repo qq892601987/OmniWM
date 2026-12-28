@@ -17,9 +17,9 @@ struct MenuBarSettingsPage: View {
         SettingsTabs(
             selection: selection,
             tabs: [
-                ("macOS Status Item", "status"),
-                ("Status Menu", "statusMenu"),
-                ("Hidden Bar", "hidden")
+                (String(ui: "macOS Status Item"), "status"),
+                (String(ui: "Status Menu"), "statusMenu"),
+                (String(ui: "Hidden Bar"), "hidden")
             ]
         ) { tab in
             if tab == "hidden" {

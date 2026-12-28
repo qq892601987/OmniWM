@@ -53,7 +53,7 @@ struct SingleWindowFitControls: View {
 
     private var widthEditor: some View {
         SettingsSliderRow(
-            label: "Window Width",
+            label: String(ui: "Window Width"),
             value: Binding(get: { Double(fit.widthPercent) }, set: { fit.widthPercent = Int($0) }),
             range: Double(SingleWindowFit.widthPercentRange.lowerBound) ...
                 Double(SingleWindowFit.widthPercentRange.upperBound),

@@ -27,9 +27,9 @@ enum LauncherFilter: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .all: "All"
-        case .apps: "Apps"
-        case .saved: "Saved"
+        case .all: String(ui: "All")
+        case .apps: String(ui: "Apps")
+        case .saved: String(ui: "Saved")
         case .cli: "CLI"
         }
     }

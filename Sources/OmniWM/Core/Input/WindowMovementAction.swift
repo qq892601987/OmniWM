@@ -19,14 +19,14 @@ enum WindowMovementAction: Equatable, Hashable {
 extension WindowMovementAction {
     func actionDisplayName() -> String {
         switch self {
-        case .down: "Move Window to Next Position"
-        case .up: "Move Window to Previous Position"
-        case .downOrToWorkspaceDown: "Move Window Down or to Workspace Down"
-        case .upOrToWorkspaceUp: "Move Window Up or to Workspace Up"
-        case .consumeOrExpelLeft: "Consume or Expel Window Left"
-        case .consumeOrExpelRight: "Consume or Expel Window Right"
-        case .consumeIntoColumn: "Pull Top Window from Next Column into Focused Column"
-        case .expelFromColumn: "Push Bottom Window from Focused Column into New Column"
+        case .down: String(ui: "Move Window to Next Position")
+        case .up: String(ui: "Move Window to Previous Position")
+        case .downOrToWorkspaceDown: String(ui: "Move Window Down or to Workspace Down")
+        case .upOrToWorkspaceUp: String(ui: "Move Window Up or to Workspace Up")
+        case .consumeOrExpelLeft: String(ui: "Consume or Expel Window Left")
+        case .consumeOrExpelRight: String(ui: "Consume or Expel Window Right")
+        case .consumeIntoColumn: String(ui: "Pull Top Window from Next Column into Focused Column")
+        case .expelFromColumn: String(ui: "Push Bottom Window from Focused Column into New Column")
         }
     }
 

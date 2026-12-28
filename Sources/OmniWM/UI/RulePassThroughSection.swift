@@ -34,7 +34,7 @@ struct RulePassThroughSection: View {
                 if isRecording {
                     HStack {
                         KeyRecorderView(
-                            accessibilityLabel: "Recording a pass-through shortcut",
+                            accessibilityLabel: String(ui: "Recording a pass-through shortcut"),
                             allowsBareKeys: true,
                             allowsMouseButtons: false,
                             isHyperActive: { controller.isHyperTriggerActive },

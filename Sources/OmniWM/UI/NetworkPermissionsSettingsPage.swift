@@ -66,7 +66,7 @@ struct NetworkPermissionsSettingsPage: View {
             catch { problem = error.localizedDescription }
             loaded = true
         }
-        .shellSettingsError($problem, title: "Unable to Refresh Shell Settings")
+        .shellSettingsError($problem, title: String(ui: "Unable to Refresh Shell Settings"))
     }
 
     private func scrollTarget(in page: NetworkPermissionsPage) -> ScrollTarget? {

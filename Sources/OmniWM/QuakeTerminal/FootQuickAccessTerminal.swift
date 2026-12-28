@@ -21,25 +21,31 @@ final class FootQuickAccessTerminal {
         var message: String {
             switch self {
             case .notInstalled:
-                "foot for macOS is not installed or is incomplete. Install foot 1.28.0-macos.8 or newer, or choose another terminal."
+                String(
+                    ui: "foot for macOS is not installed or is incomplete. Install foot 1.28.0-macos.8 or newer, or choose another terminal."
+                )
             case .socketPathTooLong:
-                "The socket path for foot's server is longer than 103 bytes. Set OMNIWM_SOCKET to a shorter path and restart OmniWM."
+                String(
+                    ui: "The socket path for foot's server is longer than 103 bytes. Set OMNIWM_SOCKET to a shorter path and restart OmniWM."
+                )
             case .socketUnavailable:
-                "OmniWM could not prepare a private socket for foot's server."
+                String(ui: "OmniWM could not prepare a private socket for foot's server.")
             case .launchFailed:
-                "OmniWM could not start foot's server."
+                String(ui: "OmniWM could not start foot's server.")
             case .starting:
-                "foot's server is starting. Press the Quake Terminal shortcut again in a moment."
+                String(ui: "foot's server is starting. Press the Quake Terminal shortcut again in a moment.")
             case .serverUnavailable:
-                "foot's server stopped. Press the Quake Terminal shortcut again to start it."
+                String(ui: "foot's server stopped. Press the Quake Terminal shortcut again to start it.")
             case .commandRejected:
-                "foot did not accept the Quake Terminal command. Update foot for macOS to 1.28.0-macos.8 or newer."
+                String(
+                    ui: "foot did not accept the Quake Terminal command. Update foot for macOS to 1.28.0-macos.8 or newer."
+                )
             case .noReply:
-                "foot's server did not reply. OmniWM left it running."
+                String(ui: "foot's server did not reply. OmniWM left it running.")
             case .displayUnavailable:
-                "OmniWM could not find a display area for foot's Quake terminal."
+                String(ui: "OmniWM could not find a display area for foot's Quake terminal.")
             case let .serverExited(status):
-                "foot's server exited with status \(status)."
+                String(ui: "foot's server exited with status \(status).")
             }
         }
 

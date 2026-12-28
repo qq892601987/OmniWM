@@ -25,7 +25,7 @@ struct OverviewSettingsTab: View {
             Section("Layout") {
                 SettingsSliderRow(
                     field: .init(.overviewZoom),
-                    label: "Zoom",
+                    label: String(ui: "Zoom"),
                     value: Bindable(settings.overview).zoom,
                     range: 0.5 ... 1.5,
                     step: 0.05,
@@ -46,7 +46,7 @@ struct OverviewSettingsTab: View {
                     .settingsField(.overviewInvertScrollDirection)
                 SettingsSliderRow(
                     field: .init(.overviewMouseScrollSpeed),
-                    label: "Mouse Wheel Speed",
+                    label: String(ui: "Mouse Wheel Speed"),
                     value: Bindable(settings.overview).mouseScrollSpeed,
                     range: 0.05 ... 2,
                     step: 0.05,

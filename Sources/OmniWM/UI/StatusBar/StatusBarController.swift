@@ -247,7 +247,7 @@ final class StatusBarController: NSObject {
                 pills: pills
             )
         )
-        button.setAccessibilityHelp("Press to open OmniWM controls.")
+        button.setAccessibilityHelp(String(ui: "Press to open OmniWM controls."))
     }
 
     func refreshWorkspaces(onlyIfWorkspaceChanged: Bool = false) {
@@ -451,12 +451,15 @@ extension StatusBarController {
 
     static func statusToolTip(_ icon: StatusIconKey) -> String? {
         switch icon.profile {
-        case .problem: return "OmniWM — recording diagnostics (auto-stops in 10 min)"
-        case .performance: return "OmniWM — measuring performance (auto-stops in 10 min)"
+        case .problem: return String(ui: "OmniWM — recording diagnostics (auto-stops in 10 min)")
+        case .performance: return String(ui: "OmniWM — measuring performance (auto-stops in 10 min)")
         case nil: break
         }
-        if icon.inputUnavailable { return "Some input features are unavailable. Open Diagnostics for details." }
-        if icon.secureInput { return "Secure Input is on: Option shortcuts are paused" }
+        if icon
+            .inputUnavailable
+        { return String(ui: "Some input features are unavailable. Open Diagnostics for details.")
+        }
+        if icon.secureInput { return String(ui: "Secure Input is on: Option shortcuts are paused") }
         if icon.mode != .normal { return keyboardModeToolTip(icon.mode, name: icon.modeName) }
         return icon.layout.map(layoutDisplayName)
     }
@@ -466,24 +469,24 @@ extension StatusBarController {
         case .problem:
             return stateSymbol(
                 "record.circle.fill", color: .systemRed,
-                description: "OmniWM, recording diagnostics"
+                description: String(ui: "OmniWM, recording diagnostics")
             )
         case .performance:
             return stateSymbol(
                 "gauge.with.dots.needle.67percent", color: .systemBlue,
-                description: "OmniWM, measuring performance"
+                description: String(ui: "OmniWM, measuring performance")
             )
         case nil: break
         }
         if icon.inputUnavailable {
             return stateSymbol(
                 "exclamationmark.triangle.fill", color: .systemOrange,
-                description: "OmniWM, some input features are unavailable"
+                description: String(ui: "OmniWM, some input features are unavailable")
             )
         }
         if icon.secureInput {
             let image = OmniWMBrandMark.secureInputStatusImage(pointSize: statusIconPointSize, tint: .labelColor)
-            image.accessibilityDescription = "OmniWM, Secure Input is on"
+            image.accessibilityDescription = String(ui: "OmniWM, Secure Input is on")
             return image
         }
         if icon.mode != .normal { return keyboardModeStatusImage(icon.mode, name: icon.modeName) }

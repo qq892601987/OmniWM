@@ -23,26 +23,26 @@ struct ShellDesktopBarDisplayInspector: View {
         }
         Section("Position & Level") {
             picker(
-                "Position",
+                String(ui: "Position"),
                 setting: ("position", \.position),
                 fallback: inherited.position,
                 options: WorkspaceBarPosition.allCases,
                 title: { $0.displayName }
             )
-            toggle("Full Width", setting: ("fullWidth", \.fullWidth), fallback: inherited.fullWidth)
+            toggle(String(ui: "Full Width"), setting: ("fullWidth", \.fullWidth), fallback: inherited.fullWidth)
                 .help("Span the whole edge of the screen, with each widget group pinned to its start, center, or end")
             if settings.fullWidth ?? inherited.fullWidth,
                [.belowMenuBar, .bottom].contains(settings.position ?? inherited.position)
             {
                 toggle(
-                    "Ignore Side Dock",
+                    String(ui: "Ignore Side Dock"),
                     setting: ("fullWidthIgnoresDock", \.fullWidthIgnoresDock),
                     fallback: inherited.fullWidthIgnoresDock
                 )
                 .help("Span the whole display width instead of stopping at a visible side Dock")
             }
             picker(
-                "Window Level",
+                String(ui: "Window Level"),
                 setting: ("windowLevel", \.windowLevel),
                 fallback: inherited.windowLevel,
                 options: WorkspaceBarWindowLevel.allCases,
@@ -50,15 +50,15 @@ struct ShellDesktopBarDisplayInspector: View {
             )
             .help(WorkspaceBarWindowLevel.overMenuBarHelp)
             SettingsDisclosure("Advanced Positioning") {
-                offset("X Offset", setting: ("xOffset", \.xOffset), fallback: inherited.xOffset)
+                offset(String(ui: "X Offset"), setting: ("xOffset", \.xOffset), fallback: inherited.xOffset)
                     .help("Horizontal offset (negative = left, positive = right)")
-                offset("Y Offset", setting: ("yOffset", \.yOffset), fallback: inherited.yOffset)
+                offset(String(ui: "Y Offset"), setting: ("yOffset", \.yOffset), fallback: inherited.yOffset)
                     .help("Vertical offset (negative = down, positive = up)")
             }
         }
         Section("Screen Placement") {
             toggle(
-                "Reserve Space for Workspace Bar",
+                String(ui: "Reserve Space for Workspace Bar"),
                 setting: ("reserveLayoutSpace", \.reserveLayoutSpace),
                 fallback: inherited.reserveLayoutSpace
             )
@@ -67,7 +67,7 @@ struct ShellDesktopBarDisplayInspector: View {
             )
             if settings.fullWidth ?? inherited.fullWidth {
                 picker(
-                    "Notch Mode",
+                    String(ui: "Notch Mode"),
                     setting: ("fullWidthNotchMode", \.fullWidthNotchMode),
                     fallback: inherited.fullWidthNotchMode,
                     options: WorkspaceBarFullWidthNotchMode.allCases,
@@ -75,14 +75,14 @@ struct ShellDesktopBarDisplayInspector: View {
                 )
             } else {
                 picker(
-                    "Notch Mode",
+                    String(ui: "Notch Mode"),
                     setting: ("notchMode", \.notchMode),
                     fallback: inherited.notchMode,
                     options: WorkspaceBarNotchMode.allCases,
                     title: { $0.displayName }
                 )
                 slider(
-                    "Active Zone Width",
+                    String(ui: "Active Zone Width"),
                     setting: ("notchActiveZoneWidth", \.notchActiveZoneWidth),
                     fallback: inherited.notchActiveZoneWidth,
                     range: 100 ... 400,
@@ -102,7 +102,7 @@ struct ShellDesktopBarDisplayInspector: View {
                     .id(editor.displayTarget(monitor, key: "fillLeftOfNotchWidth"))
                     LabeledContent("Fill Width Override") {
                         status(
-                            "Fill Width",
+                            String(ui: "Fill Width"),
                             key: "fillLeftOfNotchWidth",
                             path: \.fillLeftOfNotchWidth
                         )
@@ -113,7 +113,7 @@ struct ShellDesktopBarDisplayInspector: View {
         }
         Section("Appearance") {
             slider(
-                "Bar Thickness",
+                String(ui: "Bar Thickness"),
                 setting: ("height", \.height),
                 fallback: inherited.height,
                 range: 20 ... 200,
@@ -121,7 +121,7 @@ struct ShellDesktopBarDisplayInspector: View {
                 format: { "\(Int($0)) pt" }
             )
             slider(
-                "Background Opacity",
+                String(ui: "Background Opacity"),
                 setting: ("backgroundOpacity", \.backgroundOpacity),
                 fallback: inherited.backgroundOpacity,
                 range: 0 ... 1,
@@ -129,7 +129,7 @@ struct ShellDesktopBarDisplayInspector: View {
                 format: { "\(Int($0 * 100))%" }
             )
             slider(
-                "Inactive Icon Opacity",
+                String(ui: "Inactive Icon Opacity"),
                 setting: ("inactiveIconOpacity", \.inactiveIconOpacity),
                 fallback: inherited.inactiveIconOpacity ?? 0.5,
                 range: 0 ... 1,
@@ -138,25 +138,25 @@ struct ShellDesktopBarDisplayInspector: View {
             )
             .help("Opacity of app icons that are not focused")
             toggle(
-                "Transparent Background",
+                String(ui: "Transparent Background"),
                 setting: ("transparentBackground", \.transparentBackground),
                 fallback: inherited.transparentBackground
             )
             .help("Hide the workspace bar material, tint, and border while keeping its contents interactive.")
             toggle(
-                "Solid Black Background",
+                String(ui: "Solid Black Background"),
                 setting: ("solidBlackBackground", \.solidBlackBackground),
                 fallback: inherited.solidBlackBackground
             )
             .help("Fill the workspace bar with fully opaque black, overriding the tint, material, and border.")
             toggle(
-                "Show Item Backgrounds",
+                String(ui: "Show Item Backgrounds"),
                 setting: ("showItemBackgrounds", \.showItemBackgrounds),
                 fallback: inherited.showItemBackgrounds
             )
             .help("Show material backgrounds behind workspace groups, floating windows, scratchpad, and stats.")
             toggle(
-                "Show Accent Highlights",
+                String(ui: "Show Accent Highlights"),
                 setting: ("showAccentHighlights", \.showAccentHighlights),
                 fallback: inherited.showAccentHighlights
             )
@@ -164,7 +164,7 @@ struct ShellDesktopBarDisplayInspector: View {
         }
         Section("Workspace Bar Behavior") {
             toggle(
-                "Enable Workspace Bar",
+                String(ui: "Enable Workspace Bar"),
                 setting: ("enabled", \.enabled),
                 fallback: inherited.enabled
             )
@@ -172,28 +172,28 @@ struct ShellDesktopBarDisplayInspector: View {
                 SettingsCaption("Display settings are saved while the global Workspace Bar is off.")
             }
             toggle(
-                "Show Workspace Labels",
+                String(ui: "Show Workspace Labels"),
                 setting: ("showLabels", \.showLabels),
                 fallback: inherited.showLabels
             )
             toggle(
-                "Show Floating Windows",
+                String(ui: "Show Floating Windows"),
                 setting: ("showFloatingWindows", \.showFloatingWindows),
                 fallback: inherited.showFloatingWindows
             )
             toggle(
-                "Deduplicate App Icons",
+                String(ui: "Deduplicate App Icons"),
                 setting: ("deduplicateAppIcons", \.deduplicateAppIcons),
                 fallback: inherited.deduplicateAppIcons
             )
             .help("Group workspace windows by app with badge counts; scratchpad pills always group by app")
             toggle(
-                "Hide Empty Workspaces",
+                String(ui: "Hide Empty Workspaces"),
                 setting: ("hideEmptyWorkspaces", \.hideEmptyWorkspaces),
                 fallback: inherited.hideEmptyWorkspaces
             )
             toggle(
-                "Automatically hide and show the workspace bar",
+                String(ui: "Automatically hide and show the workspace bar"),
                 setting: ("autoHide", \.autoHide),
                 fallback: inherited.autoHide
             )
@@ -227,7 +227,7 @@ struct ShellDesktopBarDisplayInspector: View {
         path: WritableKeyPath<MonitorBarSettings, Value?>
     ) -> some View {
         if hasOverride(key, path: path) {
-            ResetIconButton(title: "Reset \(label) to Style default") { reset(key, path: path) }
+            ResetIconButton(title: String(ui: "Reset \(label) to Style default")) { reset(key, path: path) }
         } else {
             Text("Style default")
                 .font(.caption)

@@ -56,23 +56,23 @@ extension StatusBarController {
     ) -> String {
         var components: [String] = []
         if isRecording {
-            components.append("Recording diagnostics")
+            components.append(String(ui: "Recording diagnostics"))
         }
         if isSecureInputActive {
-            components.append("Secure Input is on")
+            components.append(String(ui: "Secure Input is on"))
         }
         if !pills.isEmpty {
             components.append(contentsOf: pills.map(\.accessibilityText))
         } else if let workspaceLabel, !workspaceLabel.isEmpty {
-            components.append("Workspace \(workspaceLabel)")
+            components.append(String(ui: "Workspace \(workspaceLabel)"))
         }
         if let focusedAppName, !focusedAppName.isEmpty {
-            components.append("Focused app \(focusedAppName)")
+            components.append(String(ui: "Focused app \(focusedAppName)"))
         }
         if let layout {
             components.append(Self.layoutDisplayName(layout))
         }
-        return components.isEmpty ? "Window manager controls" : components
+        return components.isEmpty ? String(ui: "Window manager controls") : components
             .joined(separator: ", ")
     }
 

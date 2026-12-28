@@ -19,7 +19,7 @@ struct HiddenBarMenuPage: Equatable, Sendable {
     let rows: [HiddenBarMenuRow]
     let backID: String?
 
-    static let unavailable = message("Unavailable")
+    static let unavailable = message(String(ui: "Unavailable"))
 
     static func message(_ message: String) -> Self {
         Self(title: nil, rows: [

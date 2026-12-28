@@ -49,25 +49,29 @@ enum AppSelfUpdateError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingArchive:
-            return "This release has no OmniWM download to install."
+            return String(ui: "This release has no OmniWM download to install.")
         case let .badStatus(statusCode):
-            return "GitHub returned HTTP \(statusCode) while downloading the update."
+            return String(ui: "GitHub returned HTTP \(statusCode) while downloading the update.")
         case .digestMismatch:
-            return "The downloaded update does not match the checksum GitHub published for it."
+            return String(ui: "The downloaded update does not match the checksum GitHub published for it.")
         case let .extractionFailed(status):
-            return "The downloaded update could not be unpacked (ditto exited with \(status))."
+            return String(ui: "The downloaded update could not be unpacked (ditto exited with \(status)).")
         case .missingApp:
-            return "The downloaded update does not contain OmniWM.app."
+            return String(ui: "The downloaded update does not contain OmniWM.app.")
         case let .versionMismatch(version):
-            return "The downloaded update contains version \(version), not the release that was offered."
+            return String(ui: "The downloaded update contains version \(version), not the release that was offered.")
         case let .untrustedSignature(status):
-            return "The downloaded update is not signed and notarized like this copy of OmniWM (error \(status))."
+            return String(
+                ui: "The downloaded update is not signed and notarized like this copy of OmniWM (error \(status))."
+            )
         case .invalidMinimumSystemVersion:
-            return "The downloaded update does not specify a valid minimum macOS version."
+            return String(ui: "The downloaded update does not specify a valid minimum macOS version.")
         case let .incompatibleSystemVersion(required, current):
-            return "This update requires macOS \(required) or later. This Mac is running macOS \(current)."
+            return String(ui: "This update requires macOS \(required) or later. This Mac is running macOS \(current).")
         case let .relaunchUnavailable(status):
-            return "The update is installed, but OmniWM could not prepare to reopen (error \(status)). Quit OmniWM and open it again to finish."
+            return String(
+                ui: "The update is installed, but OmniWM could not prepare to reopen (error \(status)). Quit OmniWM and open it again to finish."
+            )
         }
     }
 }

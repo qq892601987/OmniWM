@@ -27,7 +27,8 @@ extension CommunityCatalog {
                 payload, version: package.version, catalog: catalog, expected: expected
             )
         case .flex:
-            guard let flexRecipes else { throw ShellStyleInstaller.Failure("OmniFlex recipes aren't available here") }
+            guard let flexRecipes
+            else { throw ShellStyleInstaller.Failure(String(ui: "OmniFlex recipes aren't available here")) }
             guard let expected else {
                 _ = try await flexRecipes.install(payload, version: package.version, catalog: catalog)
                 return nil

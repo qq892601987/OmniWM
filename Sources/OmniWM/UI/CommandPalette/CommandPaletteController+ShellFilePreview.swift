@@ -117,18 +117,18 @@ extension CommandPaletteController {
     private static func fileDetails(_ item: LauncherFileResult) -> [ShellCommandPaletteData.Detail] {
         var details: [ShellCommandPaletteData.Detail] = []
         if let kind = item.kind {
-            details.append(.init(label: "Kind", value: kind))
+            details.append(.init(label: String(ui: "Kind"), value: kind))
         }
         if let size = item.size {
             details.append(.init(
-                label: "Size",
+                label: String(ui: "Size"),
                 value: ByteCountFormatter.string(fromByteCount: size, countStyle: .file)
             ))
         }
         let dates = [
-            ("Created", item.createdAt),
-            ("Modified", item.modifiedAt),
-            ("Last Opened", item.lastOpenedAt)
+            (String(ui: "Created"), item.createdAt),
+            (String(ui: "Modified"), item.modifiedAt),
+            (String(ui: "Last Opened"), item.lastOpenedAt)
         ]
         for (label, date) in dates {
             guard let date else { continue }

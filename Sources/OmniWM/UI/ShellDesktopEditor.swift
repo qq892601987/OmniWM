@@ -174,7 +174,7 @@ final class ShellDesktopEditor {
         guard !hasUnsavedChanges else {
             pendingTransition = transition
             if !writes.failures.isEmpty {
-                problem = "A change could not be saved. Retry or discard it first."
+                problem = String(ui: "A change could not be saved. Retry or discard it first.")
             }
             return false
         }
@@ -201,7 +201,7 @@ final class ShellDesktopEditor {
                 writes.retry(target)
             }
             guard await saveDrafts(), await writes.drain() else {
-                problem = "A change could not be saved. Retry or discard it first."
+                problem = String(ui: "A change could not be saved. Retry or discard it first.")
                 if case .leave = transition { navigation?.cancelNavigation() }
                 if transition.selection { syncRoute() }
                 return
@@ -277,7 +277,7 @@ final class ShellDesktopEditor {
 
     private func complete(_ transition: Transition) async -> Bool {
         guard await writes.drain() else {
-            problem = "A change could not be saved. Retry or discard it first."
+            problem = String(ui: "A change could not be saved. Retry or discard it first.")
             if case .leave = transition { navigation?.cancelNavigation() }
             if transition.selection { syncRoute() }
             return false

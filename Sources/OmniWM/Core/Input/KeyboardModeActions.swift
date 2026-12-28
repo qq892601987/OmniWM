@@ -8,10 +8,10 @@ import OmniWMIPC
 extension IPCKeyboardModeCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .togglePause: "Pause or Resume Shortcuts"
-        case .beginPrefix: "Begin Prefix"
-        case .toggleWindowMode: "Enter or Leave Window Mode"
-        case .exit: "Leave Keyboard Mode"
+        case .togglePause: String(ui: "Pause or Resume Shortcuts")
+        case .beginPrefix: String(ui: "Begin Prefix")
+        case .toggleWindowMode: String(ui: "Enter or Leave Window Mode")
+        case .exit: String(ui: "Leave Keyboard Mode")
         }
     }
 

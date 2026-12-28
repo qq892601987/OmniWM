@@ -40,7 +40,7 @@ struct LauncherEntryEditor: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    field("Name") {
+                    field(String(ui: "Name")) {
                         TextField("Name", text: $entry.name, prompt: Text("Name in Launcher"))
                             .accessibilityIdentifier("launcher-entry-name")
                     }
@@ -62,9 +62,11 @@ struct LauncherEntryEditor: View {
                         .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "command")
                     } else {
                         pathField(
-                            entry.kind == .application ? "Application" : "File", path: $entry.path,
+                            entry.kind == .application ? String(ui: "Application") : String(ui: "File"),
+                            path: $entry.path,
                             prompt: entry
-                                .kind == .application ? "Choose an application" : "Path to a script or executable",
+                                .kind == .application ? String(ui: "Choose an application") :
+                                String(ui: "Path to a script or executable"),
                             application: entry.kind == .application, autoName: true
                         )
                         .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "path")
@@ -131,14 +133,23 @@ struct LauncherEntryEditor: View {
             }
             .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "arguments")
             if entry.kind == .script {
-                pathField("Interpreter (optional)", path: $entry.interpreter, prompt: "Use the script’s shebang")
-                    .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "interpreter")
+                pathField(
+                    String(ui: "Interpreter (optional)"),
+                    path: $entry.interpreter,
+                    prompt: String(ui: "Use the script’s shebang")
+                )
+                .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "interpreter")
             }
         }
-        pathField("Working Folder", path: $entry.workingDirectory, prompt: "Home folder", directory: true)
-            .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "workingDirectory")
+        pathField(
+            String(ui: "Working Folder"),
+            path: $entry.workingDirectory,
+            prompt: String(ui: "Home folder"),
+            directory: true
+        )
+        .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "workingDirectory")
         HStack(alignment: .top, spacing: 16) {
-            field("Run In") {
+            field(String(ui: "Run In")) {
                 Picker("Run In", selection: $entry.terminal) {
                     ForEach(LauncherTerminal.allCases, id: \.self) { terminal in
                         Text(
@@ -150,7 +161,7 @@ struct LauncherEntryEditor: View {
                 }
             }
             .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "terminal")
-            field(entry.kind == .command ? "Command Shell" : "Environment Shell") {
+            field(entry.kind == .command ? String(ui: "Command Shell") : String(ui: "Environment Shell")) {
                 Picker("Shell", selection: $entry.shell) {
                     ForEach(LauncherShell.allCases, id: \.self) { shell in
                         Text(
@@ -171,7 +182,7 @@ struct LauncherEntryEditor: View {
     private var advancedFields: some View {
         VStack(alignment: .leading, spacing: 16) {
             if !runOnly {
-                field("Entry Type") {
+                field(String(ui: "Entry Type")) {
                     Picker("Entry Type", selection: $entry.kind) {
                         ForEach(LauncherEntry.Kind.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -179,13 +190,17 @@ struct LauncherEntryEditor: View {
                 }
                 .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "kind")
             }
-            field("Search Keywords") {
+            field(String(ui: "Search Keywords")) {
                 TextField("Search Keywords", text: $entry.keywords, prompt: Text("Optional search terms"))
             }
             .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "keywords")
             if entry.kind != .application {
-                pathField("Custom Shell Executable", path: $entry.shellExecutable, prompt: "Use the selected shell")
-                    .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "shellExecutable")
+                pathField(
+                    String(ui: "Custom Shell Executable"),
+                    path: $entry.shellExecutable,
+                    prompt: String(ui: "Use the selected shell")
+                )
+                .settingsField(.launcherEntries, row: entry.id.uuidString, leaf: "shellExecutable")
             }
         }
     }

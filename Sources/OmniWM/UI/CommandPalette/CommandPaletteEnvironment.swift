@@ -69,9 +69,9 @@ struct CommandPaletteEnvironment {
     var presentCommandFailure: (String) -> Void = { message in
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Command Palette"
+        alert.messageText = String(ui: "Command Palette")
         alert.informativeText = message
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: String(ui: "OK"))
         NSApp.activate(ignoringOtherApps: true)
         alert.runModal()
     }
@@ -278,12 +278,14 @@ struct CommandPaletteEnvironment {
     var confirmClearClipboardHistory: () -> Bool = {
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Clear Clipboard History?"
+        alert.messageText = String(ui: "Clear Clipboard History?")
         alert
             .informativeText =
-            "This removes unpinned clipboard history. Pinned items and the current system clipboard are unchanged."
-        alert.addButton(withTitle: "Clear")
-        alert.addButton(withTitle: "Cancel")
+            String(
+                ui: "This removes unpinned clipboard history. Pinned items and the current system clipboard are unchanged."
+            )
+        alert.addButton(withTitle: String(ui: "Clear"))
+        alert.addButton(withTitle: String(ui: "Cancel"))
         NSApp.activate(ignoringOtherApps: true)
         return alert.runModal() == .alertFirstButtonReturn
     }

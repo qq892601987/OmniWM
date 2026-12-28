@@ -112,7 +112,7 @@ final class WorkspaceBarPreviewPanel: NSPanel {
     ) -> CGSize? {
         guard !windows.isEmpty, maximumSize.height >= Self.textHeight + Self.padding * 2 else { return nil }
         let more: NSTextField? = overflowCount > 0
-            ? NSTextField(labelWithString: "+\(overflowCount) more") : nil
+            ? NSTextField(labelWithString: String(ui: "+\(overflowCount) more")) : nil
         more?.font = .systemFont(ofSize: 11, weight: .medium)
         more?.textColor = .secondaryLabelColor
         more?.lineBreakMode = .byTruncatingTail

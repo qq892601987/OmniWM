@@ -30,7 +30,8 @@ struct SettingsTableEdit {
         let others = changes.filter { change in
             !reviewed.contains(where: { change.path.starts(with: $0) || $0.starts(with: change.path) })
         }
-        if !others.isEmpty { questions.append("Also save:\n" + others.map(\.summary).joined(separator: "\n")) }
+        if !others
+            .isEmpty { questions.append(String(ui: "Also save:\n") + others.map(\.summary).joined(separator: "\n")) }
     }
 
     func text(_ range: Range<Int>) -> String {
@@ -46,7 +47,9 @@ struct SettingsTableEdit {
     mutating func rewrite(_ node: Node, within bytes: Range<Int>) throws -> Replacement? {
         guard needsEdit(node) else { return nil }
         guard let field = document.fields[node.source] else {
-            throw SettingsLuauError(message: "Settings cannot locate \(node.source.joined(separator: ".")).")
+            throw SettingsLuauError(
+                message: String(ui: "Settings cannot locate \(node.source.joined(separator: ".")).")
+            )
         }
         var replacement: Replacement
         if let table = document.tables[node.source], case let .record(new) = node.new,
@@ -80,7 +83,7 @@ struct SettingsTableEdit {
             literal = value.literal().replacingOccurrences(of: "\n", with: newline)
         }
         if hasCode(at: node.source) {
-            let scope = node.model.isEmpty ? "all returned settings" : node.model.joined(separator: ".")
+            let scope = node.model.isEmpty ? String(ui: "all returned settings") : node.model.joined(separator: ".")
             let expression = text(field.bytes)
             switch node.new {
             case .record:
@@ -89,15 +92,22 @@ struct SettingsTableEdit {
                 }.joined(separator: "\n")
                 questions
                     .append(
-                        "Line \(field.line) calculates \(scope) using:\n\(expression)\n\nYour edit:\n\(requested)\n\nReplace this entire group? All values below, including the other fields, will become fixed:\n\(literal)"
+                        String(
+                            ui: "Line \(field.line) calculates \(scope) using:\n\(expression)\n\nYour edit:\n\(requested)\n\nReplace this entire group? All values below, including the other fields, will become fixed:\n\(literal)"
+                        )
                     )
             case .list:
                 questions
                     .append(
-                        "Line \(field.line) calculates \(scope) using:\n\(expression)\n\nReplace this list? These are all the rows that will become fixed:\n\(literal)"
+                        String(
+                            ui: "Line \(field.line) calculates \(scope) using:\n\(expression)\n\nReplace this list? These are all the rows that will become fixed:\n\(literal)"
+                        )
                     )
             default:
-                questions.append("Line \(field.line) calculates \(scope). Replace \(expression) with \(literal)?")
+                questions
+                    .append(
+                        String(ui: "Line \(field.line) calculates \(scope). Replace \(expression) with \(literal)?")
+                    )
             }
             fixed.append(node.model)
         }
@@ -116,7 +126,9 @@ struct SettingsTableEdit {
         guard hasCode(at: source), let field = document.fields[source] else { return }
         questions
             .append(
-                "Remove \(model.joined(separator: "."))? Line \(field.line) contains code:\n\(text(field.bytes))\n\nRemoved value:\n\(value?.literal() ?? "nil")"
+                String(
+                    ui: "Remove \(model.joined(separator: "."))? Line \(field.line) contains code:\n\(text(field.bytes))\n\nRemoved value:\n\(value?.literal() ?? "nil")"
+                )
             )
         removals.append(model)
     }

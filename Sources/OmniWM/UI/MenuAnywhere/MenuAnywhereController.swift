@@ -298,9 +298,9 @@ final class MenuAnywhereController: NSObject, NSMenuDelegate {
         case let .loaded(items) where !items.isEmpty:
             items.forEach(menu.addItem)
         case .loaded:
-            if showsStatus { menu.addItem(statusItem(title: "(No items)")) }
+            if showsStatus { menu.addItem(statusItem(title: String(ui: "(No items)"))) }
         case .unavailable:
-            menu.addItem(statusItem(title: "(Unavailable)"))
+            menu.addItem(statusItem(title: String(ui: "(Unavailable)")))
         }
     }
 

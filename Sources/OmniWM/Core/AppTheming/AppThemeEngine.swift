@@ -14,17 +14,21 @@ enum AppThemeEngineError: Error, Equatable, LocalizedError {
     var errorDescription: String? {
         switch self {
         case let .changedOutsideOmniWM(paths):
-            "\(paths.joined(separator: ", ")) has changes OmniWM didn’t make. Review and replace it to continue."
+            String(
+                ui: "\(paths.joined(separator: ", ")) has changes OmniWM didn’t make. Review and replace it to continue."
+            )
         case let .unreadableTemplate(path):
-            "The template \(path) can’t be read"
+            String(ui: "The template \(path) can’t be read")
         case let .notText(path):
-            "\(path) isn’t a UTF-8 text file"
+            String(ui: "\(path) isn’t a UTF-8 text file")
         case let .sharedOutput(path, owner):
-            "\(path) is already written by \(owner). Choose another output file."
+            String(ui: "\(path) is already written by \(owner). Choose another output file.")
         case let .unreadable(path, reason):
-            "\(path) can’t be read: \(reason)"
+            String(ui: "\(path) can’t be read: \(reason)")
         case let .blockedGhosttySelection(paths):
-            "\(paths.joined(separator: ", ")) sets a theme but is outside the folders OmniWM writes. Comment that line out yourself."
+            String(
+                ui: "\(paths.joined(separator: ", ")) sets a theme but is outside the folders OmniWM writes. Comment that line out yourself."
+            )
         }
     }
 }
@@ -105,8 +109,8 @@ struct AppThemeEngine: Sendable {
                     date: now(),
                     outcome: names.isEmpty ? .unchanged : .updated,
                     message: names.isEmpty
-                        ? "Already up to date"
-                        : "Wrote \(names.joined(separator: ", "))"
+                        ? String(ui: "Already up to date")
+                        : String(ui: "Wrote \(names.joined(separator: ", "))")
                 )
             } catch is AppThemeCancelled {
                 continue

@@ -178,7 +178,7 @@ struct TrackpadGesturesSettingsPanel: View {
             )
             SettingsSliderRow(
                 field: .init(.gesturesWorkspaceSwipeSensitivity),
-                label: "Swipe sensitivity",
+                label: String(ui: "Swipe sensitivity"),
                 value: Bindable(settings.gestures).workspaceSwipeSensitivity,
                 range: GestureSettings.workspaceSwipeSensitivityRange,
                 step: 0.1,
@@ -213,7 +213,7 @@ struct TrackpadGesturesSettingsPanel: View {
         Group {
             SettingsSliderRow(
                 field: .init(.gesturesScrollSensitivity),
-                label: "Scroll sensitivity",
+                label: String(ui: "Scroll sensitivity"),
                 value: Bindable(settings.gestures).scrollSensitivity,
                 range: 0.1 ... 100.0,
                 step: 0.1,
@@ -241,7 +241,7 @@ struct TrackpadGesturesSettingsPanel: View {
             )
             SettingsSliderRow(
                 field: .init(.gesturesMouseWheelSensitivity),
-                label: "Mouse wheel sensitivity",
+                label: String(ui: "Mouse wheel sensitivity"),
                 value: Bindable(settings.gestures).mouseWheelSensitivity,
                 range: GestureSettings.mouseWheelSensitivityRange,
                 step: 0.1,
@@ -257,11 +257,11 @@ struct TrackpadGesturesSettingsPanel: View {
     private var sharedControls: some View {
         Section("Shared Gesture Controls") {
             windowSpeedRow(
-                "Move speed", field: .gesturesWindowMoveSensitivity,
+                String(ui: "Move speed"), field: .gesturesWindowMoveSensitivity,
                 value: Bindable(settings.gestures).windowMoveSensitivity
             )
             windowSpeedRow(
-                "Resize speed",
+                String(ui: "Resize speed"),
                 field: .gesturesWindowGestureSensitivity,
                 value: Bindable(settings.gestures).windowResizeSensitivity
             )
@@ -287,19 +287,21 @@ struct TrackpadGesturesSettingsPanel: View {
     private func description(for action: GestureAssignmentAction) -> String {
         switch action {
         case .columns:
-            "Scroll along the Niri layout direction. Also enables modified mouse-wheel scrolling."
+            String(ui: "Scroll along the Niri layout direction. Also enables modified mouse-wheel scrolling.")
         case .workspaces:
             if settings.gestures.workspaceSwipeAxisLockedToVertical {
-                "Switch workspaces under the pointer; perpendicular to column scrolling in Niri."
+                String(ui: "Switch workspaces under the pointer; perpendicular to column scrolling in Niri.")
             } else {
-                "Switch workspaces under the pointer with \(settings.gestures.workspaceSwipeAxis.localizedSwipePhrase)."
+                String(
+                    ui: "Switch workspaces under the pointer with \(settings.gestures.workspaceSwipeAxis.localizedSwipePhrase)."
+                )
             }
         case .overview:
-            "Swipe up to open Overview and down to close it."
+            String(ui: "Swipe up to open Overview and down to close it.")
         case .move:
-            "Drag without clicking to rearrange tiled windows on the same display."
+            String(ui: "Drag without clicking to rearrange tiled windows on the same display.")
         case .resize:
-            "Drag without clicking to resize the nearest movable window edges."
+            String(ui: "Drag without clicking to resize the nearest movable window edges.")
         }
     }
 

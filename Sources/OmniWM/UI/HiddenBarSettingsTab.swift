@@ -154,7 +154,7 @@ struct HiddenBarSettingsTab: View {
                 "Right-click or Option-click the OmniWM menu-bar icon to show the hidden icons below the workspace bar. Click an icon to open its menu."
             )
             SettingsSliderRow(
-                label: "Rehide Delay",
+                label: String(ui: "Rehide Delay"),
                 value: rehideIntervalBinding,
                 range: 2 ... 30,
                 step: 1,

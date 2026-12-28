@@ -13,8 +13,8 @@ enum ScratchpadAction: Equatable, Hashable {
 extension ScratchpadAction {
     func actionDisplayName() -> String {
         switch self {
-        case let .assign(index): "Toggle Scratchpad \(index) Assignment for Focused Window"
-        case let .toggle(index): "Toggle Scratchpad \(index)"
+        case let .assign(index): String(ui: "Toggle Scratchpad \(index) Assignment for Focused Window")
+        case let .toggle(index): String(ui: "Toggle Scratchpad \(index)")
         }
     }
 

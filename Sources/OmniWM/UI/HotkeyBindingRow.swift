@@ -79,7 +79,7 @@ struct HotkeyBindingRow: View {
                     .settingsField(.hotkeys, row: binding.id, leaf: "modeKey")
                 }
 
-                ResetIconButton(title: "Reset \(binding.command.displayName) to default") {
+                ResetIconButton(title: String(ui: "Reset \(binding.command.displayName) to default")) {
                     recordingTarget = nil
                     onResetBindings(binding.id)
                 }
@@ -151,11 +151,11 @@ struct HotkeyBindingRow: View {
 
     private var accessibilityValue: String {
         var parts = [
-            "Shortcut \(HotkeySettingsDisplayModel.humanReadableString(for: displayedTrigger))",
-            "Scope \(scope)"
+            String(ui: "Shortcut \(HotkeySettingsDisplayModel.humanReadableString(for: displayedTrigger))"),
+            String(ui: "Scope \(scope)")
         ]
         if pausedDuringSecureInput {
-            parts.append("Paused during Secure Input")
+            parts.append(String(ui: "Paused during Secure Input"))
         }
         if let failureReason {
             parts.append(failureMessage(for: failureReason))
@@ -168,35 +168,37 @@ struct HotkeyBindingRow: View {
     private var scriptOverrideNotes: [String] {
         scriptOverrides.map {
             switch $0 {
-            case .shortcut: "Shortcut overridden by init.luau"
-            case .modeKey: "Mode key overridden by init.luau"
+            case .shortcut: String(ui: "Shortcut overridden by init.luau")
+            case .modeKey: String(ui: "Mode key overridden by init.luau")
             }
         }
     }
 
     static var secureInputTip: String {
-        "Shortcuts marked “Paused during Secure Input” stop working while another app uses Secure Input. Add Control or Command to keep them working."
+        String(
+            ui: "Shortcuts marked “Paused during Secure Input” stop working while another app uses Secure Input. Add Control or Command to keep them working."
+        )
     }
 
     private func failureMessage(for reason: HotkeyRegistrationFailureReason) -> String {
         switch reason {
         case .duplicateBinding:
-            return "Failed to register: this key combination is already assigned to another OmniWM command"
+            return String(ui: "Failed to register: this key combination is already assigned to another OmniWM command")
         case .systemReserved:
-            return "Failed to register: this key combination may be reserved by the system"
+            return String(ui: "Failed to register: this key combination may be reserved by the system")
         case .eventTapUnavailable:
-            return "OmniWM could not capture input. If this continues, open Diagnostics to retry."
+            return String(ui: "OmniWM could not capture input. If this continues, open Diagnostics to retry.")
         }
     }
 
     static func modeKeyFailureMessage(_ failure: KeyboardModeKeyFailure) -> String {
         switch failure {
         case .duplicateKey:
-            "Another command has the same mode key"
+            String(ui: "Another command has the same mode key")
         case .overlapsShortcut:
-            "A shortcut already uses this key"
+            String(ui: "A shortcut already uses this key")
         case .unsupportedKey:
-            "A mode key is a single key, optionally with Shift. Escape always leaves the mode."
+            String(ui: "A mode key is a single key, optionally with Shift. Escape always leaves the mode.")
         }
     }
 }
@@ -231,7 +233,7 @@ private struct HotkeyBindingControl: View {
         HStack(spacing: 8) {
             if isRecordingChord {
                 KeyRecorderView(
-                    accessibilityLabel: "Recording hotkey for \(commandName)",
+                    accessibilityLabel: String(ui: "Recording hotkey for \(commandName)"),
                     allowsBareKeys: isPresentationLocal,
                     allowsMouseButtons: !isPresentationLocal,
                     isHyperActive: isHyperActive,
@@ -292,10 +294,10 @@ private struct HotkeyBindingControl: View {
 
     private func sideAccessibilityValue(_ side: ModifierSide) -> String {
         switch side {
-        case .either: "Either side"
-        case .left: "Left side"
-        case .right: "Right side"
-        case .both: "Both sides"
+        case .either: String(ui: "Either side")
+        case .left: String(ui: "Left side")
+        case .right: String(ui: "Right side")
+        case .both: String(ui: "Both sides")
         }
     }
 
@@ -322,7 +324,7 @@ private struct HotkeyModeKeyControl: View {
         HStack(spacing: 6) {
             if isRecording {
                 KeyRecorderView(
-                    accessibilityLabel: "Recording mode key for \(commandName)",
+                    accessibilityLabel: String(ui: "Recording mode key for \(commandName)"),
                     allowsBareKeys: true,
                     onCapture: onCaptured,
                     onCancel: onCancel
@@ -330,7 +332,7 @@ private struct HotkeyModeKeyControl: View {
                 .frame(minWidth: 120, minHeight: 34)
             } else {
                 Button(action: onStart) {
-                    Text(modeKey?.displayString ?? "Mode Key")
+                    Text(modeKey?.displayString ?? String(ui: "Mode Key"))
                         .foregroundStyle(modeKey == nil ? .secondary : .primary)
                         .lineLimit(1)
                         .frame(minWidth: 64, alignment: .center)

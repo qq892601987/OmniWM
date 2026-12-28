@@ -66,35 +66,35 @@ struct ShellWeather: Equatable, Sendable {
 
     static func condition(code: Int, day: Bool) -> (name: String, symbol: String) {
         switch code {
-        case 0: ("Clear", day ? "sun.max" : "moon.stars")
+        case 0: (String(ui: "Clear", context: "weather"), day ? "sun.max" : "moon.stars")
         case 1,
-             2: ("Partly cloudy", day ? "cloud.sun" : "cloud.moon")
-        case 3: ("Overcast", "cloud")
+             2: (String(ui: "Partly cloudy"), day ? "cloud.sun" : "cloud.moon")
+        case 3: (String(ui: "Overcast"), "cloud")
         case 45,
-             48: ("Fog", "cloud.fog")
+             48: (String(ui: "Fog"), "cloud.fog")
         case 51,
              53,
-             55: ("Drizzle", "cloud.drizzle")
+             55: (String(ui: "Drizzle"), "cloud.drizzle")
         case 56,
              57,
              66,
-             67: ("Freezing rain", "cloud.sleet")
+             67: (String(ui: "Freezing rain"), "cloud.sleet")
         case 61,
              63,
              65,
              80,
              81,
-             82: ("Rain", "cloud.rain")
+             82: (String(ui: "Rain"), "cloud.rain")
         case 71,
              73,
              75,
              77,
              85,
-             86: ("Snow", "cloud.snow")
+             86: (String(ui: "Snow"), "cloud.snow")
         case 95,
              96,
-             99: ("Thunderstorms", "cloud.bolt.rain")
-        default: ("Unknown", "cloud")
+             99: (String(ui: "Thunderstorms"), "cloud.bolt.rain")
+        default: (String(ui: "Unknown"), "cloud")
         }
     }
 }

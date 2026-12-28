@@ -141,8 +141,8 @@ struct ShellIslandPlacementInspector: View {
                 }
                 if island.sizing == .fixed {
                     SettingsDisclosure("Advanced Surface Size") {
-                        envelope("Maximum Width", key: "width", value: island.width)
-                        envelope("Maximum Height", key: "height", value: island.height)
+                        envelope(String(ui: "Maximum Width"), key: "width", value: island.width)
+                        envelope(String(ui: "Maximum Height"), key: "height", value: island.height)
                         SettingsCaption(
                             "The style lays out its content inside this surface. These limits do not change the notch."
                         )

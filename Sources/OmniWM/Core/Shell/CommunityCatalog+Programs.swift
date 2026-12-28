@@ -34,7 +34,7 @@ extension CommunityCatalog {
             let programs = try ShellPackagePrograms.validate(payload, kind: .style).map(\.path)
             guard !offer.isReleaseTag || programs.isEmpty else {
                 throw ShellStyleInstaller.Failure(
-                    "\(payload.name) can't be installed: official styles never include programs"
+                    String(ui: "\(payload.name) can't be installed: official styles never include programs")
                 )
             }
             return (payload, programs)

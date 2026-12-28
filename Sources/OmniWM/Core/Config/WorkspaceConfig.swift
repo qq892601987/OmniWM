@@ -16,9 +16,9 @@ enum LayoutType: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .defaultLayout: "Default"
-        case .niri: "Niri (Scrolling)"
-        case .dwindle: "Dwindle (BSP)"
+        case .defaultLayout: String(ui: "Default")
+        case .niri: String(ui: "Niri (Scrolling)")
+        case .dwindle: String(ui: "Dwindle (BSP)")
         }
     }
 }
@@ -31,9 +31,9 @@ enum MonitorAssignment: Equatable, Hashable {
 
     var displayName: String {
         switch self {
-        case .main: "Main"
-        case .secondary: "Secondary"
-        case .tertiary: "Tertiary"
+        case .main: String(ui: "Main")
+        case .secondary: String(ui: "Secondary")
+        case .tertiary: String(ui: "Tertiary")
         case let .specificDisplay(output): output.name
         }
     }

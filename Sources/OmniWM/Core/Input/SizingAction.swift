@@ -31,17 +31,17 @@ enum SizingAction: Equatable, Hashable {
 extension SizingAction {
     func actionDisplayName() -> String {
         switch self {
-        case .cycleSizeForward: "Cycle Size Forward"
-        case .cycleSizeBackward: "Cycle Size Backward"
-        case .cycleWindowPrimarySpanForward: "Cycle Window Primary Span Forward"
-        case .cycleWindowPrimarySpanBackward: "Cycle Window Primary Span Backward"
-        case .cycleWindowSecondarySpanForward: "Cycle Window Secondary Span Forward"
-        case .cycleWindowSecondarySpanBackward: "Cycle Window Secondary Span Backward"
-        case .balanceSizes: "Balance Sizes"
+        case .cycleSizeForward: String(ui: "Cycle Size Forward")
+        case .cycleSizeBackward: String(ui: "Cycle Size Backward")
+        case .cycleWindowPrimarySpanForward: String(ui: "Cycle Window Primary Span Forward")
+        case .cycleWindowPrimarySpanBackward: String(ui: "Cycle Window Primary Span Backward")
+        case .cycleWindowSecondarySpanForward: String(ui: "Cycle Window Secondary Span Forward")
+        case .cycleWindowSecondarySpanBackward: String(ui: "Cycle Window Secondary Span Backward")
+        case .balanceSizes: String(ui: "Balance Sizes")
         case let .setVisibleContainers(count): Self.visibleContainersTitle(count)
         case let .setCenterFocusedColumn(mode): Self.centerFocusedColumnTitle(mode)
-        case .undo: "Undo"
-        case .redo: "Redo"
+        case .undo: String(ui: "Undo")
+        case .redo: String(ui: "Redo")
         case .toggleContainerFullPrimarySpan,
              .expandContainerToAvailablePrimarySpan,
              .resetWindowSecondarySpan,
@@ -57,27 +57,27 @@ extension SizingAction {
 
     private static func visibleContainersTitle(_ count: Int) -> String {
         guard count > 0 else {
-            return "Set Visible Containers to Off"
+            return String(ui: "Set Visible Containers to Off")
         }
-        return "Set Visible Containers to \(count)"
+        return String(ui: "Set Visible Containers to \(count)")
     }
 
     private static func centerFocusedColumnTitle(_ mode: CenterFocusedColumn) -> String {
         switch mode {
-        case .never: "Center Focused Column: Never"
-        case .always: "Center Focused Column: Always"
-        case .onOverflow: "Center Focused Column: On Overflow"
+        case .never: String(ui: "Center Focused Column: Never")
+        case .always: String(ui: "Center Focused Column: Always")
+        case .onOverflow: String(ui: "Center Focused Column: On Overflow")
         }
     }
 
     private func spanTitle() -> String {
         switch self {
-        case .toggleContainerFullPrimarySpan: "Toggle Container Full Primary Span"
-        case .expandContainerToAvailablePrimarySpan: "Expand Container to Available Primary Span"
-        case .resetWindowSecondarySpan: "Reset Window Secondary Span"
-        case .setContainerPrimarySpan: "Set Container Primary Span"
-        case .setWindowPrimarySpan: "Set Window Primary Span"
-        case .setWindowSecondarySpan: "Set Window Secondary Span"
+        case .toggleContainerFullPrimarySpan: String(ui: "Toggle Container Full Primary Span")
+        case .expandContainerToAvailablePrimarySpan: String(ui: "Expand Container to Available Primary Span")
+        case .resetWindowSecondarySpan: String(ui: "Reset Window Secondary Span")
+        case .setContainerPrimarySpan: String(ui: "Set Container Primary Span")
+        case .setWindowPrimarySpan: String(ui: "Set Window Primary Span")
+        case .setWindowSecondarySpan: String(ui: "Set Window Secondary Span")
         case .resizeContainerPrimarySpan,
              .resizeWindowPrimarySpan,
              .resizeWindowSecondarySpan:
@@ -99,12 +99,12 @@ extension SizingAction {
 
     private func resizeTitle() -> String {
         switch self {
-        case .resizeContainerPrimarySpan(grow: true): "Grow Container Primary Span"
-        case .resizeContainerPrimarySpan(grow: false): "Shrink Container Primary Span"
-        case .resizeWindowPrimarySpan(grow: true): "Grow Window Primary Span"
-        case .resizeWindowPrimarySpan(grow: false): "Shrink Window Primary Span"
-        case .resizeWindowSecondarySpan(grow: true): "Grow Window Secondary Span"
-        case .resizeWindowSecondarySpan(grow: false): "Shrink Window Secondary Span"
+        case .resizeContainerPrimarySpan(grow: true): String(ui: "Grow Container Primary Span")
+        case .resizeContainerPrimarySpan(grow: false): String(ui: "Shrink Container Primary Span")
+        case .resizeWindowPrimarySpan(grow: true): String(ui: "Grow Window Primary Span")
+        case .resizeWindowPrimarySpan(grow: false): String(ui: "Shrink Window Primary Span")
+        case .resizeWindowSecondarySpan(grow: true): String(ui: "Grow Window Secondary Span")
+        case .resizeWindowSecondarySpan(grow: false): String(ui: "Shrink Window Secondary Span")
         case .cycleSizeForward,
              .cycleSizeBackward,
              .cycleWindowPrimarySpanForward,

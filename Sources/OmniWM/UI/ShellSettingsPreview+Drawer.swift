@@ -34,7 +34,7 @@ extension ShellSettingsPreview {
         var inputs: [ShellWidgetSourceLoader.Input] = []
         for (name, source) in zip(request.names, request.sources) {
             guard let source else {
-                panels[name] = .failed("\(ShellBarLayout.title(of: name)) is not installed.")
+                panels[name] = .failed(String(ui: "\(ShellBarLayout.title(of: name)) is not installed."))
                 continue
             }
             inputs.append(ShellWidgetSourceLoader.Input(
@@ -49,7 +49,7 @@ extension ShellSettingsPreview {
     static func drawerImage(_ id: String, request: Request, renderBudget: UInt64) async throws -> CGImage {
         let config = request.config
         guard let drawer = config.drawers.first(where: { $0.id == id }) else {
-            throw ShellScriptFailure(kind: .runtime, message: "This drawer no longer exists.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "This drawer no longer exists."))
         }
         var seen: Set<String> = []
         let inputs = drawer.widgets.filter { seen.insert($0).inserted }.compactMap { input($0, config: config) }
@@ -68,7 +68,7 @@ extension ShellSettingsPreview {
         }
         try Task.checkCancellation()
         guard !images.isEmpty else {
-            throw ShellScriptFailure(kind: .runtime, message: "This drawer has nothing to show.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "This drawer has nothing to show."))
         }
         return try compose(images, chrome: drawer.chrome, request: request)
     }
@@ -92,7 +92,10 @@ extension ShellSettingsPreview {
                   space: space,
                   bitmapInfo: CGBitmapInfo(alpha: .premultipliedLast)
               )
-        else { throw ShellScriptFailure(kind: .memory, message: "The drawer preview image could not be created.") }
+        else { throw ShellScriptFailure(
+            kind: .memory,
+            message: String(ui: "The drawer preview image could not be created.")
+        ) }
         context.scaleBy(x: scale, y: scale)
         if chrome, let appearance = NSAppearance(named: request.dark ? .darkAqua : .aqua) {
             var fill: CGColor?
@@ -118,7 +121,7 @@ extension ShellSettingsPreview {
             top -= ShellEdgeDrawer.spacing
         }
         guard let image = context.makeImage() else {
-            throw ShellScriptFailure(kind: .memory, message: "The drawer preview could not be rendered.")
+            throw ShellScriptFailure(kind: .memory, message: String(ui: "The drawer preview could not be rendered."))
         }
         return image
     }

@@ -30,7 +30,7 @@ struct MonitorOverridePicker: View {
     ) -> String {
         if let monitor = choice.monitor {
             let name = labels[monitor.id]?.numberedName ?? monitor.name
-            return monitor.isMain ? "\(name) (Main)" : name
+            return monitor.isMain ? String(ui: "\(name) (Main)") : name
         }
         var name = choice.name
         if let identity = choice.savedIdentifier,
@@ -38,6 +38,6 @@ struct MonitorOverridePicker: View {
         {
             name += " · " + identity
         }
-        return "\(name) (Disconnected)"
+        return String(ui: "\(name) (Disconnected)")
     }
 }

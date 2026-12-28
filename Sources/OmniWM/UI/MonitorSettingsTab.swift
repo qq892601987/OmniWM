@@ -81,7 +81,7 @@ struct MonitorSettingsTab: View {
     var body: some View {
         SettingsTabs(
             selection: Binding(get: { navigation.route.tab ?? "arrangement" }, set: { navigation.selectTab($0) }),
-            tabs: [("Arrangement", "arrangement"), ("Behavior", "behavior")]
+            tabs: [(String(ui: "Arrangement"), "arrangement"), (String(ui: "Behavior"), "behavior")]
         ) { tab in
             if tab != "behavior" {
                 Form { arrangementSections }
@@ -225,7 +225,7 @@ struct MonitorSettingsTab: View {
             Toggle(isOn: arrangesDisplays ? .constant(true) : Bindable(settings.pointer).enabled) {
                 HStack(spacing: 8) {
                     Text("Mouse Warp")
-                    MonitorBadge(text: "Recommended")
+                    MonitorBadge(text: String(ui: "Recommended"))
                 }
             }
             .settingsField(.mouseWarpEnabled)
@@ -353,7 +353,7 @@ private struct MonitorBadgeRow: View {
             }
 
             if isMain {
-                MonitorBadge(text: "Main")
+                MonitorBadge(text: String(ui: "Main"))
             }
         }
     }

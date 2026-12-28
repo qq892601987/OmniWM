@@ -65,7 +65,9 @@ final class GlobalWindowCornerPreferences {
     static let defaultDraftRadius = 16.0
     static let squareStoredRadius = 0.01
     static let radiusRange = 0.0 ... 64.0
-    static let relaunchMessage = "Fully quit and reopen affected apps to apply."
+    static var relaunchMessage: String {
+        String(ui: "Fully quit and reopen affected apps to apply.")
+    }
 
     private(set) var state: State = .systemDefault
     private(set) var draftRadius = defaultDraftRadius
@@ -86,7 +88,7 @@ final class GlobalWindowCornerPreferences {
     func refresh() {
         guard operations.synchronize() else {
             reportFailure(
-                "Couldn’t refresh the macOS window corner setting.",
+                String(ui: "Couldn’t refresh the macOS window corner setting."),
                 isRefreshFailure: true
             )
             return
@@ -141,7 +143,7 @@ final class GlobalWindowCornerPreferences {
               Self.radiusRange.contains(radius),
               radius == 0 || radius >= Self.squareStoredRadius
         else {
-            reportFailure("Choose Square or a corner radius from 0.01 to 64 points.")
+            reportFailure(String(ui: "Choose Square or a corner radius from 0.01 to 64 points."))
             return
         }
 
@@ -152,7 +154,7 @@ final class GlobalWindowCornerPreferences {
 
     private func apply(values: [String: Any], removedKeys: [String], expected: State) {
         guard operations.synchronize() else {
-            reportFailure("Couldn’t refresh the macOS window corner setting, so no change was made.")
+            reportFailure(String(ui: "Couldn’t refresh the macOS window corner setting, so no change was made."))
             return
         }
 
@@ -161,7 +163,7 @@ final class GlobalWindowCornerPreferences {
         guard !isManaged else {
             load(snapshot: previous)
             lastConfirmedObservation = ConfirmedObservation(snapshot: previous, isManaged: true)
-            reportFailure("This setting is managed by your organization.")
+            reportFailure(String(ui: "This setting is managed by your organization."))
             return
         }
 
@@ -170,7 +172,7 @@ final class GlobalWindowCornerPreferences {
             load(snapshot: previous)
             lastConfirmedObservation = ConfirmedObservation(snapshot: previous, isManaged: false)
             reportFailure(
-                "macOS could not confirm the window corner change. Its current value is unknown."
+                String(ui: "macOS could not confirm the window corner change. Its current value is unknown.")
             )
             return
         }
@@ -180,7 +182,9 @@ final class GlobalWindowCornerPreferences {
         lastConfirmedObservation = ConfirmedObservation(snapshot: confirmed, isManaged: false)
         guard Self.decode(confirmed) == expected else {
             reportFailure(
-                "The macOS window corner setting differs from the requested value. The current value was reloaded."
+                String(
+                    ui: "The macOS window corner setting differs from the requested value. The current value was reloaded."
+                )
             )
             return
         }

@@ -77,7 +77,9 @@ enum TOMLImportLaunch {
             file = file ?? shellLuau
         case let .failed(reason)?:
             sections.append(
-                "OmniWM couldn't convert shell/shell.toml: \(reason) The file is unchanged, and OmniWM will try again at the next launch."
+                String(
+                    ui: "OmniWM couldn't convert shell/shell.toml: \(reason) The file is unchanged, and OmniWM will try again at the next launch."
+                )
             )
             file = shellTOML
             shellFailed = true
@@ -110,12 +112,13 @@ enum TOMLImportLaunch {
     }
 
     private static func summary(of report: TOMLImportReport, from toml: String, to luau: String) -> String {
-        var lines = ["OmniWM converted \(toml) to \(luau). The TOML file is unchanged and is no longer read."]
+        var lines =
+            [String(ui: "OmniWM converted \(toml) to \(luau). The TOML file is unchanged and is no longer read.")]
         for (title, entries) in [
-            ("Carried over in a new form:", report.changed),
-            ("No longer supported, so left out:", report.retired),
-            ("Not recognized, so left out:", report.unknown),
-            ("Needs your attention:", report.unresolved)
+            (String(ui: "Carried over in a new form:"), report.changed),
+            (String(ui: "No longer supported, so left out:"), report.retired),
+            (String(ui: "Not recognized, so left out:"), report.unknown),
+            (String(ui: "Needs your attention:"), report.unresolved)
         ] where !entries.isEmpty {
             lines.append(title)
             lines += entries.map { "• \($0)" }

@@ -42,7 +42,9 @@ struct HotkeySettingsView: View {
             scriptBindings: controller.configScript?.effectiveBindings ?? []
         )
         HotkeySettingsPage(
-            subtitle: "Search commands, edit shortcuts, and review registration problems without leaving the settings window."
+            subtitle: String(
+                ui: "Search commands, edit shortcuts, and review registration problems without leaving the settings window."
+            )
         ) {
             if let diagnostic = controller.configScriptDiagnostic {
                 Section {
@@ -276,9 +278,9 @@ extension HotkeySettingsView {
     private func systemHyperTriggerFailureMessage(_ failure: SystemHyperTriggerFailure) -> String {
         switch failure {
         case .eventTapUnavailable:
-            "System Hyper could not capture input. If this continues, open Diagnostics to retry."
+            String(ui: "System Hyper could not capture input. If this continues, open Diagnostics to retry.")
         case .capsLockRemapUnavailable:
-            "System Hyper trigger is unavailable: Caps Lock remapping failed."
+            String(ui: "System Hyper trigger is unavailable: Caps Lock remapping failed.")
         }
     }
 

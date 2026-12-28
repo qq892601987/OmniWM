@@ -36,7 +36,7 @@ struct QuakePlacementOverrideControls: View {
                     provider == .kitty ? .quakeTerminalKittyPlacementWidthPercent :
                         .quakeTerminalFootPlacementWidthPercent
                 ),
-                label: "Width",
+                label: String(ui: "Width"),
                 value: Binding(
                     get: { [placement] in placement.wrappedValue?.widthPercent ?? current.widthPercent },
                     set: { [placement] in placement.wrappedValue?.widthPercent = $0 }
@@ -52,7 +52,7 @@ struct QuakePlacementOverrideControls: View {
                     provider == .kitty ? .quakeTerminalKittyPlacementHeightPercent :
                         .quakeTerminalFootPlacementHeightPercent
                 ),
-                label: "Height",
+                label: String(ui: "Height"),
                 value: Binding(
                     get: { [placement] in placement.wrappedValue?.heightPercent ?? current.heightPercent },
                     set: { [placement] in placement.wrappedValue?.heightPercent = $0 }
@@ -119,7 +119,7 @@ struct QuakeOpacityOverrideControls: View {
         if let current = opacity.wrappedValue {
             SettingsSliderRow(
                 field: .init(provider == .kitty ? .quakeTerminalKittyOpacity : .quakeTerminalFootOpacity),
-                label: "Quake Background Opacity",
+                label: String(ui: "Quake Background Opacity"),
                 value: Binding(
                     get: { [opacity] in opacity.wrappedValue ?? current },
                     set: { [opacity] in opacity.wrappedValue = $0 }

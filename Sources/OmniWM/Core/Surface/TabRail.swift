@@ -27,7 +27,7 @@ struct TabRailTabInfo: Equatable {
     var icon: NSImage?
 
     var accessibilityLabel: String {
-        let ordinal = "Tab \(visualIndex + 1)"
+        let ordinal = String(ui: "Tab \(visualIndex + 1)")
         switch (title?.nilIfEmpty, appName?.nilIfEmpty) {
         case let (title?, appName?):
             return "\(ordinal), \(title), \(appName)"

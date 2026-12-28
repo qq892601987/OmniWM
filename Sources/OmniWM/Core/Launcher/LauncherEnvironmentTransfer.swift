@@ -41,7 +41,7 @@ final class LauncherEnvironmentTransfer: Sendable {
         let descriptor = socket(AF_UNIX, SOCK_STREAM, 0)
         do {
             guard descriptor >= 0 else {
-                throw LauncherFailure("The launcher environment connection could not be created.")
+                throw LauncherFailure(String(ui: "The launcher environment connection could not be created."))
             }
             payload = try JSONEncoder().encode(LauncherHelperRequest(
                 argv: [request.executable] + request.arguments,
@@ -49,8 +49,8 @@ final class LauncherEnvironmentTransfer: Sendable {
                 environment: request.terminalEnvironment,
                 isolateEnvironment: isolateEnvironment,
                 holdOutput: holdOutput,
-                exitStatusLabel: "Exit status",
-                holdPrompt: "Press Return to close."
+                exitStatusLabel: String(ui: "Exit status"),
+                holdPrompt: String(ui: "Press Return to close.")
             ))
             try Self.openListener(descriptor, endpoint: endpoint)
         } catch {
@@ -70,7 +70,7 @@ final class LauncherEnvironmentTransfer: Sendable {
                 .finish(
                     .failure(
                         LauncherFailure(
-                            "The terminal did not receive the launcher environment in time."
+                            String(ui: "The terminal did not receive the launcher environment in time.")
                         )
                     )
                 )
@@ -85,7 +85,7 @@ final class LauncherEnvironmentTransfer: Sendable {
         address.sun_family = sa_family_t(AF_UNIX)
         let path = Array(endpoint.utf8CString)
         guard path.count <= MemoryLayout.size(ofValue: address.sun_path) else {
-            throw LauncherFailure("The launcher environment connection path is too long.")
+            throw LauncherFailure(String(ui: "The launcher environment connection path is too long."))
         }
         withUnsafeMutableBytes(of: &address.sun_path) { bytes in
             for (index, byte) in path.enumerated() { bytes[index] = UInt8(bitPattern: byte) }
@@ -96,7 +96,7 @@ final class LauncherEnvironmentTransfer: Sendable {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.bind(descriptor, $0, size) }
         }
         guard bound == 0, listen(descriptor, 1) == 0, fcntl(descriptor, F_SETFL, O_NONBLOCK) != -1 else {
-            throw LauncherFailure("The launcher environment connection could not be opened.")
+            throw LauncherFailure(String(ui: "The launcher environment connection could not be opened."))
         }
     }
 
@@ -113,7 +113,7 @@ final class LauncherEnvironmentTransfer: Sendable {
 
     func cancel() {
         queue.async {
-            self.finish(.failure(LauncherFailure("The terminal launch was canceled.")))
+            self.finish(.failure(LauncherFailure(String(ui: "The terminal launch was canceled."))))
         }
     }
 
@@ -124,7 +124,7 @@ final class LauncherEnvironmentTransfer: Sendable {
                 finish(
                     .failure(
                         LauncherFailure(
-                            "The terminal could not connect to its launcher environment."
+                            String(ui: "The terminal could not connect to its launcher environment.")
                         )
                     )
                 )
@@ -138,7 +138,7 @@ final class LauncherEnvironmentTransfer: Sendable {
             close(client)
             finish(
                 .failure(
-                    LauncherFailure("The terminal environment connection could not be configured.")
+                    LauncherFailure(String(ui: "The terminal environment connection could not be configured."))
                 )
             )
             return
@@ -151,7 +151,7 @@ final class LauncherEnvironmentTransfer: Sendable {
                 self
                     .finish(
                         .failure(
-                            LauncherFailure("The terminal could not read its launcher environment.")
+                            LauncherFailure(String(ui: "The terminal could not read its launcher environment."))
                         )
                     )
             } else if done {

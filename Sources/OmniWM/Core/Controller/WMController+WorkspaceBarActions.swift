@@ -72,8 +72,8 @@ extension WMController {
                     .init(
                         index: index,
                         name: settings.scratchpadLabel(for: rawValue)
-                            .map { "Scratchpad \(rawValue) — \($0)" }
-                            ?? "Scratchpad \(rawValue)"
+                            .map { String(ui: "Scratchpad \(rawValue) — \($0)") }
+                            ?? String(ui: "Scratchpad \(rawValue)")
                     )
                 }
             }
@@ -179,7 +179,7 @@ extension WMController {
         )
         if result == .workspaceStateConflict {
             commandHandler.scriptNotice.showTransient(
-                "No windows moved. Check for hidden, minimized or full-screen windows and finish any drag.",
+                String(ui: "No windows moved. Check for hidden, minimized or full-screen windows and finish any drag."),
                 at: currentMouseLocation()
             )
         }

@@ -30,7 +30,7 @@ extension CommunityCatalog {
         guard isCurrent(listing) else { return }
         guard case .update = status(of: listing), let receipt = receipt(for: listing) else { return }
         if let confirmed, confirmed.listing != listing || confirmed.receipt != receipt {
-            notice = "\(listing.name) changed. Review the update again."
+            notice = String(ui: "\(listing.name) changed. Review the update again.")
             return
         }
         if let prepared = confirmed?.prepared {
@@ -88,7 +88,7 @@ extension CommunityCatalog {
     private func requestDirectUpdate(_ listing: CommunityListing, receipt: ShellStyleInstaller.Receipt) async {
         if recipe(for: listing)?.enabled == true {
             guard recipeState(listing).running else {
-                notice = "Review \(listing.name) or keep it off before you update it."
+                notice = String(ui: "Review \(listing.name) or keep it off before you update it.")
                 return
             }
             return await requestRecipeUpdate(listing, receipt: receipt)
@@ -127,7 +127,7 @@ extension CommunityCatalog {
 
     func isCurrent(_ listing: CommunityListing) -> Bool {
         guard !isRemoved(listing), sorted.contains(listing) else {
-            notice = "\(listing.name) changed. Review the update again."
+            notice = String(ui: "\(listing.name) changed. Review the update again.")
             return false
         }
         return true

@@ -36,17 +36,19 @@ enum QuakeClipboardAlert {
     ) -> NSAlert {
         let alert = NSAlert()
         alert.alertStyle = .warning
-        let requester = programName.map { "\"\($0)\"" } ?? "A terminal application"
+        let requester = programName.map { "\"\($0)\"" } ?? String(ui: "A terminal application")
         switch kind {
         case .read:
-            alert.messageText = "Allow Clipboard Read?"
-            alert.informativeText = "\(requester) wants to read the contents of the clipboard."
+            alert.messageText = String(ui: "Allow Clipboard Read?")
+            alert.informativeText = String(ui: "\(requester) wants to read the contents of the clipboard.")
         case .write:
-            alert.messageText = "Allow Clipboard Write?"
-            alert.informativeText = "\(requester) wants to replace the contents of the clipboard."
+            alert.messageText = String(ui: "Allow Clipboard Write?")
+            alert.informativeText = String(ui: "\(requester) wants to replace the contents of the clipboard.")
         case .unsafePaste:
-            alert.messageText = "Allow Potentially Unsafe Paste?"
-            alert.informativeText = "The text being pasted contains characters that may run commands in the terminal."
+            alert.messageText = String(ui: "Allow Potentially Unsafe Paste?")
+            alert
+                .informativeText =
+                String(ui: "The text being pasted contains characters that may run commands in the terminal.")
         }
 
         let preview = preview(contents)
@@ -58,13 +60,13 @@ enum QuakeClipboardAlert {
         }
         if canRemember {
             alert.accessoryView = NSButton(
-                checkboxWithTitle: "Remember this choice for the session",
+                checkboxWithTitle: String(ui: "Remember this choice for the session"),
                 target: nil,
                 action: nil
             )
         }
-        alert.addButton(withTitle: "Deny")
-        alert.addButton(withTitle: "Allow")
+        alert.addButton(withTitle: String(ui: "Deny"))
+        alert.addButton(withTitle: String(ui: "Allow"))
         return alert
     }
 

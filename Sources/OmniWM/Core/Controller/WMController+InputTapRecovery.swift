@@ -11,23 +11,29 @@ struct InputTapFailure: Equatable {
 
     var message: String {
         if keyboardFailures == 0 {
-            return "OmniWM couldn’t capture mouse input. Mouse gestures and drag actions may not work."
+            return String(ui: "OmniWM couldn’t capture mouse input. Mouse gestures and drag actions may not work.")
         }
         if mouseFailures == 0 {
-            return "OmniWM couldn’t capture keyboard input. Window Switcher shortcuts and some hotkeys may not work."
+            return String(
+                ui: "OmniWM couldn’t capture keyboard input. Window Switcher shortcuts and some hotkeys may not work."
+            )
         }
-        return "OmniWM couldn’t capture keyboard or mouse input. Window Switcher shortcuts, some hotkeys and mouse gestures may not work."
+        return String(
+            ui: "OmniWM couldn’t capture keyboard or mouse input. Window Switcher shortcuts, some hotkeys and mouse gestures may not work."
+        )
     }
 
     var remediation: String {
         if let missingPermission {
-            return "Enable \(missingPermission.title) for OmniWM in System Settings, then try again."
+            return String(ui: "Enable \(missingPermission.title) for OmniWM in System Settings, then try again.")
         }
-        return "Permissions appear enabled. Try again or restart OmniWM."
+        return String(ui: "Permissions appear enabled. Try again or restart OmniWM.")
     }
 
     var details: String {
-        "Keyboard attempts failed \(keyboardFailures) times and mouse attempts failed \(mouseFailures) times. Last failure at \(lastFailure.formatted())."
+        String(
+            ui: "Keyboard attempts failed \(keyboardFailures) times and mouse attempts failed \(mouseFailures) times. Last failure at \(lastFailure.formatted())."
+        )
     }
 }
 

@@ -208,7 +208,7 @@ extension HyperKeyModifiers: Codable {
             return
         }
         throw DecodingError.dataCorrupted(
-            .init(codingPath: decoder.codingPath, debugDescription: "Invalid Hyper key modifiers")
+            .init(codingPath: decoder.codingPath, debugDescription: String(ui: "Invalid Hyper key modifiers"))
         )
     }
 
@@ -451,15 +451,15 @@ enum HotkeyCategory: String, CaseIterable {
     }
 
     private static let localizedNames: [HotkeyCategory: String] = [
-        .workspace: "Workspace",
-        .focus: "Focus",
-        .move: "Move Window",
-        .monitor: "Monitor",
-        .layout: "Layout",
-        .column: "Container and Column",
-        .script: "Script Commands",
-        .commandPalette: "Command Palette",
-        .overview: "Overview"
+        .workspace: String(ui: "Workspace"),
+        .focus: String(ui: "Focus"),
+        .move: String(ui: "Move Window"),
+        .monitor: String(ui: "Monitor"),
+        .layout: String(ui: "Layout"),
+        .column: String(ui: "Container and Column"),
+        .script: String(ui: "Script Commands"),
+        .commandPalette: String(ui: "Command Palette"),
+        .overview: String(ui: "Overview")
     ]
 }
 

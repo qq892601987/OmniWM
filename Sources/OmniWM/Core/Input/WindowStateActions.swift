@@ -9,8 +9,8 @@ import OmniWMIPC
 extension IPCWindowStateCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .toggleFloating: "Toggle Focused Window Floating"
-        case .close: "Close Focused Window"
+        case .toggleFloating: String(ui: "Toggle Focused Window Floating")
+        case .close: String(ui: "Close Focused Window")
         }
     }
 

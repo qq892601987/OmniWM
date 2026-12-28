@@ -11,7 +11,7 @@ extension FlexRecipeStore {
         _ payload: ShellStylePayload, version: String, catalog: ShellStyleInstaller.Catalog?
     ) async throws -> FlexRecipe {
         guard CatalogVerification.isPackageVersion(version) else {
-            throw Failure("\(payload.name) has an invalid version \(version)")
+            throw Failure(String(ui: "\(payload.name) has an invalid version \(version)"))
         }
         try Self.validate(payload)
         try requireFreeName(payload.name)
@@ -38,12 +38,13 @@ extension FlexRecipeStore {
         expected: ShellStyleInstaller.Receipt
     ) async throws -> URL {
         let current = try installed(payload.name, expected: expected)
-        guard current.version != version else { throw Failure("\(payload.name) \(version) is already installed") }
+        guard current.version != version
+        else { throw Failure(String(ui: "\(payload.name) \(version) is already installed")) }
         let parent = current.folder.deletingLastPathComponent()
         let staging = try await Self.stage(payload, version: version, catalog: catalog, in: parent)
         guard recipes.first(where: { $0.name == payload.name }) == current else {
             try? FileManager.default.removeItem(at: staging)
-            throw Failure("\(payload.name) changed. Review the update again.")
+            throw Failure(String(ui: "\(payload.name) changed. Review the update again."))
         }
         let recipe = try placeStaged(staging, name: payload.name, version: version, in: parent)
         do {
@@ -61,10 +62,12 @@ extension FlexRecipeStore {
         expected: ShellStyleInstaller.Receipt
     ) async throws -> (current: FlexRecipe, staged: FlexRecipe) {
         guard let current = recipes.first(where: { $0.name == payload.name }), current.enabled else {
-            throw Failure("\(payload.name) is not turned on")
+            throw Failure(String(ui: "\(payload.name) is not turned on"))
         }
-        guard current.receipt == expected else { throw Failure("\(payload.name) changed. Review it again.") }
-        guard current.version != version else { throw Failure("\(payload.name) \(version) is already installed") }
+        guard current.receipt == expected
+        else { throw Failure(String(ui: "\(payload.name) changed. Review it again.")) }
+        guard current.version != version
+        else { throw Failure(String(ui: "\(payload.name) \(version) is already installed")) }
         let parent = current.folder.deletingLastPathComponent()
         let staging = try await Self.stage(payload, version: version, catalog: catalog, in: parent)
         var staged = try placeStaged(staging, name: payload.name, version: version, in: parent)
@@ -92,7 +95,7 @@ extension FlexRecipeStore {
 
     func removeMissing(_ name: String) throws {
         guard rows.contains(where: { $0.name == name }), problems[name] != nil else {
-            throw Failure("\(name) is installed. Remove it from Community instead.")
+            throw Failure(String(ui: "\(name) is installed. Remove it from Community instead."))
         }
         try removeRow(name)
     }
@@ -100,7 +103,7 @@ extension FlexRecipeStore {
     private func requireFreeName(_ name: String) throws {
         let key = CatalogVerification.pathKey(name)
         if let row = rows.first(where: { CatalogVerification.pathKey($0.name) == key }), problems[row.name] == nil {
-            throw Failure("\(name) is already installed")
+            throw Failure(String(ui: "\(name) is already installed"))
         }
         let entries = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
         if let entry = entries.first(where: { CatalogVerification.pathKey($0) == key }) {
@@ -116,13 +119,16 @@ extension FlexRecipeStore {
     }
 
     private static func occupied(_ entry: String) -> Failure {
-        Failure("\(folderName)/\(entry) is already in your config folder. Move it away, then install again.")
+        Failure(
+            String(ui: "\(folderName)/\(entry) is already in your config folder. Move it away, then install again.")
+        )
     }
 
     private func installed(_ name: String, expected: ShellStyleInstaller.Receipt) throws -> FlexRecipe {
-        guard let current = recipes.first(where: { $0.name == name }) else { throw Failure("\(name) is not installed") }
-        guard !current.enabled else { throw Failure("Turn \(name) off first.") }
-        guard current.receipt == expected else { throw Failure("\(name) changed. Review it again.") }
+        guard let current = recipes.first(where: { $0.name == name })
+        else { throw Failure(String(ui: "\(name) is not installed")) }
+        guard !current.enabled else { throw Failure(String(ui: "Turn \(name) off first.")) }
+        guard current.receipt == expected else { throw Failure(String(ui: "\(name) changed. Review it again.")) }
         return current
     }
 
@@ -144,15 +150,17 @@ extension FlexRecipeStore {
 
     nonisolated static func validate(_ payload: ShellStylePayload) throws {
         guard ShellComponentCatalog.validName(payload.name) else {
-            throw Failure("\(payload.name) is not a valid OmniFlex recipe name")
+            throw Failure(String(ui: "\(payload.name) is not a valid OmniFlex recipe name"))
         }
         try ShellStyleInstaller.validatePaths(payload)
         let paths = Set(payload.files.map(\.path))
         if let path = paths.sorted().first(where: { !CatalogVerification.isFlexPath($0) }) {
-            throw Failure("\(payload.name)/\(path) isn't a Luau file, README.md, a licence file or a preview")
+            throw Failure(
+                String(ui: "\(payload.name)/\(path) isn't a Luau file, README.md, a licence file or a preview")
+            )
         }
         for required in [manifestName, entryName] where !paths.contains(required) {
-            throw Failure("\(payload.name) has no \(required)")
+            throw Failure(String(ui: "\(payload.name) has no \(required)"))
         }
         _ = try ShellPackagePrograms.validate(payload, kind: .flex)
     }
@@ -162,7 +170,7 @@ extension FlexRecipeStore {
     ) async throws -> URL {
         try await Task.detached(priority: .utility) {
             guard CatalogVerification.isPackageVersion(version) else {
-                throw Failure("\(payload.name) has an invalid version \(version)")
+                throw Failure(String(ui: "\(payload.name) has an invalid version \(version)"))
             }
             try validate(payload)
             try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
@@ -181,7 +189,7 @@ extension FlexRecipeStore {
         let folder = target.resolvingSymlinksInPath().standardizedFileURL
         guard let receipt = try ShellStyleInstaller.receipt(in: folder) else {
             try? FileManager.default.removeItem(at: folder)
-            throw Failure("\(name) \(version) has no receipt")
+            throw Failure(String(ui: "\(name) \(version) has no receipt"))
         }
         return FlexRecipe(name: name, version: version, folder: folder, receipt: receipt, enabled: false)
     }

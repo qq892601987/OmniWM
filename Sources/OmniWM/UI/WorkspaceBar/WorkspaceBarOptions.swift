@@ -10,9 +10,11 @@ enum WorkspaceBarWindowLevel: String, CaseIterable, Codable, Identifiable {
     case popup
     case screensaver
 
-    static let overMenuBarHelp = "Over the menu bar, Normal or Floating lets the revealed macOS menu bar take clicks "
-        + "while it shows. Status Bar and higher keep the bar on top, so it takes the clicks at the top edge. "
-        + "Fill Left of Notch keeps the bar above the menu bar at every window level."
+    static var overMenuBarHelp: String {
+        String(
+            ui: "Over the menu bar, Normal or Floating lets the revealed macOS menu bar take clicks while it shows. Status Bar and higher keep the bar on top, so it takes the clicks at the top edge. Fill Left of Notch keeps the bar above the menu bar at every window level."
+        )
+    }
 
     var id: String {
         rawValue
@@ -20,11 +22,11 @@ enum WorkspaceBarWindowLevel: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .normal: "Normal"
-        case .floating: "Floating"
-        case .status: "Status Bar"
-        case .popup: "Popup"
-        case .screensaver: "Screen Saver"
+        case .normal: String(ui: "Normal")
+        case .floating: String(ui: "Floating")
+        case .status: String(ui: "Status Bar")
+        case .popup: String(ui: "Popup")
+        case .screensaver: String(ui: "Screen Saver")
         }
     }
 
@@ -74,11 +76,11 @@ enum WorkspaceBarPosition: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .overlappingMenuBar: "Overlapping Menu Bar"
-        case .belowMenuBar: "Below Menu Bar"
-        case .bottom: "Bottom"
-        case .left: "Left"
-        case .right: "Right"
+        case .overlappingMenuBar: String(ui: "Overlapping Menu Bar")
+        case .belowMenuBar: String(ui: "Below Menu Bar")
+        case .bottom: String(ui: "Bottom")
+        case .left: String(ui: "Left")
+        case .right: String(ui: "Right")
         }
     }
 }
@@ -113,12 +115,12 @@ enum WorkspaceBarNotchMode: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .off: "Off"
-        case .moveBelowMenuBar: "Move Below Menu Bar"
-        case .rightOfNotch: "Right of Notch"
-        case .splitActiveLeft: "Split — Active Left"
-        case .splitActiveRight: "Split — Active Right"
-        case .fillLeftOfNotch: "Fill Left of Notch"
+        case .off: String(ui: "Off")
+        case .moveBelowMenuBar: String(ui: "Move Below Menu Bar")
+        case .rightOfNotch: String(ui: "Right of Notch")
+        case .splitActiveLeft: String(ui: "Split — Active Left")
+        case .splitActiveRight: String(ui: "Split — Active Right")
+        case .fillLeftOfNotch: String(ui: "Fill Left of Notch")
         }
     }
 }
@@ -136,11 +138,11 @@ enum WorkspaceBarFullWidthNotchMode: String, CaseIterable, Codable, Identifiable
 
     var displayName: String {
         switch self {
-        case .off: "Off"
-        case .moveBelowMenuBar: "Move Below Menu Bar"
-        case .rightOfNotch: "Right of Notch"
-        case .leftOfNotch: "Left of Notch"
-        case .splitAroundNotch: "Split Around Notch"
+        case .off: String(ui: "Off")
+        case .moveBelowMenuBar: String(ui: "Move Below Menu Bar")
+        case .rightOfNotch: String(ui: "Right of Notch")
+        case .leftOfNotch: String(ui: "Left of Notch")
+        case .splitAroundNotch: String(ui: "Split Around Notch")
         }
     }
 }
@@ -157,7 +159,7 @@ enum WorkspaceBarFillWidth: Codable, Equatable {
     }
 
     var displayName: String {
-        points.map { "\($0.formatted()) pt" } ?? "Automatic"
+        points.map { "\($0.formatted()) pt" } ?? String(ui: "Automatic")
     }
 
     init?(width: Double) {

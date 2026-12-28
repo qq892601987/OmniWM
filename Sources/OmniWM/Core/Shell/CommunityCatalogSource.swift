@@ -115,7 +115,7 @@ struct CommunityCatalogSource: Sendable {
             let saved = cached.savedAt.formatted(date: .abbreviated, time: .shortened)
             return Fetch(
                 index: cached.index,
-                stale: "\(error.localizedDescription) Showing the catalog saved \(saved)."
+                stale: String(ui: "\(error.localizedDescription) Showing the catalog saved \(saved).")
             )
         }
     }
@@ -124,7 +124,7 @@ struct CommunityCatalogSource: Sendable {
         let asset = index.isFileURL
             ? URL(string: package.asset.url, relativeTo: index)?.absoluteURL
             : Self.releaseAssetURL(package.asset.url)
-        guard let asset else { throw ShellStyleInstaller.Failure("\(package.title) has no download") }
+        guard let asset else { throw ShellStyleInstaller.Failure(String(ui: "\(package.title) has no download")) }
         guard package.asset.size <= CatalogLimits.encodedPackageBytes else { throw Self.tooLarge }
         let verified = try CatalogVerification.verify(
             try await fetch(asset, limit: package.asset.size),
@@ -136,13 +136,15 @@ struct CommunityCatalogSource: Sendable {
             files: verified.files.map { ShellStyleFile(path: $0.path, data: $0.data, executable: $0.executable) }
         )
         guard try Set(ShellPackagePrograms.validate(payload, kind: package.kind)) == Set(package.capabilities.programs)
-        else { throw ShellStyleInstaller.Failure("\(package.title)'s files don't match the programs the catalog lists")
+        else {
+            throw ShellStyleInstaller
+                .Failure(String(ui: "\(package.title)'s files don't match the programs the catalog lists"))
         }
         return payload
     }
 
     private static var tooLarge: ShellStyleInstaller.Failure {
-        ShellStyleInstaller.Failure("The download is larger than the catalog allows.")
+        ShellStyleInstaller.Failure(String(ui: "The download is larger than the catalog allows."))
     }
 
     private func download(revalidating cached: Cached?) async throws -> Fetch {
@@ -169,7 +171,8 @@ struct CommunityCatalogSource: Sendable {
     private func validated(_ body: Data) throws -> CatalogIndex {
         let decoded = try CatalogCodec.decodeIndex(body)
         for package in decoded.packages where Self.releaseAssetURL(package.asset.url) == nil {
-            throw ShellStyleInstaller.Failure("The catalog lists a download outside \(Self.repository)'s releases.")
+            throw ShellStyleInstaller
+                .Failure(String(ui: "The catalog lists a download outside \(Self.repository)'s releases."))
         }
         return decoded
     }
@@ -198,10 +201,10 @@ struct CommunityCatalogSource: Sendable {
     private static func check(_ status: Int?) throws {
         guard let status else { return }
         guard status != 403, status != 429 else {
-            throw ShellStyleInstaller.Failure("GitHub is limiting downloads. Try again later.")
+            throw ShellStyleInstaller.Failure(String(ui: "GitHub is limiting downloads. Try again later."))
         }
         guard (200 ... 299).contains(status) else {
-            throw ShellStyleInstaller.Failure("The download failed with HTTP status \(status).")
+            throw ShellStyleInstaller.Failure(String(ui: "The download failed with HTTP status \(status)."))
         }
     }
 

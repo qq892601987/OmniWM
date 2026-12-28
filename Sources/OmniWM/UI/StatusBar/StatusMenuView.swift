@@ -135,7 +135,7 @@ struct StatusMenuPrimaryView: View {
             if model.isSecureInputIndicated {
                 MenuActionRow(
                     icon: "lock.fill",
-                    label: "Secure Input is on",
+                    label: String(ui: "Secure Input is on"),
                     showChevron: true,
                     iconTint: Color(nsColor: .systemRed)
                 ) {
@@ -156,7 +156,7 @@ struct StatusMenuPrimaryView: View {
             if !model.diagnosticsIssues.isEmpty {
                 MenuActionRow(
                     icon: "exclamationmark.triangle.fill",
-                    label: "Issues Detected (\(model.diagnosticsIssues.count))"
+                    label: String(ui: "Issues Detected (\(model.diagnosticsIssues.count))")
                 ) {
                     model.openSettings(section: .diagnostics)
                 }
@@ -166,8 +166,8 @@ struct StatusMenuPrimaryView: View {
                 MenuInfoRow(
                     icon: "exclamationmark.triangle.fill",
                     label: model.displaySpacesMode == .disabled
-                        ? "Enable “Displays have separate Spaces”"
-                        : "Could not verify display Spaces setting"
+                        ? String(ui: "Enable “Displays have separate Spaces”")
+                        : String(ui: "Could not verify display Spaces setting")
                 )
                 MenuDivider()
             }
@@ -258,12 +258,12 @@ struct StatusMenuFooterView: View {
     var body: some View {
         VStack(spacing: 0) {
             if model.isMenuItemVisible(.sponsors) {
-                MenuActionRow(icon: "sparkles", label: "Omni Sponsors") {
+                MenuActionRow(icon: "sparkles", label: String(ui: "Omni Sponsors")) {
                     model.openSponsors()
                 }
                 MenuDivider()
             }
-            MenuActionRow(icon: "power", label: "Quit OmniWM", isDestructive: true) {
+            MenuActionRow(icon: "power", label: String(ui: "Quit OmniWM"), isDestructive: true) {
                 model.quit()
             }
         }
@@ -276,20 +276,20 @@ struct StatusMenuAdvancedView: View {
     var body: some View {
         VStack(spacing: 0) {
             if model.ipcMenuEnabled {
-                MenuSectionLabel(text: "IPC / CLI")
+                MenuSectionLabel(text: String(ui: "IPC / CLI"))
                 MenuToggleRow(
                     icon: "point.3.connected.trianglepath.dotted",
-                    label: "Enable IPC",
+                    label: String(ui: "Enable IPC"),
                     isOn: ipcEnabled
                 )
                 cliStatusRow
                 MenuDivider()
             }
-            MenuSectionLabel(text: "SETTINGS FILE")
-            MenuActionRow(icon: "folder", label: "Reveal Settings File") {
+            MenuSectionLabel(text: String(ui: "SETTINGS FILE"))
+            MenuActionRow(icon: "folder", label: String(ui: "Reveal Settings File")) {
                 model.performSettingsFileAction(.reveal)
             }
-            MenuActionRow(icon: "pencil", label: "Edit Settings File") {
+            MenuActionRow(icon: "pencil", label: String(ui: "Edit Settings File")) {
                 model.performSettingsFileAction(.open)
             }
         }
@@ -307,18 +307,18 @@ struct StatusMenuAdvancedView: View {
         if model.cliManager != nil, let status = model.cliStatus {
             switch status {
             case .appManaged:
-                MenuActionRow(icon: "trash", label: "Remove CLI from PATH…") {
+                MenuActionRow(icon: "trash", label: String(ui: "Remove CLI from PATH…")) {
                     model.removeCLI()
                 }
             case .conflict:
                 MenuInfoRow(
                     icon: "exclamationmark.triangle.fill",
-                    label: "CLI path is already occupied"
+                    label: String(ui: "CLI path is already occupied")
                 )
             case .homebrewManaged:
-                MenuInfoRow(icon: "checkmark.circle.fill", label: "CLI available via Homebrew")
+                MenuInfoRow(icon: "checkmark.circle.fill", label: String(ui: "CLI available via Homebrew"))
             case .notInstalled:
-                MenuActionRow(icon: "apple.terminal", label: "Install CLI to PATH…") {
+                MenuActionRow(icon: "apple.terminal", label: String(ui: "Install CLI to PATH…")) {
                     model.installCLI()
                 }
             }
@@ -332,12 +332,12 @@ struct StatusMenuDiagnosticsView: View {
     var body: some View {
         VStack(spacing: 0) {
             if model.traceCapturePhase == .idle {
-                MenuActionRow(icon: "record.circle", label: "Record a Problem") {
+                MenuActionRow(icon: "record.circle", label: String(ui: "Record a Problem")) {
                     model.toggleTraceRecording(profile: .problem)
                 }
                 MenuActionRow(
                     icon: "gauge.with.dots.needle.67percent",
-                    label: "Measure Performance"
+                    label: String(ui: "Measure Performance")
                 ) {
                     model.toggleTraceRecording(profile: .performance)
                 }
@@ -350,7 +350,7 @@ struct StatusMenuDiagnosticsView: View {
                 }
                 .disabled(model.traceCapturePhase == .starting || model.traceCapturePhase == .finalizing)
             }
-            MenuActionRow(icon: "stethoscope", label: "Open Troubleshooting…") {
+            MenuActionRow(icon: "stethoscope", label: String(ui: "Open Troubleshooting…")) {
                 model.openSettings(section: .diagnostics)
             }
         }
@@ -368,24 +368,24 @@ struct StatusMenuDiagnosticsView: View {
 
     private var traceLabel: String {
         switch model.traceCapturePhase {
-        case .idle: "Start Recording"
+        case .idle: String(ui: "Start Recording")
         case .starting:
             if model.traceCaptureProfile == .performance {
-                "Starting performance capture…"
+                String(ui: "Starting performance capture…")
             } else {
-                "Starting diagnostics…"
+                String(ui: "Starting diagnostics…")
             }
         case .recording:
             if model.traceCaptureProfile == .performance {
-                "Stop & Save Performance Capture"
+                String(ui: "Stop & Save Performance Capture")
             } else {
-                "Stop & Save Recording"
+                String(ui: "Stop & Save Recording")
             }
         case .finalizing:
             if model.traceCaptureProfile == .performance {
-                "Finalizing performance capture…"
+                String(ui: "Finalizing performance capture…")
             } else {
-                "Finalizing diagnostics…"
+                String(ui: "Finalizing diagnostics…")
             }
         }
     }
@@ -396,13 +396,13 @@ struct StatusMenuHelpLinksView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            MenuActionRow(icon: "sparkles", label: "Welcome to OmniWM") {
+            MenuActionRow(icon: "sparkles", label: String(ui: "Welcome to OmniWM")) {
                 model.openWelcome()
             }
             MenuActionRow(icon: "link", label: "GitHub", isExternal: true) {
                 open("https://github.com/OmniNull/OmniWM")
             }
-            MenuActionRow(icon: "heart", label: "Sponsor on GitHub", isExternal: true) {
+            MenuActionRow(icon: "heart", label: String(ui: "Sponsor on GitHub"), isExternal: true) {
                 open("https://github.com/sponsors/BarutSRB")
             }
         }

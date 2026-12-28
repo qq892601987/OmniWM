@@ -45,7 +45,7 @@ enum SystemHyperTrigger: Equatable, Hashable {
         case let .key(keyCode):
             return KeySymbolMapper.keySymbol(keyCode)
         case let .mouseButton(button):
-            return "Mouse \(button)"
+            return String(ui: "Mouse \(button)")
         }
     }
 

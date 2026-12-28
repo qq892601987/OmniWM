@@ -19,36 +19,36 @@ enum DwindleAction: Equatable, Hashable {
 extension DwindleAction {
     func actionDisplayName() -> String {
         switch self {
-        case .moveToRoot: "Move to Root"
-        case .toggleSplit: "Toggle Split"
-        case .swapSplit: "Swap Split"
-        case .resizeAlongAxis(.horizontal, true): "Grow Horizontally"
-        case .resizeAlongAxis(.horizontal, false): "Shrink Horizontally"
-        case .resizeAlongAxis(.vertical, true): "Grow Vertically"
-        case .resizeAlongAxis(.vertical, false): "Shrink Vertically"
-        case .resizeFocusedWindow(true): "Grow Focused Window"
-        case .resizeFocusedWindow(false): "Shrink Focused Window"
+        case .moveToRoot: String(ui: "Move to Root")
+        case .toggleSplit: String(ui: "Toggle Split")
+        case .swapSplit: String(ui: "Swap Split")
+        case .resizeAlongAxis(.horizontal, true): String(ui: "Grow Horizontally")
+        case .resizeAlongAxis(.horizontal, false): String(ui: "Shrink Horizontally")
+        case .resizeAlongAxis(.vertical, true): String(ui: "Grow Vertically")
+        case .resizeAlongAxis(.vertical, false): String(ui: "Shrink Vertically")
+        case .resizeFocusedWindow(true): String(ui: "Grow Focused Window")
+        case .resizeFocusedWindow(false): String(ui: "Shrink Focused Window")
         case let .resizeInDirection(direction): Self.resizeDisplayName(toward: direction)
         case let .preselect(direction): Self.preselectDisplayName(toward: direction)
-        case .preselectClear: "Clear Preselection"
+        case .preselectClear: String(ui: "Clear Preselection")
         }
     }
 
     private static func resizeDisplayName(toward direction: Direction) -> String {
         switch direction {
-        case .left: "Resize Left"
-        case .right: "Resize Right"
-        case .up: "Resize Up"
-        case .down: "Resize Down"
+        case .left: String(ui: "Resize Left")
+        case .right: String(ui: "Resize Right")
+        case .up: String(ui: "Resize Up")
+        case .down: String(ui: "Resize Down")
         }
     }
 
     private static func preselectDisplayName(toward direction: Direction) -> String {
         switch direction {
-        case .left: "Preselect Left"
-        case .right: "Preselect Right"
-        case .up: "Preselect Up"
-        case .down: "Preselect Down"
+        case .left: String(ui: "Preselect Left")
+        case .right: String(ui: "Preselect Right")
+        case .up: String(ui: "Preselect Up")
+        case .down: String(ui: "Preselect Down")
         }
     }
 

@@ -316,13 +316,13 @@ struct RuleWindowBehaviorSection: View {
 
     private var initialContainerPrimarySpanAccessibilityValue: String {
         let percent = AppRulePrimarySpanPercent.displayText(for: draft.initialContainerPrimarySpan)
-        let value = "\(percent) percent"
+        let value = String(ui: "\(percent) percent")
         guard draft.initialContainerPrimarySpanError != nil else { return value }
-        return "\(value), invalid"
+        return String(ui: "\(value), invalid")
     }
 
     private var initialContainerPrimarySpanAccessibilityHint: String {
-        let range = "Enter a value from 5 through 100 percent."
+        let range = String(ui: "Enter a value from 5 through 100 percent.")
         guard let error = draft.initialContainerPrimarySpanError else { return range }
         return "\(error). \(range)"
     }
@@ -354,7 +354,7 @@ struct RuleWindowBehaviorSection: View {
     }
 
     private func scratchpadSlotName(_ slot: Int) -> String {
-        settings.scratchpadLabel(for: slot) ?? "Slot \(slot)"
+        settings.scratchpadLabel(for: slot) ?? String(ui: "Slot \(slot)")
     }
 
     private func seedWorkspaceIfNeeded() {
@@ -379,12 +379,10 @@ struct RuleBorderPlacementSection: View {
             .settingsField(.appRules, row: row, leaf: "borderPlacement")
             SettingsCaption("No Override: another matching rule or Draw Border Above Windows decides.")
             SettingsCaption(
-                "Above: the settled border draws above the window’s shadow. Webex may switch to its "
-                    + "floating mini window while the meeting is focused."
+                "Above: the settled border draws above the window’s shadow. Webex may switch to its floating mini window while the meeting is focused."
             )
             SettingsCaption(
-                "Below: the window’s shadow can dim the border. This keeps the border from triggering "
-                    + "Webex’s floating mini window."
+                "Below: the window’s shadow can dim the border. This keeps the border from triggering Webex’s floating mini window."
             )
         }
     }

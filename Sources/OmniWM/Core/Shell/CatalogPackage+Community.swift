@@ -34,27 +34,27 @@ extension CatalogPackage {
     ) -> [String] {
         var lines: [String] = switch kind {
         case .style: [
-                "Window and workspace actions",
-                "Clipboard and files you pick or drop",
-                "Opens links"
+                String(ui: "Window and workspace actions"),
+                String(ui: "Clipboard and files you pick or drop"),
+                String(ui: "Opens links")
             ]
-        case .widget: ["Window and workspace actions"]
-        case .app: ["Opens its own window"]
-        case .palette: ["Colors only"]
+        case .widget: [String(ui: "Window and workspace actions")]
+        case .app: [String(ui: "Opens its own window")]
+        case .palette: [String(ui: "Colors only")]
         case .flex: [
-                "Installs turned off",
-                "When on: shortcuts, modes, window rules, commands and events",
-                "When on: its callbacks can launch programs"
+                String(ui: "Installs turned off"),
+                String(ui: "When on: shortcuts, modes, window rules, commands and events"),
+                String(ui: "When on: its callbacks can launch programs")
             ]
         }
         let component = kind == .widget || kind == .app
         if component, isPlainWidget || capabilities.files {
-            lines.append("Files you pick or drop")
-            if kind == .widget { lines.append("Opens links") }
+            lines.append(String(ui: "Files you pick or drop"))
+            if kind == .widget { lines.append(String(ui: "Opens links")) }
         }
-        if component, isPlainWidget || capabilities.clipboard { lines.append("Clipboard") }
+        if component, isPlainWidget || capabilities.clipboard { lines.append(String(ui: "Clipboard")) }
         for host in capabilities.network {
-            lines.append("Network: \(host), after you allow it")
+            lines.append(String(ui: "Network: \(host), after you allow it"))
         }
         return lines
     }

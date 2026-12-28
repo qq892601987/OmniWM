@@ -9,11 +9,11 @@ enum QuakeTerminalBackgroundEffect: String, CaseIterable, Codable, Sendable {
     var displayName: String {
         switch self {
         case .standardBlur:
-            "Standard Blur"
+            String(ui: "Standard Blur")
         case .glassRegular:
-            "Regular Glass"
+            String(ui: "Regular Glass")
         case .glassClear:
-            "Clear Glass"
+            String(ui: "Clear Glass")
         }
     }
 

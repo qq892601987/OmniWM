@@ -23,7 +23,7 @@ extension ShellAppRuntime {
             slot.failureLabel = nil
             return
         }
-        let text = "\(definition.title) stopped.\n\n\(failure.message)"
+        let text = String(ui: "\(definition.title) stopped.\n\n\(failure.message)")
         if let label = slot.failureLabel {
             label.stringValue = text
             return

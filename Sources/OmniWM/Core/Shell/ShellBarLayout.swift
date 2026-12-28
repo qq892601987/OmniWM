@@ -148,11 +148,11 @@ struct ShellBarLayout: Equatable, Sendable {
                 : "\(side(lane, vertical: false)) / \(side(lane, vertical: true))"
         }
         return switch (lane, vertical) {
-        case (.leading, false): "Left"
-        case (.trailing, false): "Right"
-        case (.leading, true): "Top"
-        case (.trailing, true): "Bottom"
-        case (.center, _): "Center"
+        case (.leading, false): String(ui: "Left")
+        case (.trailing, false): String(ui: "Right")
+        case (.leading, true): String(ui: "Top")
+        case (.trailing, true): String(ui: "Bottom")
+        case (.center, _): String(ui: "Center")
         }
     }
 
@@ -164,31 +164,36 @@ struct ShellBarLayout: Equatable, Sendable {
 
     static func widgetTitle(_ base: String) -> String {
         switch base {
-        case "apple-menu": "Apple Menu"
-        case "app-menu": "App Menu"
+        case "apple-menu": String(ui: "Apple Menu")
+        case "app-menu": String(ui: "App Menu")
         case "omniwm": "OmniWM"
-        case "workspaces": "Workspaces"
-        case "scratchpads": "Scratchpads"
-        case "system-stats": "System Stats"
-        case "stats": "Stats"
-        case "clock": "Clock"
-        case "battery": "Battery"
-        case "volume": "Volume"
-        case "media": "Media"
-        case "calendar": "Calendar"
-        case "weather": "Weather"
-        case "hidden-bar-menu": "Hidden Bar Menu"
-        case "launcher": "Launcher"
-        case "active-window": "Active Window"
-        case "input-source": "Input Source"
-        case "wifi": "Wi-Fi"
-        case "wifi-networks": "Wi-Fi Networks"
-        case "bluetooth": "Bluetooth"
-        case "battery-details": "Battery Details"
-        case "world-clock": "World Clock"
-        case "privacy": "Privacy"
-        case "control-center": "Control Center"
-        case "status-item": "Menu Bar Item"
+        case "workspaces": String(ui: "Workspaces")
+        case "scratchpads": String(ui: "Scratchpads")
+        case "system-stats": String(ui: "System Stats")
+        case "stats": String(ui: "Stats")
+        case "clock": String(ui: "Clock")
+        case "battery": String(ui: "Battery")
+        case "volume": String(ui: "Volume")
+        case "media": String(ui: "Media")
+        case "calendar": String(ui: "Calendar")
+        case "weather": String(ui: "Weather")
+        case "notifications": String(ui: "Notifications")
+        case "hidden-bar": String(ui: "Hidden Bar")
+        case "effects-lab": String(ui: "Effects Lab")
+        case "command-palette": String(ui: "Command Palette")
+        case "focus-ribbon": String(ui: "Focus Ribbon")
+        case "hidden-bar-menu": String(ui: "Hidden Bar Menu")
+        case "launcher": String(ui: "Launcher")
+        case "active-window": String(ui: "Active Window")
+        case "input-source": String(ui: "Input Source")
+        case "wifi": String(ui: "Wi-Fi")
+        case "wifi-networks": String(ui: "Wi-Fi Networks")
+        case "bluetooth": String(ui: "Bluetooth")
+        case "battery-details": String(ui: "Battery Details")
+        case "world-clock": String(ui: "World Clock")
+        case "privacy": String(ui: "Privacy")
+        case "control-center": String(ui: "Control Center")
+        case "status-item": String(ui: "Menu Bar Item")
         default:
             base.split(whereSeparator: { $0 == "-" || $0 == "_" })
                 .map { $0.count <= 2 ? $0.uppercased() : $0.prefix(1).uppercased() + $0.dropFirst() }

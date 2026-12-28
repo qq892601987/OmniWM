@@ -17,7 +17,7 @@ struct MouseButtonBinding: Equatable, Hashable {
     }
 
     var displayString: String {
-        KeySymbolMapper.modifierSymbols(modifiers) + "Mouse \(button)"
+        KeySymbolMapper.modifierSymbols(modifiers) + String(ui: "Mouse \(button)")
     }
 
     var humanReadableString: String {

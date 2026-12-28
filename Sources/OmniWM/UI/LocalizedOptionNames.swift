@@ -6,9 +6,9 @@ import Foundation
 extension LayoutType {
     var localizedDisplayName: String {
         switch self {
-        case .defaultLayout: "Default"
-        case .niri: "Niri (Scrolling)"
-        case .dwindle: "Dwindle (BSP)"
+        case .defaultLayout: String(ui: "Default")
+        case .niri: String(ui: "Niri (Scrolling)")
+        case .dwindle: String(ui: "Dwindle (BSP)")
         }
     }
 }
@@ -16,9 +16,9 @@ extension LayoutType {
 extension WindowRuleLayoutAction {
     var localizedDisplayName: String {
         switch self {
-        case .auto: "Automatic"
-        case .tile: "Tile"
-        case .float: "Float"
+        case .auto: String(ui: "Automatic")
+        case .tile: String(ui: "Tile")
+        case .float: String(ui: "Float")
         }
     }
 }
@@ -26,10 +26,10 @@ extension WindowRuleLayoutAction {
 extension SingleWindowFit.Mode {
     var localizedDisplayName: String {
         switch self {
-        case .fill: "Full Screen"
-        case .widthPercent: "Width %"
-        case .custom: "Custom (W:H)"
-        case .containerPrimarySpan: "Container Primary Span"
+        case .fill: String(ui: "Full Screen")
+        case .widthPercent: String(ui: "Width %")
+        case .custom: String(ui: "Custom (W:H)")
+        case .containerPrimarySpan: String(ui: "Container Primary Span")
         }
     }
 }
@@ -37,9 +37,9 @@ extension SingleWindowFit.Mode {
 extension CenterFocusedColumn {
     var localizedDisplayName: String {
         switch self {
-        case .never: "Never"
-        case .always: "Always"
-        case .onOverflow: "On Overflow"
+        case .never: String(ui: "Never")
+        case .always: String(ui: "Always")
+        case .onOverflow: String(ui: "On Overflow")
         }
     }
 }
@@ -47,8 +47,8 @@ extension CenterFocusedColumn {
 extension DwindleGroupDrag {
     var localizedDisplayName: String {
         switch self {
-        case .group: "Move Whole Group"
-        case .window: "Move Dragged Window"
+        case .group: String(ui: "Move Whole Group")
+        case .window: String(ui: "Move Dragged Window")
         }
     }
 }
@@ -56,8 +56,8 @@ extension DwindleGroupDrag {
 extension TrackpadScrollStyle {
     var localizedDisplayName: String {
         switch self {
-        case .snap: "Snap to Columns"
-        case .momentum: "Momentum"
+        case .snap: String(ui: "Snap to Columns")
+        case .momentum: String(ui: "Momentum")
         }
     }
 }
@@ -79,11 +79,11 @@ extension ScrollModifierKey {
 extension QuakeTerminalPosition {
     var localizedDisplayName: String {
         switch self {
-        case .top: "Top"
-        case .bottom: "Bottom"
-        case .left: "Left"
-        case .right: "Right"
-        case .center: "Center"
+        case .top: String(ui: "Top")
+        case .bottom: String(ui: "Bottom")
+        case .left: String(ui: "Left")
+        case .right: String(ui: "Right")
+        case .center: String(ui: "Center")
         }
     }
 }
@@ -91,9 +91,9 @@ extension QuakeTerminalPosition {
 extension QuakeTerminalMonitorMode {
     var localizedDisplayName: String {
         switch self {
-        case .mouseCursor: "Mouse Cursor's Monitor"
-        case .focusedWindow: "Focused Window's Monitor"
-        case .mainMonitor: "Main Monitor"
+        case .mouseCursor: String(ui: "Mouse Cursor's Monitor")
+        case .focusedWindow: String(ui: "Focused Window's Monitor")
+        case .mainMonitor: String(ui: "Main Monitor")
         }
     }
 }
@@ -101,9 +101,9 @@ extension QuakeTerminalMonitorMode {
 extension QuakeTerminalBackgroundEffect {
     var localizedDisplayName: String {
         switch self {
-        case .standardBlur: "Standard Blur"
-        case .glassRegular: "Regular Glass"
-        case .glassClear: "Clear Glass"
+        case .standardBlur: String(ui: "Standard Blur")
+        case .glassRegular: String(ui: "Regular Glass")
+        case .glassClear: String(ui: "Clear Glass")
         }
     }
 }

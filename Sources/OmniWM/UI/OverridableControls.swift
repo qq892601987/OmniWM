@@ -6,6 +6,11 @@ import SwiftUI
 struct SettingsCaption: View {
     let content: Text
 
+    init(_ text: UIString) {
+        content = Text(verbatim: text.localized)
+    }
+
+    @_disfavoredOverload
     init(_ text: String) {
         content = Text(verbatim: text)
     }
@@ -39,7 +44,7 @@ struct SettingsSliderRow: View {
     let valueText: String
     var valueWidth: CGFloat = 56
     var resetAction: (() -> Void)?
-    var resetHelp = "Reset to Default"
+    var resetHelp = String(ui: "Reset to Default")
 
     var body: some View {
         LabeledContent(label) {
@@ -100,8 +105,8 @@ struct MonitorScopeSection<Row: MonitorSettingsType>: View where Row.ID == UUID 
     var body: some View {
         Section("Display") {
             MonitorOverridePicker(
-                title: "Configure",
-                allDisplays: "All Displays",
+                title: String(ui: "Configure"),
+                allDisplays: String(ui: "All Displays"),
                 choices: choices,
                 selection: $selection
             )
@@ -148,7 +153,7 @@ struct OverrideStatus: View {
 
     var body: some View {
         if isOverridden {
-            ResetIconButton(title: "Reset \(label) to global default", action: onReset)
+            ResetIconButton(title: String(ui: "Reset \(label) to global default"), action: onReset)
         } else {
             Text("Global")
                 .font(.caption)

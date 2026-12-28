@@ -10,9 +10,11 @@ enum SettingsFilePersistenceError: Error, Equatable, LocalizedError {
     var errorDescription: String? {
         switch self {
         case let .danglingSettingsSymlink(path):
-            "The settings symlink at \(path) points to a missing file; create its target or replace the symlink, then restart OmniWM."
+            String(
+                ui: "The settings symlink at \(path) points to a missing file; create its target or replace the symlink, then restart OmniWM."
+            )
         case let .writesBlocked(reason):
-            "Settings writes are blocked: \(reason)"
+            String(ui: "Settings writes are blocked: \(reason)")
         }
     }
 }

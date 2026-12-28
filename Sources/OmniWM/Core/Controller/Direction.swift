@@ -8,10 +8,10 @@ enum Direction: String, Codable {
 
     var displayName: String {
         switch self {
-        case .left: "Left"
-        case .right: "Right"
-        case .up: "Up"
-        case .down: "Down"
+        case .left: String(ui: "Left")
+        case .right: String(ui: "Right")
+        case .up: String(ui: "Up")
+        case .down: String(ui: "Down")
         }
     }
 

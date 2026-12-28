@@ -14,9 +14,9 @@ enum WindowRuleLayoutAction: String, Codable, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .auto: "Automatic"
-        case .tile: "Tile"
-        case .float: "Float"
+        case .auto: String(ui: "Automatic")
+        case .tile: String(ui: "Tile")
+        case .float: String(ui: "Float")
         }
     }
 }
@@ -186,7 +186,7 @@ struct AppRule: Codable, Identifiable, Equatable, Sendable {
         for candidate in [appNameSubstring, titleSubstring, titleRegex, axRole, axSubrole] {
             if let candidate, !candidate.isEmpty { return candidate }
         }
-        return "Any window"
+        return String(ui: "Any window")
     }
 
     var specificity: Int {

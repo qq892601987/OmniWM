@@ -49,7 +49,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         }
 
         presenter.present(
-            title: "OmniWM Settings",
+            title: String(ui: "OmniWM Settings"),
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             contentSize: NSSize(width: 1040, height: 792),
             minSize: NSSize(width: 760, height: 560),
@@ -94,12 +94,12 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         if navigation.leaveGuard?(nil) == true { return false }
         guard navigation.ruleEditorState.isDirty else { return true }
         let alert = NSAlert()
-        alert.messageText = "Discard unsaved changes?"
+        alert.messageText = String(ui: "Discard unsaved changes?")
         alert
             .informativeText =
-            "You have unsaved changes to this app rule. Closing the window will discard them."
-        alert.addButton(withTitle: "Discard")
-        alert.addButton(withTitle: "Cancel")
+            String(ui: "You have unsaved changes to this app rule. Closing the window will discard them.")
+        alert.addButton(withTitle: String(ui: "Discard"))
+        alert.addButton(withTitle: String(ui: "Cancel"))
         guard alert.runModal() == .alertFirstButtonReturn else { return false }
         navigation.ruleEditorState.isDirty = false
         return true

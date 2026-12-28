@@ -8,7 +8,7 @@ actor CommunityGitHubBudget {
         let until: Date
 
         var errorDescription: String? {
-            "GitHub is limiting requests until \(until.formatted())."
+            String(ui: "GitHub is limiting requests until \(until.formatted()).")
         }
     }
 

@@ -7,7 +7,7 @@ import Foundation
 struct QuakeTerminalTab: Identifiable {
     let id = UUID()
     let splitContainer: QuakeSplitContainer
-    var title: String = "Terminal"
+    var title: String = String(ui: "Terminal")
 
     var focusedSurfaceView: GhosttySurfaceView? {
         splitContainer.focusedView

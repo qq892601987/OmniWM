@@ -361,7 +361,7 @@ extension CommunityCatalog {
         defer { busy.remove(id) }
         do {
             let backup = try await operation()
-            notice = backup.map { "The previous copy is kept at \($0.path)." }
+            notice = backup.map { String(ui: "The previous copy is kept at \($0.path).") }
             installed = try await scanInstalled()
             updateStyleOffers()
             service.publish(updates: updateCount, sourceID: updateSourceID)
@@ -378,16 +378,17 @@ extension CommunityCatalog {
         _ kind: CatalogKind, _ name: String, _ receipt: ShellStyleInstaller.Receipt?
     ) async throws -> URL {
         if kind == .style { return try await configuration.removeStyle(name, expected: receipt) }
-        guard let receipt else { throw ShellStyleInstaller.Failure("\(name) is not installed") }
+        guard let receipt else { throw ShellStyleInstaller.Failure(String(ui: "\(name) is not installed")) }
         if kind == .widget { return try await configuration.removeWidget(name, expected: receipt) }
         if kind == .app { return try await configuration.removeApp(name, expected: receipt) }
         if kind == .flex {
-            guard let flexRecipes else { throw ShellStyleInstaller.Failure("OmniFlex recipes aren't available here") }
+            guard let flexRecipes
+            else { throw ShellStyleInstaller.Failure(String(ui: "OmniFlex recipes aren't available here")) }
             guard let current = flexRecipes.recipes.first(where: { $0.name == name }), current.receipt == receipt else {
-                throw ShellStyleInstaller.Failure("\(name) changed. Review it again.")
+                throw ShellStyleInstaller.Failure(String(ui: "\(name) changed. Review it again."))
             }
             if current.enabled {
-                guard let flexRuntime else { throw ShellStyleInstaller.Failure("Turn \(name) off first.") }
+                guard let flexRuntime else { throw ShellStyleInstaller.Failure(String(ui: "Turn \(name) off first.")) }
                 try flexRuntime.turnOff(name)
             }
             return try flexRecipes.remove(name, expected: receipt)
@@ -398,9 +399,13 @@ extension CommunityCatalog {
     static func message(for error: any Error) -> String {
         switch error {
         case let failure as CatalogVerification.Failure:
-            "The download didn't match the catalog, so nothing was installed: \(failure.localizedDescription)"
+            String(
+                ui: "The download didn't match the catalog, so nothing was installed: \(failure.localizedDescription)"
+            )
         case let error as URLError:
-            "The catalog couldn't be reached. Check your connection, then try again: \(error.localizedDescription)"
+            String(
+                ui: "The catalog couldn't be reached. Check your connection, then try again: \(error.localizedDescription)"
+            )
         default:
             error.localizedDescription
         }

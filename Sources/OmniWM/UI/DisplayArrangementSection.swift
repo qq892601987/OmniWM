@@ -6,11 +6,11 @@ import SwiftUI
 extension DisplayArranger.Status {
     var text: String {
         switch self {
-        case .off: "Waiting until OmniWM manages your windows."
-        case .notNeeded: "On. Nothing had to move."
-        case .arranged: "On. Your displays are corner to corner until OmniWM quits."
-        case .displaySettingsOpen: "Paused while Display Settings is open."
-        case .changedElsewhere: "Paused, because another app changed your displays."
+        case .off: String(ui: "Waiting until OmniWM manages your windows.")
+        case .notNeeded: String(ui: "On. Nothing had to move.")
+        case .arranged: String(ui: "On. Your displays are corner to corner until OmniWM quits.")
+        case .displaySettingsOpen: String(ui: "Paused while Display Settings is open.")
+        case .changedElsewhere: String(ui: "Paused, because another app changed your displays.")
         case let .refused(refusal): refusal.text
         }
     }
@@ -39,9 +39,9 @@ extension DisplayArranger.Status {
 
     var retryTitle: String? {
         switch self {
-        case .changedElsewhere: "Resume"
+        case .changedElsewhere: String(ui: "Resume")
         case .refused(.movedElsewhere),
-             .refused(.refusedByMacOS): "Try Again"
+             .refused(.refusedByMacOS): String(ui: "Try Again")
         default: nil
         }
     }
@@ -50,12 +50,14 @@ extension DisplayArranger.Status {
 extension DisplayArranger.Refusal {
     fileprivate var text: String {
         switch self {
-        case .mirroredDisplay: "Not possible while your displays mirror each other."
-        case .withheldDisplay: "Not possible while OmniWM leaves one of your displays alone."
-        case .unidentifiedDisplay: "Not possible right now. macOS can't tell your displays apart."
-        case .unreachableDisplay: "Not possible. One display can't be reached from the others, see Custom Map."
-        case .refusedByMacOS: "macOS refused to move your displays."
-        case .movedElsewhere: "macOS put your displays somewhere else, so OmniWM left them alone."
+        case .mirroredDisplay: String(ui: "Not possible while your displays mirror each other.")
+        case .withheldDisplay: String(ui: "Not possible while OmniWM leaves one of your displays alone.")
+        case .unidentifiedDisplay: String(ui: "Not possible right now. macOS can't tell your displays apart.")
+        case .unreachableDisplay: String(
+                ui: "Not possible. One display can't be reached from the others, see Custom Map."
+            )
+        case .refusedByMacOS: String(ui: "macOS refused to move your displays.")
+        case .movedElsewhere: String(ui: "macOS put your displays somewhere else, so OmniWM left them alone.")
         }
     }
 }

@@ -27,19 +27,19 @@ struct StatusBarWorkspacePill: Equatable {
 
         var accessibilityText: String {
             switch self {
-            case .fullscreen: "Fullscreen"
+            case .fullscreen: String(ui: "Fullscreen")
             case let .before(count, vertical):
-                "\(columnCount(count)) \(vertical ? "above" : "to the left")"
+                "\(columnCount(count)) \(vertical ? String(ui: "above") : String(ui: "to the left"))"
             case let .after(count, vertical):
-                "\(columnCount(count)) \(vertical ? "below" : "to the right")"
-            case .tabbed: "Tabbed column"
+                "\(columnCount(count)) \(vertical ? String(ui: "below") : String(ui: "to the right"))"
+            case .tabbed: String(ui: "Tabbed column")
             case .dwindle: "Dwindle"
-            case .floating: "Floating window"
+            case .floating: String(ui: "Floating window")
             }
         }
 
         private func columnCount(_ count: Int) -> String {
-            count == 1 ? "1 column" : "\(count) columns"
+            count == 1 ? String(ui: "1 column") : String(ui: "\(count) columns")
         }
     }
 
@@ -48,7 +48,8 @@ struct StatusBarWorkspacePill: Equatable {
     let badges: [Badge]
 
     var accessibilityText: String {
-        ([isFocused ? "Focused workspace \(label)" : "Workspace \(label)"] + badges.map(\.accessibilityText))
+        ([isFocused ? String(ui: "Focused workspace \(label)") : String(ui: "Workspace \(label)")] + badges
+            .map(\.accessibilityText))
             .joined(separator: ", ")
     }
 

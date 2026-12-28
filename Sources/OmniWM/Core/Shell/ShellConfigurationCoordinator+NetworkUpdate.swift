@@ -30,7 +30,7 @@ extension ShellConfigurationCoordinator {
         return try await ordered { [self] in
             guard !packageAdmissionHeld else {
                 throw ShellStyleInstaller
-                    .Failure("Recover the previous package operation before placing another package.")
+                    .Failure(String(ui: "Recover the previous package operation before placing another package."))
             }
             packageAdmissionHeld = true
             packageAdmissionGeneration &+= 1
@@ -77,10 +77,12 @@ extension ShellConfigurationCoordinator {
             catch {
                 canResume = false
                 let recovery = swap.backups == nil
-                    ? "The new copy is still at \(swap.target.path)."
-                    : "The previous copy is at \(swap.staging.path)."
+                    ? String(ui: "The new copy is still at \(swap.target.path).")
+                    : String(ui: "The previous copy is at \(swap.staging.path).")
                 throw ShellStyleInstaller.Failure(
-                    "Could not save network permissions or restore the package. \(recovery) \(error.localizedDescription)"
+                    String(
+                        ui: "Could not save network permissions or restore the package. \(recovery) \(error.localizedDescription)"
+                    )
                 )
             }
             await finishProviderHold(hold, committed: false)
@@ -99,19 +101,21 @@ extension ShellConfigurationCoordinator {
         switch request {
         case .install:
             guard !FileManager.default.fileExists(atPath: target.path) else {
-                throw ShellStyleInstaller.Failure("\(target.lastPathComponent) is already in your shell folder")
+                throw ShellStyleInstaller
+                    .Failure(String(ui: "\(target.lastPathComponent) is already in your shell folder"))
             }
         case let .replace(_, expected):
             guard FileManager.default.fileExists(atPath: target.path),
                   try ShellStyleInstaller.receipt(in: target) == expected
             else {
-                throw ShellStyleInstaller.Failure("\(target.lastPathComponent) changed. Review the replacement again.")
+                throw ShellStyleInstaller
+                    .Failure(String(ui: "\(target.lastPathComponent) changed. Review the replacement again."))
             }
         case let .update(prepared, confirmedEdits):
             try ShellStyleInstaller.confirm(prepared.expected, in: target, name: target.lastPathComponent)
             if !confirmedEdits, try ShellStyleInstaller.hasChanges(in: target, from: prepared.expected) {
                 throw ShellStyleInstaller.Failure(
-                    "You changed \(target.lastPathComponent)'s files. Update it again to confirm."
+                    String(ui: "You changed \(target.lastPathComponent)'s files. Update it again to confirm.")
                 )
             }
         }
@@ -122,7 +126,7 @@ extension ShellConfigurationCoordinator {
         if let commitNetworkDecisions {
             try commitNetworkDecisions(delta)
         } else if !delta.changes.isEmpty {
-            throw ShellStyleInstaller.Failure("Network permissions are unavailable. Try again.")
+            throw ShellStyleInstaller.Failure(String(ui: "Network permissions are unavailable. Try again."))
         }
     }
 
@@ -130,7 +134,8 @@ extension ShellConfigurationCoordinator {
         at target: URL, while operation: () async throws -> Value
     ) async throws -> Value {
         guard !packageAdmissionHeld else {
-            throw ShellStyleInstaller.Failure("Recover the previous package operation before removing this package.")
+            throw ShellStyleInstaller
+                .Failure(String(ui: "Recover the previous package operation before removing this package."))
         }
         let hold = try await holdProviders(at: target)
         let value: Value

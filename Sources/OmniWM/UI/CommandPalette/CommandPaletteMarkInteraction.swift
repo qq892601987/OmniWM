@@ -26,11 +26,25 @@ enum CommandPaletteMarkModal {
 
 @MainActor
 enum CommandPaletteMarkNamePrompt {
-    static let title = "Mark window"
-    static let message = "Enter a name you can search for in the Windows palette."
-    static let fieldLabel = "Window mark name"
-    static let confirmTitle = "Set Mark"
-    static let cancelTitle = "Cancel"
+    static var title: String {
+        String(ui: "Mark window")
+    }
+
+    static var message: String {
+        String(ui: "Enter a name you can search for in the Windows palette.")
+    }
+
+    static var fieldLabel: String {
+        String(ui: "Window mark name")
+    }
+
+    static var confirmTitle: String {
+        String(ui: "Set Mark")
+    }
+
+    static var cancelTitle: String {
+        String(ui: "Cancel")
+    }
 
     static func requestName(initialValue: String? = nil) -> String? {
         let nameField = NSTextField(string: initialValue ?? "")
@@ -58,11 +72,25 @@ enum CommandPaletteMarkNamePrompt {
 
 @MainActor
 enum CommandPaletteMarkRemovalPrompt {
-    static let title = "Remove a window mark"
-    static let message = "Choose which mark to remove from this window."
-    static let fieldLabel = "Window mark to remove"
-    static let confirmTitle = "Remove Mark"
-    static let cancelTitle = "Cancel"
+    static var title: String {
+        String(ui: "Remove a window mark")
+    }
+
+    static var message: String {
+        String(ui: "Choose which mark to remove from this window.")
+    }
+
+    static var fieldLabel: String {
+        String(ui: "Window mark to remove")
+    }
+
+    static var confirmTitle: String {
+        String(ui: "Remove Mark")
+    }
+
+    static var cancelTitle: String {
+        String(ui: "Cancel")
+    }
 
     static func requestName(from markNames: [String]) -> String? {
         guard !markNames.isEmpty else { return nil }

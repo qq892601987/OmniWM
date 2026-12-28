@@ -31,11 +31,11 @@ extension ShellConfigurationCoordinator {
     ) async throws {
         try await editDrawers(profile: profile) { config in
             guard var widgets = config.drawers.first(where: { $0.id == id })?.widgets else {
-                throw ShellComponentCatalog.Failure("This drawer no longer exists.")
+                throw ShellComponentCatalog.Failure(String(ui: "This drawer no longer exists."))
             }
             change(&widgets)
             guard !widgets.isEmpty else {
-                throw ShellComponentCatalog.Failure("A drawer needs at least one widget.")
+                throw ShellComponentCatalog.Failure(String(ui: "A drawer needs at least one widget."))
             }
             return try [(["drawer", id, "widgets"], SettingsLuauValue.encoding(widgets))]
         }
@@ -45,10 +45,10 @@ extension ShellConfigurationCoordinator {
         try await editDrawers(profile: profile) { config in
             guard !config.styleDrawers.contains(id) else {
                 throw ShellComponentCatalog
-                    .Failure("A drawer that comes with the style can only be reset.")
+                    .Failure(String(ui: "A drawer that comes with the style can only be reset."))
             }
             guard config.drawers.contains(where: { $0.id == id }) else {
-                throw ShellComponentCatalog.Failure("This drawer no longer exists.")
+                throw ShellComponentCatalog.Failure(String(ui: "This drawer no longer exists."))
             }
             return [(["drawer", id], nil)]
         }

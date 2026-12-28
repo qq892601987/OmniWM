@@ -31,7 +31,7 @@ extension CommandPaletteActionExecutor {
         case let .launchEntry(controller, entry, query):
             if entry.kind == .application {
                 guard let item = entry.paletteApplication else {
-                    environment.presentCommandFailure("The saved application is unavailable.")
+                    environment.presentCommandFailure(String(ui: "The saved application is unavailable."))
                     return
                 }
                 perform(.openApplication(controller, item, query))

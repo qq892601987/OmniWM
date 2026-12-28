@@ -5,7 +5,7 @@ import AppKit
 
 enum CommandPalettePresentation {
     static let unavailableMenuStatusText =
-        "Open the palette while another app is frontmost to search its menus."
+        String(ui: "Open the palette while another app is frontmost to search its menus.")
 
     struct InlineHint: Equatable {
         let title: String
@@ -18,17 +18,17 @@ enum CommandPalettePresentation {
 
     static func searchPlaceholder(for mode: CommandPaletteMode) -> String {
         switch mode {
-        case .windows: "Search windows..."
-        case .menu: "Search menu items..."
-        case .clipboard: "Search clipboard history..."
-        case .commands: "Search OmniWM commands..."
-        case .applications: "Search apps and saved entries..."
-        case .files: "Search files..."
+        case .windows: String(ui: "Search windows...")
+        case .menu: String(ui: "Search menu items...")
+        case .clipboard: String(ui: "Search clipboard history...")
+        case .commands: String(ui: "Search OmniWM commands...")
+        case .applications: String(ui: "Search apps and saved entries...")
+        case .files: String(ui: "Search files...")
         }
     }
 
     static func availableMenuStatusText(for appName: String?) -> String {
-        "Searching menus in \(appName ?? "Current App")"
+        String(ui: "Searching menus in \(appName ?? String(ui: "Current App"))")
     }
 
     static func modeHint(for mode: CommandPaletteMode, shortcuts: PresentationShortcuts = .defaults) -> InlineHint {
@@ -69,7 +69,7 @@ enum CommandPalettePresentation {
         guard isSummonRightAvailable else { return nil }
         let shortcut = shortcuts.paletteLabel(for: .alternate)
         guard !shortcut.isEmpty else { return nil }
-        return InlineHint(title: "Summon Right", shortcut: shortcut)
+        return InlineHint(title: String(ui: "Summon Right"), shortcut: shortcut)
     }
 
     static func allowsSummonRight(
@@ -84,12 +84,12 @@ enum CommandPalettePresentation {
 extension CommandPaletteMode {
     var localizedDisplayName: String {
         switch self {
-        case .windows: "Windows"
-        case .menu: "Menu"
-        case .clipboard: "Clipboard"
-        case .commands: "Commands"
-        case .applications: "Launcher"
-        case .files: "Files"
+        case .windows: String(ui: "Windows")
+        case .menu: String(ui: "Menu")
+        case .clipboard: String(ui: "Clipboard")
+        case .commands: String(ui: "Commands")
+        case .applications: String(ui: "Launcher")
+        case .files: String(ui: "Files")
         }
     }
 }

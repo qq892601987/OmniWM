@@ -11,8 +11,8 @@ struct MonitorSetupGuide: View {
 
         var title: String {
             switch self {
-            case .displays: "Your Displays"
-            case .workspaceHomes: "Give Every Display a Workspace"
+            case .displays: String(ui: "Your Displays")
+            case .workspaceHomes: String(ui: "Give Every Display a Workspace")
             }
         }
 

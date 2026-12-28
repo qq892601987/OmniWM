@@ -54,7 +54,8 @@ struct ShellGitHubStyleSource: ShellStyleSource {
         }
 
         private static var invalidURL: ShellStyleInstaller.Failure {
-            ShellStyleInstaller.Failure("Enter the repository's main page: https://github.com/owner/repository")
+            ShellStyleInstaller
+                .Failure(String(ui: "Enter the repository's main page: https://github.com/owner/repository"))
         }
     }
 
@@ -177,7 +178,8 @@ struct ShellGitHubStyleSource: ShellStyleSource {
         let unresolved = Self(owner: repository.owner, repository: repository.name, ref: "", session: session)
             .withBudget(budget)
         let metadata = try await unresolved.decode(Metadata.self, from: unresolved.api())
-        guard metadata.id > 0 else { throw ShellStyleInstaller.Failure("GitHub returned an invalid repository ID") }
+        guard metadata.id > 0
+        else { throw ShellStyleInstaller.Failure(String(ui: "GitHub returned an invalid repository ID")) }
         let commit = try await unresolved.decode(
             Commit.self,
             from: unresolved.api("commits").appending(component: metadata.defaultBranch)
@@ -195,7 +197,7 @@ struct ShellGitHubStyleSource: ShellStyleSource {
             )
             let manifest = try ShellStyleManifest.parse(data)
             guard ShellProfiles.isStyleName(manifest.name) else {
-                throw ShellStyleInstaller.Failure("\(manifest.name) is not a valid style name")
+                throw ShellStyleInstaller.Failure(String(ui: "\(manifest.name) is not a valid style name"))
             }
             source.rootTree = commit.commit.tree.sha
             browse = try Browse(source: source, listings: [ShellStyleListing(
@@ -222,7 +224,7 @@ struct ShellGitHubStyleSource: ShellStyleSource {
         for item in items where Self.installs(item.path) {
             if item.type == "tree" { continue }
             guard item.type == "blob", ["100644", "100755"].contains(item.mode) else {
-                throw ShellStyleInstaller.Failure("\(listing.name)/\(item.path) is not a regular file")
+                throw ShellStyleInstaller.Failure(String(ui: "\(listing.name)/\(item.path) is not a regular file"))
             }
             let data = try await fetch(folder(of: listing.name).appending(path: item.path))
             files.append(ShellStyleFile(path: item.path, data: data, executable: item.mode == "100755"))
@@ -243,7 +245,8 @@ struct ShellGitHubStyleSource: ShellStyleSource {
                 missingAllowed: toleratingInvalid
             )
         } catch is MissingManifest {
-            throw ShellStyleInstaller.Failure("\(repositoryName) has no style.luau or styles/<name>/style.luau")
+            throw ShellStyleInstaller
+                .Failure(String(ui: "\(repositoryName) has no style.luau or styles/<name>/style.luau"))
         }
         var listings: [ShellStyleListing] = []
         var problems: [String] = []
@@ -266,7 +269,7 @@ struct ShellGitHubStyleSource: ShellStyleSource {
             }
         }
         if toleratingInvalid, listings.isEmpty, problems.isEmpty {
-            problems.append("\(repositoryName) has no installable styles.")
+            problems.append(String(ui: "\(repositoryName) has no installable styles."))
         }
         return Browse(
             source: self,
@@ -321,7 +324,7 @@ struct ShellGitHubStyleSource: ShellStyleSource {
         if missingAllowed, status == 404 { throw MissingManifest() }
         guard let status, (200 ... 299).contains(status) else {
             let detail = (try? JSONDecoder().decode(GitHubError.self, from: data))?.message
-            throw ShellStyleInstaller.Failure(detail ?? "GitHub could not send \(url.path)")
+            throw ShellStyleInstaller.Failure(detail ?? String(ui: "GitHub could not send \(url.path)"))
         }
         return data
     }
@@ -346,9 +349,10 @@ extension ShellGitHubStyleSource {
             }
         }
         guard let revision = listing.revision
-        else { throw ShellStyleInstaller.Failure("\(listing.name) has no revision") }
+        else { throw ShellStyleInstaller.Failure(String(ui: "\(listing.name) has no revision")) }
         let tree = try await decode(Tree.self, from: api("git/trees/\(revision)", .init(name: "recursive", value: "1")))
-        guard !tree.truncated else { throw ShellStyleInstaller.Failure("GitHub listed only part of \(listing.name)") }
+        guard !tree.truncated
+        else { throw ShellStyleInstaller.Failure(String(ui: "GitHub listed only part of \(listing.name)")) }
         return tree.tree
     }
 

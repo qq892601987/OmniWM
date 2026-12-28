@@ -21,17 +21,17 @@ extension TabBarView {
     }
 
     override func accessibilityLabel() -> String? {
-        "Window tabs"
+        String(ui: "Window tabs")
     }
 
     override func accessibilityValue() -> Any? {
-        guard !tabs.isEmpty else { return "No tabs" }
+        guard !tabs.isEmpty else { return String(ui: "No tabs") }
         let clampedActiveVisualIndex = min(max(0, activeVisualIndex), tabs.count - 1)
-        return "Tab \(clampedActiveVisualIndex + 1) of \(tabs.count) selected"
+        return String(ui: "Tab \(clampedActiveVisualIndex + 1) of \(tabs.count) selected")
     }
 
     override func accessibilityHelp() -> String? {
-        "Click a tab to select its window."
+        String(ui: "Click a tab to select its window.")
     }
 
     private var accessibleTabIndices: some Collection<Int> {

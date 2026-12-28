@@ -97,7 +97,7 @@ enum ShellSettingsPreview {
             expanded = nil
         case let .island(value):
             guard let island = config.island else {
-                throw ShellScriptFailure(kind: .runtime, message: "This style does not include an island.")
+                throw ShellScriptFailure(kind: .runtime, message: String(ui: "This style does not include an island."))
             }
             names = [island.root]
             if island.sizing == .display {
@@ -116,7 +116,10 @@ enum ShellSettingsPreview {
         let components = islandSize == nil ? nil : config.island?.components
         let inputs = try names.filter { seen.insert($0).inserted }.map { name in
             guard let value = input(name, config: config, components: components) else {
-                throw ShellScriptFailure(kind: .compile, message: "\(ShellBarLayout.title(of: name)) is not installed.")
+                throw ShellScriptFailure(
+                    kind: .compile,
+                    message: String(ui: "\(ShellBarLayout.title(of: name)) is not installed.")
+                )
             }
             return value
         }

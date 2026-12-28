@@ -12,18 +12,22 @@ struct TrackpadGestureConflict: Error, Equatable, LocalizedError {
         let first = Self.name(for: gesture)
         let second = Self.name(for: otherGesture)
         if gesture == .overview(.open) {
-            return "\(first) and \(second) both use a \(fingerCount)-finger upward swipe. Choose different fingers or disable one gesture."
+            return String(
+                ui: "\(first) and \(second) both use a \(fingerCount)-finger upward swipe. Choose different fingers or disable one gesture."
+            )
         }
-        return "\(first) and \(second) both use a \(fingerCount)-finger gesture. Choose different fingers or disable one gesture."
+        return String(
+            ui: "\(first) and \(second) both use a \(fingerCount)-finger gesture. Choose different fingers or disable one gesture."
+        )
     }
 
     private static func name(for gesture: TrackpadGestureMode) -> String {
         switch gesture {
-        case .columnScroll: "Niri column scrolling"
-        case .workspaceSwitch: "workspace switching"
-        case .overview: "Overview"
-        case .windowMove: "window moving"
-        case .windowResize: "window resizing"
+        case .columnScroll: String(ui: "Niri column scrolling")
+        case .workspaceSwitch: String(ui: "workspace switching")
+        case .overview: String(ui: "Overview")
+        case .windowMove: String(ui: "window moving")
+        case .windowResize: String(ui: "window resizing")
         }
     }
 }

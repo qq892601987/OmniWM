@@ -11,7 +11,7 @@ struct FootQuakeSettingsSections: View {
         Group {
             Section("foot Placement") {
                 QuakePlacementOverrideControls(
-                    title: "Override foot Placement",
+                    title: String(ui: "Override foot Placement"),
                     provider: .foot,
                     placement: Bindable(quake).foot.placement
                 )
@@ -28,7 +28,7 @@ struct FootQuakeSettingsSections: View {
                 QuakeAnimationDurationRow(quake: quake, animationsEnabled: animationsEnabled)
 
                 QuakeAutoHideOverridePicker(
-                    configTitle: "foot Config",
+                    configTitle: String(ui: "foot Config"),
                     provider: .foot,
                     autoHide: Bindable(quake).foot.autoHide
                 )
@@ -37,19 +37,19 @@ struct FootQuakeSettingsSections: View {
 
             Section("foot Appearance") {
                 QuakeOpacityOverrideControls(
-                    title: "Override foot Opacity",
+                    title: String(ui: "Override foot Opacity"),
                     provider: .foot,
                     opacity: Bindable(quake).foot.opacity
                 )
 
                 SettingsSliderRow(
                     field: .init(.quakeTerminalFootDim),
-                    label: "Dim Screen",
+                    label: String(ui: "Dim Screen"),
                     value: Bindable(quake).foot.dim,
                     range: 0 ... 1,
                     step: 0.05,
                     valueText: quake.foot.dim == 0
-                        ? "Off"
+                        ? String(ui: "Off")
                         : "\(Int((quake.foot.dim * 100).rounded()))%"
                 )
                 .id("Dim Screen")

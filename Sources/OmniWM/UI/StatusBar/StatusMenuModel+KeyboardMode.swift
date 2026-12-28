@@ -11,10 +11,10 @@ extension StatusMenuModel {
     var leaveKeyboardModeTitle: String? {
         switch keyboardModeKind {
         case .normal: nil
-        case .paused: "Resume Shortcuts"
-        case .prefix: "Cancel Prefix"
-        case .window: "Leave Window Mode"
-        case .named: "Leave \(controller?.keyboardModeName ?? "Key") Mode"
+        case .paused: String(ui: "Resume Shortcuts")
+        case .prefix: String(ui: "Cancel Prefix")
+        case .window: String(ui: "Leave Window Mode")
+        case .named: String(ui: "Leave \(controller?.keyboardModeName ?? String(ui: "Key")) Mode")
         }
     }
 

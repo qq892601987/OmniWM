@@ -200,12 +200,13 @@ enum ActionCatalog {
         keywords: [String] = [],
         title: String? = nil
     ) -> ActionSpec {
+        let sourceTitle = title ?? UIString.source { titleResource(for: command) }
         let title = title ?? titleResource(for: command)
         return ActionSpec(
             id: id,
             command: command,
             title: title,
-            keywords: uniqueTerms(keywords + [title, id]),
+            keywords: uniqueTerms(keywords + [title, sourceTitle, id]),
             category: category,
             visibility: visibility,
             layoutCompatibility: compatibility(for: command),
@@ -264,13 +265,15 @@ enum ActionCatalog {
         }
     }
 
-    private static let openPaletteTitle = "Toggle Command Palette"
+    private static var openPaletteTitle: String {
+        String(ui: "Toggle Command Palette")
+    }
 
     private static func floatingTitle(for command: HotkeyCommand) -> String {
         switch command {
-        case .raiseAllFloatingWindows: "Raise All Floating Windows"
-        case .toggleFloatingFocus: "Toggle Floating/Tiled Focus"
-        default: "Rescue Off-Screen Floating Windows"
+        case .raiseAllFloatingWindows: String(ui: "Raise All Floating Windows")
+        case .toggleFloatingFocus: String(ui: "Toggle Floating/Tiled Focus")
+        default: String(ui: "Rescue Off-Screen Floating Windows")
         }
     }
 
@@ -279,7 +282,7 @@ enum ActionCatalog {
         case .configFunction,
              .namedKeyMode,
              .runProgram,
-             .showNotice: "Script Shortcuts"
+             .showNotice: String(ui: "Script Shortcuts")
         case let .focus(direction): focusTitle(direction)
         case let .move(direction): moveTitle(direction)
         case let .monitorFocus(command): command.actionDisplayName()
@@ -289,7 +292,7 @@ enum ActionCatalog {
         case let .openCommandPaletteMode(mode): mode.actionDisplayName()
         case let .paletteShortcut(shortcut): shortcut.title
         case let .overviewShortcut(shortcut): shortcut.title
-        case .windowSwitcher: "Window Switcher"
+        case .windowSwitcher: String(ui: "Window Switcher")
         case .raiseAllFloatingWindows,
              .toggleFloatingFocus,
              .rescueOffscreenWindows: floatingTitle(for: command)
@@ -305,7 +308,7 @@ enum ActionCatalog {
         case let .inactiveDimming(command): command.actionDisplayName()
         case let .media(command): command.actionDisplayName()
         case let .keyboardMode(command): command.actionDisplayName()
-        case let .shellToggle(name): "Toggle \(name)"
+        case let .shellToggle(name): String(ui: "Toggle \(name)")
         case .shellAppOpen: shellAppExampleTitle
         case .shellAppNewWindow: shellAppNewWindowExampleTitle
         case let .openApp(bundleID): openAppTitle(bundleID: bundleID)
@@ -369,28 +372,28 @@ extension ActionCatalog {
 extension ActionCatalog {
     private static func focusTitle(_ direction: Direction) -> String {
         switch direction {
-        case .left: "Focus Left"
-        case .right: "Focus Right"
-        case .up: "Focus Up"
-        case .down: "Focus Down"
+        case .left: String(ui: "Focus Left")
+        case .right: String(ui: "Focus Right")
+        case .up: String(ui: "Focus Up")
+        case .down: String(ui: "Focus Down")
         }
     }
 
     private static func moveTitle(_ direction: Direction) -> String {
         switch direction {
-        case .left: "Move Left"
-        case .right: "Move Right"
-        case .up: "Move Up"
-        case .down: "Move Down"
+        case .left: String(ui: "Move Left")
+        case .right: String(ui: "Move Right")
+        case .up: String(ui: "Move Up")
+        case .down: String(ui: "Move Down")
         }
     }
 
     private static func moveContainerTitle(_ direction: Direction) -> String {
         switch direction {
-        case .left: "Move Container Left"
-        case .right: "Move Container Right"
-        case .up: "Move Container Up"
-        case .down: "Move Container Down"
+        case .left: String(ui: "Move Container Left")
+        case .right: String(ui: "Move Container Right")
+        case .up: String(ui: "Move Container Up")
+        case .down: String(ui: "Move Container Down")
         }
     }
 }

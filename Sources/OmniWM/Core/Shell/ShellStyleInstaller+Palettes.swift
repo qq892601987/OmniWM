@@ -73,12 +73,12 @@ extension ShellStyleInstaller {
         let themes = themesDirectory(in: shell)
         let target = PalettePaths(name, in: themes)
         if let clash = paletteFolder(name, in: shell, excluding: expected == nil ? nil : target.file) {
-            throw Failure("A palette named \(name) is already in \(clash.path)")
+            throw Failure(String(ui: "A palette named \(name) is already in \(clash.path)"))
         }
         if let expected {
             try confirmPalette(expected.receipt, name: name, in: shell)
             if !expected.confirmedEdits, try paletteHasChanges(name, in: shell, from: expected.receipt) {
-                throw Failure("You changed \(name)'s files. Update it again to confirm.")
+                throw Failure(String(ui: "You changed \(name)'s files. Update it again to confirm."))
             }
         }
 
@@ -143,9 +143,10 @@ extension ShellStyleInstaller {
     }
 
     private static func validatePaletteName(_ name: String) throws {
-        guard ShellComponentCatalog.validName(name) else { throw Failure("\(name) is not a valid palette name") }
+        guard ShellComponentCatalog.validName(name)
+        else { throw Failure(String(ui: "\(name) is not a valid palette name")) }
         guard !["native", ShellWallpaperPalette.themeName].contains(name.lowercased()) else {
-            throw Failure("\(name) is a built-in palette")
+            throw Failure(String(ui: "\(name) is a built-in palette"))
         }
     }
 
@@ -154,7 +155,7 @@ extension ShellStyleInstaller {
         let sources = payload.files.filter { $0.path == CatalogPalette.sourceName }
         guard sources.count == 1, let source = sources.first, payload.files.allSatisfy({ !$0.executable }),
               source.data.count <= CatalogLimits.luauSourceBytes
-        else { throw Failure("\(payload.name) does not contain a valid palette file") }
+        else { throw Failure(String(ui: "\(payload.name) does not contain a valid palette file")) }
         let json = try LuauLiteralMetadata.json(source.data, filename: CatalogPalette.sourceName)
         let palette = try JSONDecoder().decode(CatalogPalette.self, from: json)
         let values: [String: SettingsLuauValue] = [
@@ -170,7 +171,7 @@ extension ShellStyleInstaller {
     private static func confirmPalette(_ expected: Receipt, name: String, in shell: URL) throws {
         guard FileManager.default.fileExists(atPath: paletteFile(name, in: shell).path),
               try paletteReceipt(name, in: shell) == expected
-        else { throw Failure("\(name) changed since Community was opened. Reopen it and try again.") }
+        else { throw Failure(String(ui: "\(name) changed since Community was opened. Reopen it and try again.")) }
     }
 
     private static func movePalettePair(

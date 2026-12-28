@@ -26,11 +26,15 @@ enum AppCLIInstallError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case let .bundledCLIMissing(url):
-            return "Bundled omniwmctl was not found at \(url.path). Reinstall OmniWM to restore the CLI."
+            return String(ui: "Bundled omniwmctl was not found at \(url.path). Reinstall OmniWM to restore the CLI.")
         case let .conflictingInstall(url):
-            return "Another file already exists at \(url.path). Move or remove it before installing OmniWM's CLI link."
+            return String(
+                ui: "Another file already exists at \(url.path). Move or remove it before installing OmniWM's CLI link."
+            )
         case let .cannotRemoveNonManagedInstall(url):
-            return "OmniWM will only remove the CLI link it created. The existing file at \(url.path) is managed elsewhere."
+            return String(
+                ui: "OmniWM will only remove the CLI link it created. The existing file at \(url.path) is managed elsewhere."
+            )
         }
     }
 }

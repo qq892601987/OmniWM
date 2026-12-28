@@ -12,7 +12,7 @@ struct SavedBarOverridesSection: View {
     var body: some View {
         Section(title) {
             ForEach(MonitorBarSettings.flagKeys, id: \.key) { key, path in
-                setting(key, path) { $0 ? "On" : "Off" }
+                setting(key, path) { $0 ? String(ui: "On") : String(ui: "Off") }
             }
             ForEach(MonitorBarSettings.numberKeys, id: \.key) { entry in
                 setting(entry.key, entry.path) { $0.formatted() }
@@ -37,7 +37,7 @@ struct SavedBarOverridesSection: View {
             LabeledContent {
                 HStack {
                     Text(format(value))
-                    ResetIconButton(title: "Reset \(label)") {
+                    ResetIconButton(title: String(ui: "Reset \(label)")) {
                         reset(key) { $0[keyPath: path] = nil }
                     }
                 }

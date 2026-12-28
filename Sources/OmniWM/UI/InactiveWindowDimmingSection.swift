@@ -25,7 +25,7 @@ struct InactiveWindowDimmingSection: View {
                 .settingsField(.bordersInactiveWindowDimmingDirection)
                 SettingsSliderRow(
                     field: .init(.bordersInactiveWindowDimmingStrength),
-                    label: "Strength",
+                    label: String(ui: "Strength"),
                     value: strengthBinding,
                     range: InactiveWindowDimming.strengthRange,
                     step: 0.01,
@@ -35,8 +35,7 @@ struct InactiveWindowDimmingSection: View {
                 )
                 .id("Strength")
                 SettingsCaption(
-                    "Moves every window except the focused one toward black or white. Native full screen, "
-                        + "utility and Picture in Picture windows keep their brightness."
+                    "Moves every window except the focused one toward black or white. Native full screen, utility and Picture in Picture windows keep their brightness."
                 )
                 displayToggles
             }

@@ -90,11 +90,11 @@ extension ActionCatalog {
     }
 
     static var openMenuAnywhereTitle: String {
-        "Open Menu Anywhere"
+        String(ui: "Open Menu Anywhere")
     }
 
     static var renameWorkspaceTitle: String {
-        "Rename Workspace"
+        String(ui: "Rename Workspace")
     }
 
     private static var renameWorkspaceActionSpec: ActionSpec {
@@ -109,19 +109,19 @@ extension ActionCatalog {
     }
 
     static var openSettingsTitle: String {
-        "Open Settings"
+        String(ui: "Open Settings")
     }
 
     static var openCommunityTitle: String {
-        "Open Community"
+        String(ui: "Open Community")
     }
 
     static var openWelcomeTitle: String {
-        "Welcome to OmniWM"
+        String(ui: "Welcome to OmniWM")
     }
 
     static var toggleDisplayArrangingTitle: String {
-        "Toggle Automatic Display Arranging"
+        String(ui: "Toggle Automatic Display Arranging")
     }
 
     private static var toggleDisplayArrangingActionSpec: ActionSpec {

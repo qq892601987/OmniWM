@@ -215,9 +215,9 @@ struct AppThemingSettingsPage: View {
 
     private func reloadDescription(_ app: AppThemeBuiltIn) -> String {
         switch app {
-        case .ghostty: "Light and dark themes · reloads Ghostty 1.2 or newer with SIGUSR2"
-        case .kitty: "Automatic light and dark themes · reloads kitty with SIGUSR1"
-        case .neovim: "A base16 module for the current appearance · reloads Neovim with SIGUSR1"
+        case .ghostty: String(ui: "Light and dark themes · reloads Ghostty 1.2 or newer with SIGUSR2")
+        case .kitty: String(ui: "Automatic light and dark themes · reloads kitty with SIGUSR1")
+        case .neovim: String(ui: "A base16 module for the current appearance · reloads Neovim with SIGUSR1")
         }
     }
 
@@ -280,9 +280,11 @@ extension AppThemingSettingsPage {
                     return
                 }
                 review = AppThemingReview(
-                    title: "Turn On \(app.name)",
-                    message: "OmniWM will change these existing files and keep them updated when the palette changes.",
-                    confirmTitle: "Back Up and Turn On",
+                    title: String(ui: "Turn On \(app.name)"),
+                    message: String(
+                        ui: "OmniWM will change these existing files and keep them updated when the palette changes."
+                    ),
+                    confirmTitle: String(ui: "Back Up and Turn On"),
                     changes: changes
                 ) { [controller] in controller.turnOnAppTheme(app, approving: changes) }
             } catch {
@@ -296,9 +298,11 @@ extension AppThemingSettingsPage {
             do {
                 let changes = try result.get()
                 review = AppThemingReview(
-                    title: "Replace Changed Files",
-                    message: "These files have changes OmniWM didn’t make. Replacing them keeps a backup of each.",
-                    confirmTitle: "Back Up and Replace",
+                    title: String(ui: "Replace Changed Files"),
+                    message: String(
+                        ui: "These files have changes OmniWM didn’t make. Replacing them keeps a backup of each."
+                    ),
+                    confirmTitle: String(ui: "Back Up and Replace"),
                     changes: changes
                 ) { [service] in service?.confirm(changes, reloading: target.id) }
             } catch {
@@ -325,9 +329,11 @@ extension AppThemingSettingsPage {
                     return
                 }
                 review = AppThemingReview(
-                    title: "Select the OmniWM Themes in Ghostty",
-                    message: "Ghostty reads each of these files in turn, and the last theme line wins. OmniWM will select its themes and comment out every other theme line.",
-                    confirmTitle: "Back Up and Change",
+                    title: String(ui: "Select the OmniWM Themes in Ghostty"),
+                    message: String(
+                        ui: "Ghostty reads each of these files in turn, and the last theme line wins. OmniWM will select its themes and comment out every other theme line."
+                    ),
+                    confirmTitle: String(ui: "Back Up and Change"),
                     changes: changes
                 ) { [service] in service?.applyGhosttySelection(changes) }
             } catch {

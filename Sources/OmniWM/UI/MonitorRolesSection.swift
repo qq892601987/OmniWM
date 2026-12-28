@@ -57,7 +57,7 @@ struct MonitorRolesSection: View {
     private func rankedMonitorRoleLabel(at index: Int) -> String {
         let ranks = MonitorRanking.effectiveRanks(ranking: settings.ranking, monitors: managedMonitors)
         guard ranks.indices.contains(index), let rank = ranks[index] else {
-            return "No role"
+            return String(ui: "No role")
         }
         return MonitorRanking.roleName(forRank: rank)
     }

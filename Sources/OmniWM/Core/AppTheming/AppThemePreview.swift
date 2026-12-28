@@ -93,7 +93,11 @@ struct AppThemePreview {
             guard !changes.isEmpty else {
                 throw AppThemeEngineError.blockedGhosttySelection(blocked.map { engine.policy.display($0.url) })
             }
-            changes[0].note = "\(blocked.map { engine.policy.display($0.url) }.joined(separator: ", ")) also sets a theme but is outside the folders OmniWM writes. Comment that line out yourself."
+            changes[0]
+                .note =
+                String(
+                    ui: "\(blocked.map { engine.policy.display($0.url) }.joined(separator: ", ")) also sets a theme but is outside the folders OmniWM writes. Comment that line out yourself."
+                )
         }
         return changes
     }

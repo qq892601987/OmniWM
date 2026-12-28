@@ -143,7 +143,7 @@ extension SettingsFilePersistence {
         _ export: SettingsExport, origins: SettingsListOrigins = [:], staged: Bool = false
     ) throws {
         guard !staged || flushNow() else {
-            throw SettingsLuauError(message: "Finish the pending edit in Settings, then try again.")
+            throw SettingsLuauError(message: String(ui: "Finish the pending edit in Settings, then try again."))
         }
         do {
             guard let edit = try prepareEdit(export, origins: origins) else { return }
@@ -163,7 +163,9 @@ extension SettingsFilePersistence {
         let fingerprint = SettingsFileAccess.currentFingerprint(at: fileURL)
         if fingerprint == nil {
             guard document == nil else {
-                throw SettingsLuauError(message: "settings.luau has been removed. Restore it before changing settings.")
+                throw SettingsLuauError(
+                    message: String(ui: "settings.luau has been removed. Restore it before changing settings.")
+                )
             }
             let source = try SettingsLuauDocument.initialSource(export)
             return SettingsFileEdit(
@@ -173,12 +175,14 @@ extension SettingsFilePersistence {
         guard let document, files[fileURL]?.targetFingerprint == fingerprint, document.modules.isCurrent else {
             if deferSaves {
                 observeChange()
-                throw SettingsLuauError(message: "The settings files changed. Checking the new contents before saving.")
+                throw SettingsLuauError(
+                    message: String(ui: "The settings files changed. Checking the new contents before saving.")
+                )
             }
             let contents = try SettingsFileAccess.readContents(at: target, maximumBytes: ConfigScriptLoader.sourceLimit)
             let latest = try SettingsLuauDocument(contents.data, at: fileURL)
             try Self.validate(latest.export, monitorProvider: monitorProvider)
-            throw SettingsLuauError(message: "settings.luau changed. Read the latest file before saving.")
+            throw SettingsLuauError(message: String(ui: "settings.luau changed. Read the latest file before saving."))
         }
         guard appliedExport != export || !origins.isEmpty else { return nil }
         let patch = try document.edit(from: appliedExport ?? document.export, to: export, origins: origins)
@@ -295,7 +299,7 @@ extension SettingsFilePersistence {
               candidate.modules.isCurrent
         else {
             throw SettingsLuauError(
-                message: "settings.luau changed before confirmation. Try again with the latest file."
+                message: String(ui: "settings.luau changed before confirmation. Try again with the latest file.")
             )
         }
         confirmation.present(question) { [weak self] in
@@ -448,7 +452,7 @@ extension SettingsFilePersistence {
             readingFiles = nil
             files = current
             if writeBlockNotice?.tomlImportFailure == nil, document != nil || writeBlockNotice != nil {
-                let reason = "settings.luau is missing. Restore the file or create a new settings file."
+                let reason = String(ui: "settings.luau is missing. Restore the file or create a new settings file.")
                 writeBlockNotice = .persistenceWriteBlocked(reason: reason)
                 onSaveNotice?(.invalidRejected(reason: reason))
             }

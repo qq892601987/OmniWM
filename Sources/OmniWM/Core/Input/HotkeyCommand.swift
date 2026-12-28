@@ -31,7 +31,7 @@ enum LayoutCompatibility: String {
     }
 
     private static let localizedNames: [LayoutCompatibility: String] = [
-        .shared: "Shared",
+        .shared: String(ui: "Shared"),
         .niri: "Niri",
         .dwindle: "Dwindle"
     ]
@@ -97,7 +97,7 @@ enum HotkeyCommand: Equatable, Hashable {
     }
 
     var displayName: String {
-        if case .configFunction = self { return "Script Function" }
+        if case .configFunction = self { return String(ui: "Script Function") }
         return ActionCatalog.title(for: self) ?? String(describing: self)
     }
 

@@ -32,7 +32,7 @@ extension WorkspaceBarManager {
         host.closeHiddenBarMenu()
         let session = hiddenBar.menuSession
         let shown = host.showHiddenBarMenu(
-            .message("Loading…"),
+            .message(String(ui: "Loading…")),
             anchor: anchor,
             on: origin.monitor,
             onSelect: { [weak host, weak session] id in

@@ -15,9 +15,9 @@ enum TitleMatcherMode: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .none: "None"
-        case .substring: "Contains"
-        case .regex: "Regex"
+        case .none: String(ui: "None")
+        case .substring: String(ui: "Contains")
+        case .regex: String(ui: "Regex")
         }
     }
 }
@@ -205,15 +205,15 @@ struct AppRuleDraft: Identifiable, Equatable {
 
     var identifierHint: String? {
         guard hasAnyRule, !makeRule().hasIdentifyingMatcher else { return nil }
-        return "Add a bundle ID, app name, or title — AX role/subrole alone match too broadly."
+        return String(ui: "Add a bundle ID, app name, or title — AX role/subrole alone match too broadly.")
     }
 
     var minSizeError: String? {
         if minWidthEnabled, !(minWidth.isFinite && minWidth > 0) {
-            return "Minimum width must be a positive number."
+            return String(ui: "Minimum width must be a positive number.")
         }
         if minHeightEnabled, !(minHeight.isFinite && minHeight > 0) {
-            return "Minimum height must be a positive number."
+            return String(ui: "Minimum height must be a positive number.")
         }
         return nil
     }
@@ -231,7 +231,9 @@ struct AppRuleDraft: Identifiable, Equatable {
     var effectHint: String? {
         let rule = makeRule()
         guard rule.hasIdentifyingMatcher, !rule.hasEffect else { return nil }
-        return "This rule matches windows but has no effect — set a layout, workspace, initial container primary span, or minimum size."
+        return String(
+            ui: "This rule matches windows but has no effect — set a layout, workspace, initial container primary span, or minimum size."
+        )
     }
 
     var isValid: Bool {
@@ -308,18 +310,20 @@ struct AppRuleDraft: Identifiable, Equatable {
 enum AppRuleDraftValidation {
     static func initialContainerPrimarySpanError(for value: Double?) -> String? {
         guard IPCRuleValidator.initialContainerPrimarySpanError(for: value) != nil else { return nil }
-        return "Initial container primary span must be a finite proportion from 0.05 through 1.0 (5% through 100%)"
+        return String(
+            ui: "Initial container primary span must be a finite proportion from 0.05 through 1.0 (5% through 100%)"
+        )
     }
 
     static func scratchpadError(for rule: AppRule) -> String? {
         if let scratchpad = rule.scratchpad, ScratchpadIndex(scratchpad) == nil {
-            return "Scratchpad must be a slot from 1 to 10"
+            return String(ui: "Scratchpad must be a slot from 1 to 10")
         }
         switch rule.scratchpadConflict {
         case .assignToWorkspace:
-            return "Choose a scratchpad or a workspace, not both"
+            return String(ui: "Choose a scratchpad or a workspace, not both")
         case .tileLayout:
-            return "Scratchpad windows float, so the layout can't be Tile"
+            return String(ui: "Scratchpad windows float, so the layout can't be Tile")
         case nil:
             return nil
         }

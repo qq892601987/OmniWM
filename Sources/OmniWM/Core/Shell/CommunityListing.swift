@@ -257,7 +257,7 @@ extension CommunityListing {
 
     static func sourceDisplayName(_ source: String) -> String {
         if let repository = ShellGitHubStyleSource.Repository(source: source) { return repository.id }
-        if source.hasPrefix("checkout:") { return "Checkout at \(source.dropFirst("checkout:".count))" }
+        if source.hasPrefix("checkout:") { return String(ui: "Checkout at \(source.dropFirst("checkout:".count))") }
         if source.hasPrefix("catalog:") { return String(source.dropFirst("catalog:".count)) }
         return source
     }

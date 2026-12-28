@@ -23,7 +23,7 @@ enum ModifierChord: String, CaseIterable, Codable, Sendable {
 
     var displayName: String {
         switch self {
-        case .off: "Off"
+        case .off: String(ui: "Off")
         case .option: "Option"
         case .control: "Control"
         case .command: "Command"

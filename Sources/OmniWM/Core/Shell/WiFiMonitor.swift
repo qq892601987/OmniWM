@@ -61,22 +61,22 @@ struct ShellWiFi: Equatable, Sendable, ShellValueWritable {
 
     static func security(_ security: CWSecurity) -> String? {
         switch security {
-        case .none: "Open"
+        case .none: String(ui: "Open", context: "wifi")
         case .WEP,
              .dynamicWEP: "WEP"
-        case .wpaPersonal: "WPA Personal"
-        case .wpaPersonalMixed: "WPA/WPA2 Personal"
-        case .wpa2Personal: "WPA2 Personal"
-        case .personal: "Personal"
-        case .wpaEnterprise: "WPA Enterprise"
-        case .wpaEnterpriseMixed: "WPA/WPA2 Enterprise"
-        case .wpa2Enterprise: "WPA2 Enterprise"
-        case .enterprise: "Enterprise"
-        case .wpa3Personal: "WPA3 Personal"
-        case .wpa3Enterprise: "WPA3 Enterprise"
-        case .wpa3Transition: "WPA2/WPA3 Personal"
-        case .OWE: "Enhanced Open"
-        case .oweTransition: "Enhanced Open Transition"
+        case .wpaPersonal: String(ui: "WPA Personal")
+        case .wpaPersonalMixed: String(ui: "WPA/WPA2 Personal")
+        case .wpa2Personal: String(ui: "WPA2 Personal")
+        case .personal: String(ui: "Personal")
+        case .wpaEnterprise: String(ui: "WPA Enterprise")
+        case .wpaEnterpriseMixed: String(ui: "WPA/WPA2 Enterprise")
+        case .wpa2Enterprise: String(ui: "WPA2 Enterprise")
+        case .enterprise: String(ui: "Enterprise")
+        case .wpa3Personal: String(ui: "WPA3 Personal")
+        case .wpa3Enterprise: String(ui: "WPA3 Enterprise")
+        case .wpa3Transition: String(ui: "WPA2/WPA3 Personal")
+        case .OWE: String(ui: "Enhanced Open")
+        case .oweTransition: String(ui: "Enhanced Open Transition")
         default: nil
         }
     }

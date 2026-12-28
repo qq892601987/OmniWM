@@ -219,10 +219,10 @@ extension PresentationShortcuts {
             guard let chord = binding.binding.chordBinding else { return [] }
             var notes: [String] = []
             if paletteChords.contains(where: chord.conflicts(with:)) {
-                notes.append("The Command Palette uses this shortcut while it is open.")
+                notes.append(String(ui: "The Command Palette uses this shortcut while it is open."))
             }
             if overviewChords.contains(where: chord.conflicts(with:)) {
-                notes.append("Overview uses this shortcut while it is open.")
+                notes.append(String(ui: "Overview uses this shortcut while it is open."))
             }
             return notes
         }
@@ -232,12 +232,14 @@ extension PresentationShortcuts {
         if case .overviewShortcut = command,
            assigned.contains(where: { chord in overviewToggleChords.contains(where: chord.conflicts(with:)) })
         {
-            notes.append("The Overview toggle takes priority over this shortcut.")
+            notes.append(String(ui: "The Overview toggle takes priority over this shortcut."))
         }
         if ambiguousCommands.contains(command) {
             notes
                 .append(
-                    "Another shortcut in this view uses the same key. The shared key is inactive where both actions are available."
+                    String(
+                        ui: "Another shortcut in this view uses the same key. The shared key is inactive where both actions are available."
+                    )
                 )
         }
         let active = assigned.filter { chord in Context.all.contains { maps[$0]?[chord] == command } }
@@ -246,7 +248,9 @@ extension PresentationShortcuts {
         }) {
             notes
                 .append(
-                    "This shortcut takes priority over the matching global shortcut while this view is open."
+                    String(
+                        ui: "This shortcut takes priority over the matching global shortcut while this view is open."
+                    )
                 )
         }
         return notes

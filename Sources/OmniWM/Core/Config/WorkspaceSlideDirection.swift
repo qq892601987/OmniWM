@@ -12,9 +12,9 @@ enum WorkspaceSlideDirection: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .swipe: "Match Trackpad Swipe"
-        case .horizontal: "Horizontal"
-        case .vertical: "Vertical"
+        case .swipe: String(ui: "Match Trackpad Swipe")
+        case .horizontal: String(ui: "Horizontal")
+        case .vertical: String(ui: "Vertical")
         }
     }
 

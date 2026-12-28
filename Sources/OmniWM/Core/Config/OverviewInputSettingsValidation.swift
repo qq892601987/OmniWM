@@ -13,15 +13,21 @@ enum OverviewInputSettingsError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedButton:
-            "Overview supports the middle button and mouse buttons 3–5."
+            String(ui: "Overview supports the middle button and mouse buttons 3–5.")
         case .hyperConflict:
-            "Overview and System Hyper cannot use the same mouse button. Choose another button or unassign one."
+            String(
+                ui: "Overview and System Hyper cannot use the same mouse button. Choose another button or unassign one."
+            )
         case .usedByHotkey:
-            "This mouse button is assigned to a hotkey. Clear that hotkey or choose another button."
+            String(ui: "This mouse button is assigned to a hotkey. Clear that hotkey or choose another button.")
         case .usedByHyper:
-            "This mouse button is the System Hyper trigger. Change System Hyper first or choose another button."
+            String(
+                ui: "This mouse button is the System Hyper trigger. Change System Hyper first or choose another button."
+            )
         case .usedByOverview:
-            "This mouse button toggles Overview. Unassign it in Overview settings first or choose another button."
+            String(
+                ui: "This mouse button toggles Overview. Unassign it in Overview settings first or choose another button."
+            )
         }
     }
 }
@@ -59,7 +65,7 @@ enum OverviewInputSettingsValidation {
     }
 
     static func buttonLabel(_ button: Int64) -> String {
-        button == 2 ? "Middle Button" : "Mouse Button \(button)"
+        button == 2 ? String(ui: "Middle Button") : String(ui: "Mouse Button \(button)")
     }
 }
 

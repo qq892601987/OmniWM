@@ -243,19 +243,19 @@ final class TabRailView: NSView, TabRailContentView {
     }
 
     override func accessibilityLabel() -> String? {
-        "Window tabs"
+        String(ui: "Window tabs")
     }
 
     override func accessibilityValue() -> Any? {
-        guard tabCount > 0 else { return "No tabs" }
+        guard tabCount > 0 else { return String(ui: "No tabs") }
         let clampedActiveVisualIndex = min(max(0, activeVisualIndex), tabCount - 1)
-        return "Tab \(clampedActiveVisualIndex + 1) of \(tabCount) selected"
+        return String(ui: "Tab \(clampedActiveVisualIndex + 1) of \(tabCount) selected")
     }
 
     override func accessibilityHelp() -> String? {
         style == .appIcons
-            ? "Click an app icon to select its window. Scroll to see more tabs."
-            : "Click a segment to select that tab."
+            ? String(ui: "Click an app icon to select its window. Scroll to see more tabs.")
+            : String(ui: "Click a segment to select that tab.")
     }
 
     private func updateHoveredVisualIndex(with event: NSEvent) {

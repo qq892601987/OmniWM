@@ -46,41 +46,41 @@ final class CommandPaletteActionExecutor {
         var message: String {
             switch self {
             case .targetUnavailable:
-                "The original app is no longer available."
+                String(ui: "The original app is no longer available.")
             case .scriptCommandUnavailable:
-                "This script command is no longer available."
+                String(ui: "This script command is no longer available.")
             case .renameNeedsConfiguredWorkspace:
-                "Only configured workspaces can be renamed."
+                String(ui: "Only configured workspaces can be renamed.")
             case .focusNotRestored:
-                "The original app could not be focused."
+                String(ui: "The original app could not be focused.")
             case .focusTimedOut:
-                "Focus did not return to the original app in time."
+                String(ui: "Focus did not return to the original app in time.")
             case .focusInterrupted:
-                "Focus moved to another app."
+                String(ui: "Focus moved to another app.")
             case let .execution(result):
                 switch result {
                 case .executed:
                     ""
                 case .ignoredDisabled:
-                    "This feature is disabled."
+                    String(ui: "This feature is disabled.")
                 case .ignoredOverview:
-                    "The command is unavailable while Overview is open."
+                    String(ui: "The command is unavailable while Overview is open.")
                 case .ignoredLayoutMismatch:
-                    "The command is unavailable for the current layout."
+                    String(ui: "The command is unavailable for the current layout.")
                 case .noChange:
-                    "The command made no change."
+                    String(ui: "The command made no change.")
                 case .staleWindowId,
                      .notFound:
-                    "The target window is no longer available."
+                    String(ui: "The target window is no longer available.")
                 case .attachedWindow:
-                    "Attached windows stay floating and follow their parent."
+                    String(ui: "Attached windows stay floating and follow their parent.")
                 case .windowExternallyClaimed:
-                    "Another tool has claimed this window."
+                    String(ui: "Another tool has claimed this window.")
                 case .workspaceAssignmentConflict,
                      .workspaceStateConflict,
                      .windowActionFailed,
                      .invalidArguments:
-                    "The command could not be completed."
+                    String(ui: "The command could not be completed.")
                 }
             }
         }

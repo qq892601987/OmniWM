@@ -272,7 +272,7 @@ actor ClipboardHistoryStore {
     ) -> String {
         if let text = contents.first(where: { $0.kind == .text }).flatMap({ String(data: $0.data, encoding: .utf8) }) {
             let collapsed = collapsed(text)
-            return shortened(collapsed.isEmpty ? "Empty Text" : collapsed, to: 1_000)
+            return shortened(collapsed.isEmpty ? String(ui: "Empty Text") : collapsed, to: 1_000)
         }
         if let derivedText {
             let collapsed = collapsed(derivedText)
@@ -289,17 +289,17 @@ actor ClipboardHistoryStore {
         }
         switch primaryKind(for: contents) {
         case .text:
-            return "Text"
+            return String(ui: "Text")
         case .richText:
-            return "Rich Text"
+            return String(ui: "Rich Text")
         case .html:
             return "HTML"
         case .image:
-            return "Image"
+            return String(ui: "Image")
         case .fileURL:
-            return "File"
+            return String(ui: "File")
         case .other:
-            return "Content"
+            return String(ui: "Content")
         }
     }
 

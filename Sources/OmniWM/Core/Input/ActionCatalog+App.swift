@@ -38,6 +38,6 @@ extension ActionCatalog {
     }
 
     static func openAppTitle(bundleID: String) -> String {
-        "Open \(appDisplayName(bundleID: bundleID))"
+        String(ui: "Open \(appDisplayName(bundleID: bundleID))")
     }
 }

@@ -66,54 +66,54 @@ enum StatusMenuControl: String, CaseIterable, Identifiable {
     var label: String {
         switch self {
         case .bordersEnabled:
-            "Borders"
+            String(ui: "Borders")
         case .workspaceBarEnabled:
-            "Workspace Bar"
+            String(ui: "Workspace Bar")
         case .preventSleepEnabled:
-            "Keep Awake"
+            String(ui: "Keep Awake")
         case .focusFollowsMouse:
-            "Focus Mouse"
+            String(ui: "Focus Mouse")
         case .focusCrossesMonitorAtEdge:
-            "Focus Edge"
+            String(ui: "Focus Edge")
         case .moveMouseToFocusedWindow:
-            "Mouse to Focused"
+            String(ui: "Mouse to Focused")
         case .focusFollowsWindowToMonitor:
-            "Follow Monitor"
+            String(ui: "Follow Monitor")
         case .moveCrossesMonitorAtEdge:
-            "Move Edge"
+            String(ui: "Move Edge")
         case .mouseWarpEnabled:
-            "Mouse Warp"
+            String(ui: "Mouse Warp")
         case .hiddenBarEnabled:
-            "Hide Menu Icons"
+            String(ui: "Hide Menu Icons")
         case .inactiveDimmingEnabled:
-            "Dim Inactive"
+            String(ui: "Dim Inactive")
         }
     }
 
     var accessibilityName: String {
         switch self {
         case .bordersEnabled:
-            "Window Borders"
+            String(ui: "Window Borders")
         case .workspaceBarEnabled:
-            "Workspace Bar"
+            String(ui: "Workspace Bar")
         case .preventSleepEnabled:
-            "Keep Awake"
+            String(ui: "Keep Awake")
         case .focusFollowsMouse:
-            "Focus Follows Mouse"
+            String(ui: "Focus Follows Mouse")
         case .focusCrossesMonitorAtEdge:
-            "Focus Across Monitor at Edge"
+            String(ui: "Focus Across Monitor at Edge")
         case .moveMouseToFocusedWindow:
-            "Mouse to Focused"
+            String(ui: "Mouse to Focused")
         case .focusFollowsWindowToMonitor:
-            "Follow Window to Monitor"
+            String(ui: "Follow Window to Monitor")
         case .moveCrossesMonitorAtEdge:
-            "Move Window Across Monitor at Edge"
+            String(ui: "Move Window Across Monitor at Edge")
         case .mouseWarpEnabled:
-            "Mouse Warp"
+            String(ui: "Mouse Warp")
         case .hiddenBarEnabled:
-            "Hide Menu Bar Icons"
+            String(ui: "Hide Menu Bar Icons")
         case .inactiveDimmingEnabled:
-            "Dim Inactive Windows"
+            String(ui: "Dim Inactive Windows")
         }
     }
 
@@ -124,27 +124,49 @@ enum StatusMenuControl: String, CaseIterable, Identifiable {
     private var explanationResource: String {
         switch self {
         case .bordersEnabled:
-            "Shows a colored outline around the currently focused managed window. Customize its appearance in Settings."
+            String(
+                ui: "Shows a colored outline around the currently focused managed window. Customize its appearance in Settings."
+            )
         case .workspaceBarEnabled:
-            "Shows workspaces and their windows in a clickable bar on each display. Per-display overrides can change an individual bar."
+            String(
+                ui: "Shows workspaces and their windows in a clickable bar on each display. Per-display overrides can change an individual bar."
+            )
         case .preventSleepEnabled:
-            "Prevents idle display sleep while your user session is active. Manual sleep and closing the laptop lid still work."
+            String(
+                ui: "Prevents idle display sleep while your user session is active. Manual sleep and closing the laptop lid still work."
+            )
         case .focusFollowsMouse:
-            "Focuses a managed window when the pointer enters it—no click needed. Choose whether OmniWM explicitly raises it in Settings, or hold Focus Lock to cross windows without changing focus."
+            String(
+                ui: "Focuses a managed window when the pointer enters it—no click needed. Choose whether OmniWM explicitly raises it in Settings, or hold Focus Lock to cross windows without changing focus."
+            )
         case .focusCrossesMonitorAtEdge:
-            "At the last window in any direction, Focus continues left, right, up, or down onto the display beside it, on your desk or your Custom Map."
+            String(
+                ui: "At the last window in any direction, Focus continues left, right, up, or down onto the display beside it, on your desk or your Custom Map."
+            )
         case .moveMouseToFocusedWindow:
-            "Moves the pointer into a window after OmniWM navigation changes focus. It stays put if already inside or the pointer caused the focus."
+            String(
+                ui: "Moves the pointer into a window after OmniWM navigation changes focus. It stays put if already inside or the pointer caused the focus."
+            )
         case .focusFollowsWindowToMonitor:
-            "After moving a window or column to another workspace, switches there and keeps it focused. When off, you stay in the source workspace."
+            String(
+                ui: "After moving a window or column to another workspace, switches there and keeps it focused. When off, you stay in the source workspace."
+            )
         case .moveCrossesMonitorAtEdge:
-            "At a workspace edge, Move Window sends the focused window left, right, up, or down to the next display and follows it."
+            String(
+                ui: "At a workspace edge, Move Window sends the focused window left, right, up, or down to the next display and follows it."
+            )
         case .mouseWarpEnabled:
-            "Moves the pointer between displays the way they stand on your desk or your Custom Map. It stays on while OmniWM arranges your displays."
+            String(
+                ui: "Moves the pointer between displays the way they stand on your desk or your Custom Map. It stays on while OmniWM arranges your displays."
+            )
         case .hiddenBarEnabled:
-            "Hides the menu-bar items selected in Settings. Right-click or Option-click OmniWM’s icon to reveal the hidden-icons bar."
+            String(
+                ui: "Hides the menu-bar items selected in Settings. Right-click or Option-click OmniWM’s icon to reveal the hidden-icons bar."
+            )
         case .inactiveDimmingEnabled:
-            "Dims every managed window except the focused one. Choose the direction, strength and excluded displays in Settings."
+            String(
+                ui: "Dims every managed window except the focused one. Choose the direction, strength and excluded displays in Settings."
+            )
         }
     }
 

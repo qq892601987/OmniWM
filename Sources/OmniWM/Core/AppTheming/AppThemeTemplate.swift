@@ -11,11 +11,11 @@ enum AppThemeTemplateError: Error, Equatable, LocalizedError {
     var errorDescription: String? {
         switch self {
         case let .unknownPlaceholder(name, line):
-            "Line \(line): unknown placeholder {{\(name)}}"
+            String(ui: "Line \(line): unknown placeholder {{\(name)}}")
         case let .unterminatedPlaceholder(line):
-            "Line \(line): a placeholder opened with {{ is not closed with }} on the same line"
+            String(ui: "Line \(line): a placeholder opened with {{ is not closed with }} on the same line")
         case let .tooLarge(bytes):
-            "The template is \(bytes) bytes; templates are limited to 1 MB"
+            String(ui: "The template is \(bytes) bytes; templates are limited to 1 MB")
         }
     }
 }

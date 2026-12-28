@@ -16,7 +16,7 @@ struct FlexRecipeRuntime {
     static func running(in controller: WMController) -> Self {
         let script: @MainActor () throws -> ConfigScriptController = { [weak controller] in
             guard let script = controller?.configScript
-            else { throw FlexRecipeStore.Failure("OmniFlex isn't running.") }
+            else { throw FlexRecipeStore.Failure(String(ui: "OmniFlex isn't running.")) }
             return script
         }
         return Self(
@@ -72,7 +72,7 @@ extension CommunityCatalog {
         if state
             .awaitingReview
         {
-            return "On in your config, waiting for review on this Mac. Choose Review… to run it here."
+            return String(ui: "On in your config, waiting for review on this Mac. Choose Review… to run it here.")
         }
         return state.problem ?? flexRecipes?.problems[listing.name]
     }

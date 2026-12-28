@@ -99,7 +99,7 @@ final class CommandPaletteNativeMenu: NSObject {
         }
         if clearHistory {
             items.append(.separator)
-            items.append(.action("Clear Unpinned History", .clipboardClear))
+            items.append(.action(String(ui: "Clear Unpinned History"), .clipboardClear))
         }
         return items
     }
@@ -108,38 +108,38 @@ final class CommandPaletteNativeMenu: NSObject {
         var items: [Item] = []
         items.reserveCapacity(item.canPastePlainText ? 3 : 2)
         if item.canPastePlainText {
-            items.append(.action("Paste Without Formatting", .clipboardPastePlain(item.id)))
+            items.append(.action(String(ui: "Paste Without Formatting"), .clipboardPastePlain(item.id)))
         }
         items.append(.action(
-            item.isPinned ? "Unpin" : "Pin",
+            item.isPinned ? String(ui: "Unpin") : String(ui: "Pin"),
             .clipboardPin(item.id, !item.isPinned)
         ))
-        items.append(.action("Delete", .clipboardDelete(item.id)))
+        items.append(.action(String(ui: "Delete"), .clipboardDelete(item.id)))
         return items
     }
 
     static let launcherAdd: [Item] = [
-        .action("Add Application…", .launcherAdd(.application)),
-        .action("Add Command…", .launcherAdd(.command)),
-        .action("Add Script…", .launcherAdd(.script)),
+        .action(String(ui: "Add Application…"), .launcherAdd(.application)),
+        .action(String(ui: "Add Command…"), .launcherAdd(.command)),
+        .action(String(ui: "Add Script…"), .launcherAdd(.script)),
         .separator,
-        .action("Manage Launcher…", .launcherManage),
-        .action("Refresh", .launcherRefresh)
+        .action(String(ui: "Manage Launcher…"), .launcherManage),
+        .action(String(ui: "Refresh"), .launcherRefresh)
     ]
 
     static func launcher(_ selection: LauncherSelection, quickLook: Bool, suggestion: String?) -> [Item] {
         var items: [Item] = [
-            .action("Open", .launcher(selection, .open)),
-            .action("Show in Finder", .launcher(selection, .reveal))
+            .action(String(ui: "Open"), .launcher(selection, .open)),
+            .action(String(ui: "Show in Finder"), .launcher(selection, .reveal))
         ]
-        if quickLook { items.append(.action("Quick Look", .launcher(selection, .quickLook))) }
+        if quickLook { items.append(.action(String(ui: "Quick Look"), .launcher(selection, .quickLook))) }
         items.append(.separator)
-        items.append(.action("Copy", .launcher(selection, .copy)))
-        items.append(.action("Copy Path", .launcher(selection, .copyPath)))
+        items.append(.action(String(ui: "Copy"), .launcher(selection, .copy)))
+        items.append(.action(String(ui: "Copy Path"), .launcher(selection, .copyPath)))
         if let suggestion {
             items.append(.separator)
             items.append(.action(
-                "Don’t Suggest “\(suggestion)”",
+                String(ui: "Don’t Suggest “\(suggestion)”"),
                 .launcher(selection, .dontSuggest)
             ))
         }
@@ -148,17 +148,17 @@ final class CommandPaletteNativeMenu: NSObject {
 
     static func saved(_ selection: LauncherSelection) -> [Item] {
         [
-            .action("Run", .launcherRun(selection)),
-            .action("Edit", .launcher(selection, .edit)),
-            .action("Remove", .launcher(selection, .remove))
+            .action(String(ui: "Run"), .launcherRun(selection)),
+            .action(String(ui: "Edit"), .launcher(selection, .edit)),
+            .action(String(ui: "Remove"), .launcher(selection, .remove))
         ]
     }
 
     static func executable(_ selection: LauncherSelection) -> [Item] {
         [
-            .action("Run…", .launcherRun(selection)),
-            .action("Show in Finder", .launcher(selection, .reveal)),
-            .action("Copy Path", .launcher(selection, .copyPath))
+            .action(String(ui: "Run…"), .launcherRun(selection)),
+            .action(String(ui: "Show in Finder"), .launcher(selection, .reveal)),
+            .action(String(ui: "Copy Path"), .launcher(selection, .copyPath))
         ]
     }
 

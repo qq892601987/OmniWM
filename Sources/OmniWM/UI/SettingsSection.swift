@@ -40,116 +40,116 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         switch self {
         case .general:
             Presentation(
-                "General",
+                String(ui: "General"),
                 "gearshape",
-                "Startup and updates."
+                String(ui: "Startup and updates.")
             )
         case .appearance:
             Presentation(
-                "Appearance",
+                String(ui: "Appearance"),
                 "paintpalette",
-                "Choose how OmniWM looks and moves."
+                String(ui: "Choose how OmniWM looks and moves.")
             )
         case .appTheming:
             Presentation(
-                "App Theming",
+                String(ui: "App Theming"),
                 "paintbrush.pointed",
-                "Apps update the moment OmniWM’s palette or macOS light and dark changes."
+                String(ui: "Apps update the moment OmniWM’s palette or macOS light and dark changes.")
             )
         case .styles:
             Presentation(
-                "Styles & Widgets",
+                String(ui: "Styles & Widgets"),
                 "square.grid.2x2",
-                "Choose a style, then arrange its bar, island and drawers, and adjust its look."
+                String(ui: "Choose a style, then arrange its bar, island and drawers, and adjust its look.")
             )
         case .menuBar:
             Presentation(
-                "Menu Bar",
+                String(ui: "Menu Bar"),
                 "menubar.arrow.up.rectangle",
-                "Manage OmniWM’s status item and hidden menu-bar apps."
+                String(ui: "Manage OmniWM’s status item and hidden menu-bar apps.")
             )
         case .network:
             Presentation(
-                "Network & Permissions",
+                String(ui: "Network & Permissions"),
                 "network.badge.shield.half.filled",
-                "Review what OmniShell widgets, native programs, and built-in services can reach."
+                String(ui: "Review what OmniShell widgets, native programs, and built-in services can reach.")
             )
         case .workspaces:
             Presentation(
-                "Workspaces",
+                String(ui: "Workspaces"),
                 "rectangle.3.group",
-                "Organize workspaces and choose their layouts and home displays."
+                String(ui: "Organize workspaces and choose their layouts and home displays.")
             )
         case .layouts:
             Presentation(
-                "Layouts",
+                String(ui: "Layouts"),
                 "rectangle.split.3x1",
-                "Tune window spacing, scrolling columns, and split layouts."
+                String(ui: "Tune window spacing, scrolling columns, and split layouts.")
             )
         case .monitors:
             Presentation(
-                "Displays",
+                String(ui: "Displays"),
                 "display.2",
-                "Set display arrangement, routing, and cross-display behavior."
+                String(ui: "Set display arrangement, routing, and cross-display behavior.")
             )
         case .appRules:
             Presentation(
-                "App Rules",
+                String(ui: "App Rules"),
                 "app.badge.checkmark",
-                "Choose how particular apps and windows are managed."
+                String(ui: "Choose how particular apps and windows are managed.")
             )
         case .overview:
             Presentation(
-                "Overview",
+                String(ui: "Overview"),
                 "rectangle.grid.2x2",
-                "Customize the workspace overview and its controls."
+                String(ui: "Customize the workspace overview and its controls.")
             )
         case .windowSwitcher:
             Presentation(
-                "Window Switcher",
+                String(ui: "Window Switcher"),
                 "rectangle.stack",
-                "Hold a shortcut to cycle through window previews."
+                String(ui: "Hold a shortcut to cycle through window previews.")
             )
         case .hotkeys:
             Presentation(
-                "Keyboard Shortcuts",
+                String(ui: "Keyboard Shortcuts"),
                 "keyboard",
-                "Find commands and assign keyboard or mouse shortcuts."
+                String(ui: "Find commands and assign keyboard or mouse shortcuts.")
             )
         case .mouseTrackpad:
             Presentation(
-                "Mouse & Trackpad",
+                String(ui: "Mouse & Trackpad"),
                 "computermouse",
-                "Configure gestures, window manipulation, and pointer focus."
+                String(ui: "Configure gestures, window manipulation, and pointer focus.")
             )
         case .commandPalette:
             Presentation(
-                "Command Palette",
+                String(ui: "Command Palette"),
                 "magnifyingglass",
-                "Choose how the palette searches windows, apps, commands, and files."
+                String(ui: "Choose how the palette searches windows, apps, commands, and files.")
             )
         case .launcher:
             Presentation(
-                "Launcher", "square.grid.2x2",
-                "Launch apps, CLI tools, saved commands, and scripts."
+                String(ui: "Launcher"), "square.grid.2x2",
+                String(ui: "Launch apps, CLI tools, saved commands, and scripts.")
             )
         case .quakeTerminal:
             Presentation(
-                "Quake Terminal",
+                String(ui: "Quake Terminal"),
                 "terminal",
-                "Configure your drop-down terminal’s placement and appearance."
+                String(ui: "Configure your drop-down terminal’s placement and appearance.")
             )
         case .diagnostics:
             Presentation(
-                "Troubleshooting",
+                String(ui: "Troubleshooting"),
                 "stethoscope",
-                "Check app health and record a problem or performance capture."
+                String(ui: "Check app health and record a problem or performance capture.")
             )
         case .advanced:
             Presentation(
-                "Advanced",
+                String(ui: "Advanced"),
                 "slider.horizontal.3",
-                "Configuration files, scripting, and command-line tools."
+                String(ui: "Configuration files, scripting, and command-line tools.")
             )
         }
     }
@@ -163,12 +163,12 @@ enum SettingsSectionGroup: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .app: "App"
-        case .desktop: "Desktop"
-        case .windows: "Windows"
-        case .input: "Input"
-        case .tools: "Tools"
-        case .support: "Support"
+        case .app: String(ui: "App")
+        case .desktop: String(ui: "Desktop")
+        case .windows: String(ui: "Windows")
+        case .input: String(ui: "Input")
+        case .tools: String(ui: "Tools")
+        case .support: String(ui: "Support")
         }
     }
 

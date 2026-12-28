@@ -21,19 +21,19 @@ enum FocusLockModifier: String, CaseIterable, Codable {
 
     var displayName: String {
         switch self {
-        case .off: "Off"
+        case .off: String(ui: "Off")
         case .option: "Option"
-        case .leftOption: "Left Option"
-        case .rightOption: "Right Option"
+        case .leftOption: String(ui: "Left Option")
+        case .rightOption: String(ui: "Right Option")
         case .command: "Command"
-        case .leftCommand: "Left Command"
-        case .rightCommand: "Right Command"
+        case .leftCommand: String(ui: "Left Command")
+        case .rightCommand: String(ui: "Right Command")
         case .control: "Control"
-        case .leftControl: "Left Control"
-        case .rightControl: "Right Control"
+        case .leftControl: String(ui: "Left Control")
+        case .rightControl: String(ui: "Right Control")
         case .shift: "Shift"
-        case .leftShift: "Left Shift"
-        case .rightShift: "Right Shift"
+        case .leftShift: String(ui: "Left Shift")
+        case .rightShift: String(ui: "Right Shift")
         }
     }
 

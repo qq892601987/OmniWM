@@ -28,7 +28,7 @@ extension ShellSettingsPreview {
             ), settings: config.widgetSettings, expanded: nil, popout: popout
         )
         guard let tree = trees.first else {
-            throw ShellScriptFailure(kind: .runtime, message: "The widget \"\(name)\" has no popout.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "The widget \"\(name)\" has no popout."))
         }
         let onIsland = island != nil && !popout
         let onBlackBar = request.style.solidBlack && island == nil && !popout
@@ -45,12 +45,14 @@ extension ShellSettingsPreview {
         let base = ShellSlotID.base(name)
         guard config.file("widgets/\(base)/\(ShellComponentCatalog.manifestName)") != nil else {
             return ShellScriptFailure(
-                kind: .runtime, message: "There is no widget named \"\(name)\" in the style \"\(config.profile)\"."
+                kind: .runtime,
+                message: String(ui: "There is no widget named \"\(name)\" in the style \"\(config.profile)\".")
             )
         }
         _ = try ShellComponentCatalog.load(base, directories: config.directories)
         return ShellScriptFailure(
-            kind: .runtime, message: "The component \"\(name)\" has no bar view, so only an island can show it."
+            kind: .runtime,
+            message: String(ui: "The component \"\(name)\" has no bar view, so only an island can show it.")
         )
     }
 }
@@ -59,10 +61,10 @@ extension ShellSettingsPreviewRenderer {
     func save(_ image: CGImage, to file: URL) throws {
         let folder = file.deletingLastPathComponent().path
         guard FileManager.default.fileExists(atPath: folder) else {
-            throw ShellScriptFailure(kind: .runtime, message: "The folder \(folder) does not exist.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "The folder \(folder) does not exist."))
         }
         guard let data = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
-            throw ShellScriptFailure(kind: .memory, message: "The picture could not be created.")
+            throw ShellScriptFailure(kind: .memory, message: String(ui: "The picture could not be created."))
         }
         try data.write(to: file, options: .atomic)
     }
@@ -71,7 +73,7 @@ extension ShellSettingsPreviewRenderer {
 extension WMController {
     func renderShellWidget(_ widget: String, popout: Bool, to file: URL) async throws -> IPCShellRenderResult {
         guard ShellSlotID.isValid(widget) else {
-            throw ShellScriptFailure(kind: .runtime, message: "\"\(widget)\" is not the name of a widget.")
+            throw ShellScriptFailure(kind: .runtime, message: String(ui: "\"\(widget)\" is not the name of a widget."))
         }
         let configuration = workspaceBarManager.shellConfiguration
         try await configuration.installDefaults()
@@ -87,7 +89,7 @@ extension WMController {
         let problems = loaded.problems + drawn.problems
         guard let picture = drawn.picture else {
             return IPCShellRenderResult(
-                error: "The widget \"\(widget)\" draws nothing with the sample values.", problems: problems
+                error: String(ui: "The widget \"\(widget)\" draws nothing with the sample values."), problems: problems
             )
         }
         try await ShellSettingsPreviewRenderer.shared.save(picture.image, to: file)

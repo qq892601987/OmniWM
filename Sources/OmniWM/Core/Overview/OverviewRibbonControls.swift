@@ -220,9 +220,9 @@ extension OverviewLayout {
     func searchFeedback(query: String) -> String {
         let count = searchResultCount
         if query.isEmpty {
-            return count == 1 ? "1 window" : "\(count) windows"
+            return count == 1 ? String(ui: "1 window") : String(ui: "\(count) windows")
         }
-        if count == 0 { return "No matching windows" }
-        return count == 1 ? "1 result" : "\(count) results"
+        if count == 0 { return String(ui: "No matching windows") }
+        return count == 1 ? String(ui: "1 result") : String(ui: "\(count) results")
     }
 }

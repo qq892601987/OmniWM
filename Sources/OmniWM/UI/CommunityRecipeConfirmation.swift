@@ -19,23 +19,23 @@ struct CommunityRecipeConfirmation: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
-                    section("Shortcuts", preview.shortcuts)
-                    section("Modes", preview.modes.map { "\($0.name): \($0.keys.joined(separator: ", "))" })
+                    section(String(ui: "Shortcuts"), preview.shortcuts)
+                    section(String(ui: "Modes"), preview.modes.map { "\($0.name): \($0.keys.joined(separator: ", "))" })
                     if preview.ruleCount > 0 {
-                        section("Window rules", [
-                            "\(preview.ruleCount) rule\(preview.ruleCount == 1 ? "" : "s")"
+                        section(String(ui: "Window rules"), [
+                            (preview.ruleCount == 1 ? String(ui: "1 rule") : String(ui: "\(preview.ruleCount) rules"))
                                 +
                                 (preview.ruleBundles
-                                    .isEmpty ? "" : " for \(preview.ruleBundles.joined(separator: ", "))")
+                                    .isEmpty ? "" : String(ui: " for \(preview.ruleBundles.joined(separator: ", "))"))
                         ])
                     }
                     if preview.placementCount > 0 {
-                        section("Placements", ["\(preview.placementCount)"])
+                        section(String(ui: "Placements"), ["\(preview.placementCount)"])
                     }
-                    section("Commands", preview.commands)
-                    section("Events", preview.events.map(\.rawValue))
+                    section(String(ui: "Commands"), preview.commands)
+                    section(String(ui: "Events"), preview.events.map(\.rawValue))
                     if preview.timerCount > 0 {
-                        section("Timers", ["\(preview.timerCount)"])
+                        section(String(ui: "Timers"), ["\(preview.timerCount)"])
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -56,15 +56,15 @@ struct CommunityRecipeConfirmation: View {
 
     private var title: String {
         switch confirmation.action {
-        case .turnOn: "Turn on \(confirmation.listing.title)?"
-        case .update: "Update \(confirmation.listing.title) to \(confirmation.prepared.recipe.version)?"
+        case .turnOn: String(ui: "Turn on \(confirmation.listing.title)?")
+        case .update: String(ui: "Update \(confirmation.listing.title) to \(confirmation.prepared.recipe.version)?")
         }
     }
 
     private var action: String {
         switch confirmation.action {
-        case .turnOn: "Turn On"
-        case .update: "Update"
+        case .turnOn: String(ui: "Turn On")
+        case .update: String(ui: "Update")
         }
     }
 

@@ -6,10 +6,11 @@ import OmniWMAutomation
 extension IPCInactiveDimmingCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .toggle: "Toggle Dim Inactive Windows"
-        case let .set(enabled): enabled ? "Turn On Dim Inactive Windows" : "Turn Off Dim Inactive Windows"
-        case .setDirection: "Set Dim Inactive Windows Direction"
-        case .setStrength: "Set Dim Inactive Windows Strength"
+        case .toggle: String(ui: "Toggle Dim Inactive Windows")
+        case let .set(enabled): enabled ? String(ui: "Turn On Dim Inactive Windows") :
+            String(ui: "Turn Off Dim Inactive Windows")
+        case .setDirection: String(ui: "Set Dim Inactive Windows Direction")
+        case .setStrength: String(ui: "Set Dim Inactive Windows Strength")
         }
     }
 }

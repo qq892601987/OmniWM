@@ -375,20 +375,21 @@ extension SettingsSearchIndex {
         SettingsSearchEntry(
             title: section.displayName,
             route: SettingsRoute(section: section),
-            keywords: aliases(for: section)
+            keywords: aliases(for: section) + [section.sourceName]
         )
     } + settings + styleSettings + advancedSettings + networkSettings
 
     private static func setting(
-        _ title: String,
+        _ title: UIString,
         section: SettingsSection,
         tab: String? = nil,
         anchor: String? = nil,
         itemID: String? = nil
     ) -> SettingsSearchEntry {
         SettingsSearchEntry(
-            title: title,
-            route: SettingsRoute(section: section, tab: tab, anchor: anchor, itemID: itemID)
+            title: title.localized,
+            route: SettingsRoute(section: section, tab: tab, anchor: anchor, itemID: itemID),
+            keywords: [title.source, section.sourceName]
         )
     }
 
@@ -435,16 +436,16 @@ extension SettingsSearchIndex {
 
     static func tabTitle(_ tab: String) -> String {
         switch tab {
-        case "lanes": "Bar Widgets"
-        case "island": "Dynamic Island"
-        case "drawers": "Drawers"
-        case "placement": "Placement"
-        case "appearance": "Appearance"
-        case "behavior": "Behavior"
-        case "apps": "Apps"
-        case "status": "macOS Status Item"
-        case "statusMenu": "Status Menu"
-        case "hidden": "Hidden Bar"
+        case "lanes": String(ui: "Bar Widgets")
+        case "island": String(ui: "Dynamic Island")
+        case "drawers": String(ui: "Drawers")
+        case "placement": String(ui: "Placement")
+        case "appearance": String(ui: "Appearance")
+        case "behavior": String(ui: "Behavior")
+        case "apps": String(ui: "Apps")
+        case "status": String(ui: "macOS Status Item")
+        case "statusMenu": String(ui: "Status Menu")
+        case "hidden": String(ui: "Hidden Bar")
         default: tab.capitalized
         }
     }
@@ -496,9 +497,24 @@ extension SettingsSearchIndex {
         case .appRules: ["app rules", "float", "tile", "bundle", "match"]
         case .windowSwitcher: ["alt-tab", "command-tab", "option-tab", "app switcher", "previews"]
         case .commandPalette: ["palette", "unified search", "top hits", "spotlight", "alfred"]
-        case .hotkeys: ["hotkeys", "keyboard", "shortcuts", "hyper", "commands", "pause", "prefix", "mode key"]
+        case .hotkeys: [
+                "hotkeys",
+                "keyboard",
+                "shortcuts",
+                "hyper",
+                "commands",
+                "pause",
+                "prefix",
+                String(ui: "mode key")
+            ]
         case .advanced: ["config", "luau", "luau", "ipc", "cli", "terminal"]
         default: [section.rawValue]
         }
+    }
+}
+
+extension SettingsSection {
+    fileprivate var sourceName: String {
+        UIString.source { displayName }
     }
 }

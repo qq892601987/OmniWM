@@ -8,12 +8,12 @@ import OmniWMIPC
 extension IPCCommandPaletteMode {
     func actionDisplayName() -> String {
         switch self {
-        case .windows: "Command Palette: Windows"
-        case .menu: "Command Palette: Menu"
-        case .clipboard: "Command Palette: Clipboard"
-        case .commands: "Command Palette: Commands"
-        case .applications: "Command Palette: Launcher"
-        case .files: "Command Palette: Files"
+        case .windows: String(ui: "Command Palette: Windows")
+        case .menu: String(ui: "Command Palette: Menu")
+        case .clipboard: String(ui: "Command Palette: Clipboard")
+        case .commands: String(ui: "Command Palette: Commands")
+        case .applications: String(ui: "Command Palette: Launcher")
+        case .files: String(ui: "Command Palette: Files")
         }
     }
 

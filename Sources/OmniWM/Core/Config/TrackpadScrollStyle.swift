@@ -11,8 +11,8 @@ enum TrackpadScrollStyle: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .snap: "Snap to Columns"
-        case .momentum: "Momentum"
+        case .snap: String(ui: "Snap to Columns")
+        case .momentum: String(ui: "Momentum")
         }
     }
 }

@@ -183,34 +183,34 @@ extension WorkspaceBarManager {
         vertical: Bool,
         permissions: Bool
     ) -> [WorkspaceBarMenuItem] {
-        var links = [WorkspaceBarMenuItem.action("Bar Widgets…", .openBarWidgetSettings)]
+        var links = [WorkspaceBarMenuItem.action(String(ui: "Bar Widgets…"), .openBarWidgetSettings)]
         if permissions {
-            links.append(.action("Network & Permissions…", .openNetworkPermissions(name)))
+            links.append(.action(String(ui: "Network & Permissions…"), .openNetworkPermissions(name)))
         }
         guard let layout else { return [.header(ShellBarLayout.title(of: name))] + links }
         let lane = layout.lane(of: name) ?? .trailing
         let names = layout.names(in: lane)
         let moves = ShellLane.allCases.filter { $0 != lane }.map { target in
             WorkspaceBarMenuItem.action(
-                "Move to \(ShellBarLayout.side(target, vertical: vertical))",
+                String(ui: "Move to \(ShellBarLayout.side(target, vertical: vertical))"),
                 .editShellWidget(name, .lane(target))
             )
         }
         return [
             .header(ShellBarLayout.title(of: name)),
             .action(
-                vertical ? "Move Up" : "Move Left",
+                vertical ? String(ui: "Move Up") : String(ui: "Move Left"),
                 .editShellWidget(name, .earlier),
                 isEnabled: names.first != name
             ),
             .action(
-                vertical ? "Move Down" : "Move Right",
+                vertical ? String(ui: "Move Down") : String(ui: "Move Right"),
                 .editShellWidget(name, .later),
                 isEnabled: names.last != name
             )
         ] + moves + [
             .separator,
-            .action("Remove from Bar", .editShellWidget(name, .remove)),
+            .action(String(ui: "Remove from Bar"), .editShellWidget(name, .remove)),
             .separator
         ] + links
     }

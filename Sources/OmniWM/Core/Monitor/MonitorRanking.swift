@@ -96,10 +96,10 @@ enum MonitorRanking {
 
     static func roleName(forRank index: Int) -> String {
         switch index {
-        case 0: "Main"
-        case 1: "Secondary"
-        case 2: "Tertiary"
-        default: "Rank \(index + 1)"
+        case 0: String(ui: "Main")
+        case 1: String(ui: "Secondary")
+        case 2: String(ui: "Tertiary")
+        default: String(ui: "Rank \(index + 1)")
         }
     }
 

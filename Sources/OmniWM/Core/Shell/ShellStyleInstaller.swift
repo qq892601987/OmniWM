@@ -130,7 +130,7 @@ enum ShellStyleInstaller {
     ) throws -> URL {
         let target = shell.appendingPathComponent(name, isDirectory: true)
         guard ShellProfiles.isStyleName(name), FileManager.default.fileExists(atPath: target.path) else {
-            throw Failure("\(name) is not installed")
+            throw Failure(String(ui: "\(name) is not installed"))
         }
         if let expected { try confirm(expected, in: target, name: name) }
         let backup = backupURL(for: name, in: try backupsFolder(in: shell), day: day)
@@ -145,7 +145,7 @@ enum ShellStyleInstaller {
         let target = shell.appendingPathComponent(widgetsFolder, isDirectory: true)
             .appendingPathComponent(name, isDirectory: true)
         guard ShellComponentCatalog.validName(name), FileManager.default.fileExists(atPath: target.path) else {
-            throw Failure("\(name) is not installed")
+            throw Failure(String(ui: "\(name) is not installed"))
         }
         try confirm(expected, in: target, name: name)
         let backup = backupURL(for: "\(widgetsFolder)-\(name)", in: try backupsFolder(in: shell), day: day)
@@ -156,13 +156,13 @@ enum ShellStyleInstaller {
     @discardableResult
     static func validate(_ payload: ShellStylePayload) throws -> ShellStyleManifest {
         let name = payload.name
-        guard ShellProfiles.isStyleName(name) else { throw Failure("\(name) is not a valid style name") }
+        guard ShellProfiles.isStyleName(name) else { throw Failure(String(ui: "\(name) is not a valid style name")) }
         try validatePaths(payload)
         guard let data = payload.files.first(where: { $0.path == ShellStyleManifest.fileName })?.data else {
-            throw Failure("\(name) has no \(ShellStyleManifest.fileName)")
+            throw Failure(String(ui: "\(name) has no \(ShellStyleManifest.fileName)"))
         }
         let manifest = try ShellStyleManifest.parse(data)
-        guard manifest.name == name else { throw Failure("\(name): its manifest names \(manifest.name)") }
+        guard manifest.name == name else { throw Failure(String(ui: "\(name): its manifest names \(manifest.name)")) }
         _ = try ShellPackagePrograms.validate(payload, kind: .style)
         return manifest
     }
@@ -174,10 +174,10 @@ enum ShellStyleInstaller {
         for file in payload.files {
             let components = file.path.split(separator: "/", omittingEmptySubsequences: false)
             guard components.allSatisfy({ !$0.isEmpty && !$0.hasPrefix(".") && !$0.contains("\\") }) else {
-                throw Failure("\(name) has an invalid path \(file.path)")
+                throw Failure(String(ui: "\(name) has an invalid path \(file.path)"))
             }
             guard paths.insert(CatalogVerification.pathKey(file.path)).inserted else {
-                throw Failure("\(name)/\(file.path) appears twice")
+                throw Failure(String(ui: "\(name)/\(file.path) appears twice"))
             }
             folders.formUnion(
                 components.indices.dropLast().map { components[...$0].joined(separator: "/") }
@@ -185,13 +185,13 @@ enum ShellStyleInstaller {
             )
         }
         if let clash = paths.intersection(folders).first {
-            throw Failure("\(name)/\(clash) is both a file and a folder")
+            throw Failure(String(ui: "\(name)/\(clash) is both a file and a folder"))
         }
     }
 
     static func confirm(_ expected: Receipt, in folder: URL, name: String) throws {
         guard try receipt(in: folder) == expected else {
-            throw Failure("\(name) changed since Community was opened. Reopen it and try again.")
+            throw Failure(String(ui: "\(name) changed since Community was opened. Reopen it and try again."))
         }
     }
 
@@ -223,13 +223,13 @@ enum ShellStyleInstaller {
         let target = parent.appendingPathComponent(payload.name, isDirectory: true)
         let exists = FileManager.default.fileExists(atPath: target.path)
         guard !exists || placement.replacing else {
-            throw Failure("\(payload.name) is already in your shell folder")
+            throw Failure(String(ui: "\(payload.name) is already in your shell folder"))
         }
         if let expected {
-            guard exists else { throw Failure("\(payload.name) is not installed") }
+            guard exists else { throw Failure(String(ui: "\(payload.name) is not installed")) }
             try confirm(expected.receipt, in: target, name: payload.name)
             if !expected.confirmedEdits, try hasChanges(in: target, from: expected.receipt) {
-                throw Failure("You changed \(payload.name)'s files. Update it again to confirm.")
+                throw Failure(String(ui: "You changed \(payload.name)'s files. Update it again to confirm."))
             }
         }
         let backups = exists ? try backupsFolder(in: destination.shell) : nil
@@ -329,7 +329,9 @@ enum ShellStyleInstaller {
     static func rename(_ source: URL, to target: URL, flags: Int32) throws {
         guard renamex_np(source.path, target.path, UInt32(flags)) == 0 else {
             throw Failure(
-                "\(target.lastPathComponent) could not be moved into place: \(String(cString: strerror(errno)))"
+                String(
+                    ui: "\(target.lastPathComponent) could not be moved into place: \(String(cString: strerror(errno)))"
+                )
             )
         }
     }
@@ -340,14 +342,14 @@ extension ShellStyleInstaller {
         _ payload: ShellStylePayload, in shell: URL, updating: Bool
     ) throws -> Destination {
         guard ShellComponentCatalog.validName(payload.name) else {
-            throw Failure("\(payload.name) is not a valid widget name")
+            throw Failure(String(ui: "\(payload.name) is not a valid widget name"))
         }
         try validatePaths(payload)
         _ = try ShellPackagePrograms.validate(payload, kind: .widget)
         let widgets = shell.appendingPathComponent(widgetsFolder, isDirectory: true)
         let target = widgets.appendingPathComponent(payload.name, isDirectory: true)
         if let clash = widgetFolder(payload.name, in: shell, excluding: updating ? target : nil) {
-            throw Failure("A widget named \(payload.name) is already in \(clash.path)")
+            throw Failure(String(ui: "A widget named \(payload.name) is already in \(clash.path)"))
         }
         return Destination(parent: widgets, shell: shell, backupName: "\(widgetsFolder)-\(payload.name)")
     }
@@ -359,17 +361,17 @@ extension ShellStyleInstaller {
         let name = target.lastPathComponent
         switch request {
         case .install:
-            guard !exists else { throw Failure("\(name) is already in your shell folder") }
+            guard !exists else { throw Failure(String(ui: "\(name) is already in your shell folder")) }
         case let .replace(_, expected):
             guard exists, try ShellStyleInstaller.receipt(in: target) == expected else {
-                throw Failure("\(name) changed. Review the replacement again.")
+                throw Failure(String(ui: "\(name) changed. Review the replacement again."))
             }
         case let .update(prepared, confirmedEdits):
             guard target == prepared.target else {
-                throw Failure("The destination of \(name) changed. Review it again.")
+                throw Failure(String(ui: "The destination of \(name) changed. Review it again."))
             }
             if beforeSwap, !confirmedEdits, try hasChanges(in: target, from: prepared.expected) {
-                throw Failure("You changed \(name)'s files. Update it again to confirm.")
+                throw Failure(String(ui: "You changed \(name)'s files. Update it again to confirm."))
             }
             try confirm(prepared.expected, in: target, name: name)
         }
@@ -435,7 +437,9 @@ extension ShellStyleInstaller {
                       before.sessions == prepared.delta.retiredSessions
                 else {
                     throw Failure(
-                        "The network declarations for \(target.lastPathComponent) changed. Review the update again."
+                        String(
+                            ui: "The network declarations for \(target.lastPathComponent) changed. Review the update again."
+                        )
                     )
                 }
                 delta = prepared.delta

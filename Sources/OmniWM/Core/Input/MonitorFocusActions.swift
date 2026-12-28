@@ -9,9 +9,9 @@ import OmniWMIPC
 extension IPCMonitorFocusCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .previous: "Focus Previous Monitor in Order"
-        case .next: "Focus Next Monitor in Order"
-        case .last: "Focus Last Active Monitor"
+        case .previous: String(ui: "Focus Previous Monitor in Order")
+        case .next: String(ui: "Focus Next Monitor in Order")
+        case .last: String(ui: "Focus Last Active Monitor")
         }
     }
 

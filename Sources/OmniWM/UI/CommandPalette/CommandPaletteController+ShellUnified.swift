@@ -12,7 +12,7 @@ extension CommandPaletteController {
             if data.rows.isEmpty {
                 data.state = "empty"
                 data.emptySymbol = "interface.window.on.rectangle"
-                data.emptyText = "No windows available"
+                data.emptyText = String(ui: "No windows available")
             }
             return
         }
@@ -22,7 +22,7 @@ extension CommandPaletteController {
         }
         guard !unifiedResults.isEmpty else {
             data.state = isUnifiedSearchLoading ? "loading" : "empty"
-            data.emptyText = isUnifiedSearchLoading ? "Searching…" : "No results"
+            data.emptyText = isUnifiedSearchLoading ? String(ui: "Searching…") : String(ui: "No results")
             data.emptySymbol = "magnifyingglass"
             return
         }
@@ -87,9 +87,12 @@ extension CommandPaletteController {
         }
     }
 
-    static let shellSearchPlaceholder = "Search…"
+    static var shellSearchPlaceholder: String {
+        String(ui: "Search…")
+    }
+
     private static let shellTopHitsHeading = shellUnifiedHeading(
-        id: "heading-unified-top", title: "Top Hits"
+        id: "heading-unified-top", title: String(ui: "Top Hits")
     )
     private static let shellUnifiedHeadings = Dictionary(uniqueKeysWithValues: CommandPaletteMode.allCases.map {
         ($0, shellUnifiedHeading(id: "heading-unified-" + $0.rawValue, title: $0.localizedDisplayName))
@@ -153,7 +156,7 @@ extension CommandPaletteController {
             row = shellLauncherRow(
                 selection,
                 kind: .showAll,
-                title: "Show all in \(mode.localizedDisplayName)",
+                title: String(ui: "Show all in \(mode.localizedDisplayName)"),
                 subtitle: "",
                 symbol: "arrow.right.circle"
             )

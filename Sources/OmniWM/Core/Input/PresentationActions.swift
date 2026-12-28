@@ -9,11 +9,11 @@ import OmniWMIPC
 extension IPCPresentationCommand {
     func actionDisplayName() -> String {
         switch self {
-        case .overview: "Toggle Overview"
-        case .systemStats: "Toggle System Stats"
-        case .quakeTerminal: "Toggle Quake Terminal"
-        case .workspaceBar: "Toggle Workspace Bar"
-        case .hiddenBar: "Toggle Hidden Icons Panel"
+        case .overview: String(ui: "Toggle Overview")
+        case .systemStats: String(ui: "Toggle System Stats")
+        case .quakeTerminal: String(ui: "Toggle Quake Terminal")
+        case .workspaceBar: String(ui: "Toggle Workspace Bar")
+        case .hiddenBar: String(ui: "Toggle Hidden Icons Panel")
         }
     }
 

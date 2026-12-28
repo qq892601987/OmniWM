@@ -26,16 +26,16 @@ enum FocusNavigationAction: Equatable, Hashable {
 extension FocusNavigationAction {
     func actionDisplayName() -> String {
         switch self {
-        case .previous: "Focus Previously Focused Window"
-        case .downOrLeft: "Traverse Backward"
-        case .upOrRight: "Traverse Forward"
-        case .columnFirst: "Focus First Column"
-        case .columnLast: "Focus Last Column"
-        case let .column(idx): "Focus Column \(idx + 1)"
-        case .alignColumn(.left): "Align Focused Column Left"
-        case .alignColumn(.center): "Center Focused Column"
-        case .alignColumn(.right): "Align Focused Column Right"
-        case .centerVisibleColumns: "Center Visible Columns"
+        case .previous: String(ui: "Focus Previously Focused Window")
+        case .downOrLeft: String(ui: "Traverse Backward")
+        case .upOrRight: String(ui: "Traverse Forward")
+        case .columnFirst: String(ui: "Focus First Column")
+        case .columnLast: String(ui: "Focus Last Column")
+        case let .column(idx): String(ui: "Focus Column \(idx + 1)")
+        case .alignColumn(.left): String(ui: "Align Focused Column Left")
+        case .alignColumn(.center): String(ui: "Center Focused Column")
+        case .alignColumn(.right): String(ui: "Align Focused Column Right")
+        case .centerVisibleColumns: String(ui: "Center Visible Columns")
         case .windowInColumn,
              .windowTop,
              .windowBottom,
@@ -49,13 +49,13 @@ extension FocusNavigationAction {
 
     private func windowTitle() -> String {
         switch self {
-        case let .windowInColumn(idx): "Focus Window \(idx) in Column"
-        case .windowTop: "Focus First Window in Column"
-        case .windowBottom: "Focus Last Window in Column"
-        case .windowDownOrTop: "Focus Next Window (Wrap)"
-        case .windowUpOrBottom: "Focus Previous Window (Wrap)"
-        case .windowOrWorkspaceDown: "Focus Window or Workspace Down"
-        case .windowOrWorkspaceUp: "Focus Window or Workspace Up"
+        case let .windowInColumn(idx): String(ui: "Focus Window \(idx) in Column")
+        case .windowTop: String(ui: "Focus First Window in Column")
+        case .windowBottom: String(ui: "Focus Last Window in Column")
+        case .windowDownOrTop: String(ui: "Focus Next Window (Wrap)")
+        case .windowUpOrBottom: String(ui: "Focus Previous Window (Wrap)")
+        case .windowOrWorkspaceDown: String(ui: "Focus Window or Workspace Down")
+        case .windowOrWorkspaceUp: String(ui: "Focus Window or Workspace Up")
         case .previous,
              .downOrLeft,
              .upOrRight,

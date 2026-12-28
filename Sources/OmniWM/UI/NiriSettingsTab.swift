@@ -84,7 +84,7 @@ private struct GlobalNiriSettingsSection: View {
         Section("Niri Layout") {
             SettingsSliderRow(
                 field: .init(.niriVisibleContainerCount, .niriFitToVisibleContainerCount),
-                label: "Visible Containers",
+                label: String(ui: "Visible Containers"),
                 value: Binding(
                     get: { settings.niri.fitToVisibleContainerCount ? Double(settings.niri.visibleContainerCount) : 0 },
                     set: { newValue in
@@ -98,7 +98,7 @@ private struct GlobalNiriSettingsSection: View {
                 step: 1,
                 valueText: settings.niri.fitToVisibleContainerCount
                     ? "\(settings.niri.visibleContainerCount)"
-                    : "Off",
+                    : String(ui: "Off"),
                 valueWidth: 32
             )
             .id("Visible Containers")
@@ -150,7 +150,7 @@ private struct GlobalNiriSettingsSection: View {
 
             SettingsSliderRow(
                 field: .init(.niriEdgePeekPercent),
-                label: "Peripheral Vision",
+                label: String(ui: "Peripheral Vision"),
                 value: Bindable(settings.niri).edgePeekPercent,
                 range: 0 ... 10,
                 step: 0.5,
@@ -191,7 +191,7 @@ private struct GlobalNiriSettingsSection: View {
 
             SettingsSliderRow(
                 field: .init(.niriOverscrollVisibleStripPercent),
-                label: "Overscroll Visible Strip",
+                label: String(ui: "Overscroll Visible Strip"),
                 value: Binding(
                     get: { Double(settings.niri.overscrollVisibleStripPercent) },
                     set: { settings.niri.overscrollVisibleStripPercent = Int($0) }
@@ -235,7 +235,7 @@ private struct GlobalNiriSettingsSection: View {
             )
 
             SingleWindowFitControls(
-                label: "Single Window",
+                label: String(ui: "Single Window"),
                 field: .niriSingleWindowFit,
                 fit: Binding(
                     get: { settings.niri.singleWindowFit },

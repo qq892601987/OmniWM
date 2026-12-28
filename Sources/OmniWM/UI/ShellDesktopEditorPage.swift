@@ -30,7 +30,7 @@ struct ShellDesktopEditorPage: View {
                     get: { editor.surface },
                     set: { next in Task { await editor.selectSurface(next) } }
                 ),
-                tabs: [("Bar", .bar), ("Island", .island), ("Drawers", .drawers)]
+                tabs: [(String(ui: "Bar"), .bar), (String(ui: "Island"), .island), (String(ui: "Drawers"), .drawers)]
             ) { surface in
                 if surface == editor.surface {
                     switch surface {
@@ -141,8 +141,8 @@ struct ShellDesktopEditorPage: View {
         VStack(spacing: 4) {
             HStack {
                 MonitorOverridePicker(
-                    title: "Display",
-                    allDisplays: "All Displays (sample preview)",
+                    title: String(ui: "Display"),
+                    allDisplays: String(ui: "All Displays (sample preview)"),
                     choices: editor.displayChoices,
                     selection: Bindable(editor).selectedMonitor
                 )

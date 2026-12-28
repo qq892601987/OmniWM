@@ -14,8 +14,8 @@ enum LauncherShell: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .defaultShell: "Default Shell"
-        case .system: "System Login Shell"
+        case .defaultShell: String(ui: "Default Shell")
+        case .system: String(ui: "System Login Shell")
         case .nushell: "Nushell"
         case .fish: "fish"
         case .zsh: "zsh"
@@ -31,7 +31,7 @@ enum LauncherShell: String, Codable, CaseIterable, Sendable {
         let name = URL(fileURLWithPath: executable).lastPathComponent
         guard let kind = allCases.first(where: { $0 != .system && $0 != .defaultShell && $0.executableName == name })
         else {
-            throw LauncherFailure("Choose Nushell, fish, zsh, or Bash in Launcher settings.")
+            throw LauncherFailure(String(ui: "Choose Nushell, fish, zsh, or Bash in Launcher settings."))
         }
         return kind
     }
@@ -55,13 +55,13 @@ enum LauncherTerminal: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .defaultTerminal: "Default Terminal"
-        case .builtIn: "Built-in Quake Terminal"
-        case .terminal: "Terminal"
+        case .defaultTerminal: String(ui: "Default Terminal")
+        case .builtIn: String(ui: "Built-in Quake Terminal")
+        case .terminal: String(ui: "Terminal")
         case .ghostty: "Ghostty"
         case .iterm: "iTerm2"
         case .kitty: "kitty"
-        case .background: "Background"
+        case .background: String(ui: "Background")
         }
     }
 
@@ -85,9 +85,9 @@ struct LauncherEntry: Codable, Equatable, Identifiable, Sendable {
 
         var title: String {
             switch self {
-            case .application: "Application"
+            case .application: String(ui: "Application")
             case .command: "Command"
-            case .script: "Script"
+            case .script: String(ui: "Script")
             case .executable: "CLI"
             }
         }
@@ -201,12 +201,14 @@ enum LauncherPaths {
         if !executable.isEmpty {
             let path = expanded(executable)
             guard FileManager.default.isExecutableFile(atPath: path) else {
-                throw LauncherFailure("The selected shell is not executable: \(path)")
+                throw LauncherFailure(String(ui: "The selected shell is not executable: \(path)"))
             }
             let kind = try LauncherShell.kind(for: path)
             guard selection == .system || selection == .defaultShell || selection == kind else {
                 throw LauncherFailure(
-                    "The selected executable is \(kind.title), not \(selection.title). Choose a matching shell executable."
+                    String(
+                        ui: "The selected executable is \(kind.title), not \(selection.title). Choose a matching shell executable."
+                    )
                 )
             }
             return (kind, path)
@@ -230,13 +232,13 @@ enum LauncherPaths {
             if FileManager.default.isExecutableFile(atPath: path) { return (selection, path) }
         }
         throw LauncherFailure(
-            "\(selection.title) is not installed. Choose its executable in Launcher settings."
+            String(ui: "\(selection.title) is not installed. Choose its executable in Launcher settings.")
         )
     }
 
     static func loginShell(_ path: String?) throws -> (kind: LauncherShell, path: String) {
         guard let path, FileManager.default.isExecutableFile(atPath: path) else {
-            throw LauncherFailure("The system login shell could not be found.")
+            throw LauncherFailure(String(ui: "The system login shell could not be found."))
         }
         guard let kind = try? LauncherShell.kind(for: path) else { return (.zsh, "/bin/zsh") }
         return (kind, path)

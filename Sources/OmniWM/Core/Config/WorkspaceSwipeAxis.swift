@@ -11,8 +11,8 @@ enum WorkspaceSwipeAxis: String, CaseIterable, Codable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .horizontal: "Horizontal"
-        case .vertical: "Vertical"
+        case .horizontal: String(ui: "Horizontal")
+        case .vertical: String(ui: "Vertical")
         }
     }
 }

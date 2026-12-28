@@ -5,23 +5,23 @@ import Foundation
 
 enum ShellStyleText {
     static func title(_ profile: String) -> String {
-        profile == ShellDefaults.profile ? "Default" : paletteTitle(profile)
+        profile == ShellDefaults.profile ? String(ui: "Default") : paletteTitle(profile)
     }
 
     static func paletteTitle(_ name: String) -> String {
         switch name {
-        case "native": "Follow macOS"
-        case ShellWallpaperPalette.themeName: "Wallpaper Colors"
-        case "tonalSpot": "Tonal Spot"
-        case "fruitSalad": "Fruit Salad"
+        case "native": String(ui: "Follow macOS")
+        case ShellWallpaperPalette.themeName: String(ui: "Wallpaper Colors")
+        case "tonalSpot": String(ui: "Tonal Spot")
+        case "fruitSalad": String(ui: "Fruit Salad")
         default: name.replacingOccurrences(of: "-", with: " ").localizedCapitalized
         }
     }
 
     static func summary(_ profile: String) -> String {
         profile == ShellDefaults.profile
-            ? "Familiar Mac controls with Focus Ribbon for window navigation."
-            : "A custom style you added."
+            ? String(ui: "Familiar Mac controls with Focus Ribbon for window navigation.")
+            : String(ui: "A custom style you added.")
     }
 }
 

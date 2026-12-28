@@ -57,9 +57,9 @@ enum SettingsFileStatus: Equatable {
 
     var message: String {
         switch self {
-        case .revealed: "Settings file revealed in Finder"
-        case .opened: "Settings file opened"
-        case let .error(msg): "Error: \(msg)"
+        case .revealed: String(ui: "Settings file revealed in Finder")
+        case .opened: String(ui: "Settings file opened")
+        case let .error(msg): String(ui: "Error: \(msg)")
         }
     }
 

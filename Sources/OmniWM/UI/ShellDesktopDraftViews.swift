@@ -193,10 +193,10 @@ struct ShellDesktopWeatherDraft: View {
             Text("Fahrenheit").tag(true)
         }
         SettingsSliderRow(
-            label: "Refresh Interval",
+            label: String(ui: "Refresh Interval"),
             value: binding(\.refreshMinutes, fallback: value.refreshMinutes),
             range: 5 ... 1440, step: 5,
-            valueText: "\(Int(value.refreshMinutes)) min"
+            valueText: String(ui: "\(Int(value.refreshMinutes)) min")
         )
     }
 

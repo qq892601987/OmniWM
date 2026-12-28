@@ -24,7 +24,7 @@ enum ShellDesktopWriteTitle {
             parts.append(editor.componentTitle(id))
             parts.append(option(editor.componentDescriptor(id)?.options[key], fallback: key))
         } else if target.path.first == "island-root" {
-            parts.append("Island")
+            parts.append(String(ui: "Island"))
             parts.append(option(editor.islandRootOptions[key], fallback: key))
         } else if target.path.first == "drawer", target.path.count > 2 {
             parts.append(ShellBarLayout.title(of: target.path[1]))
@@ -41,45 +41,45 @@ enum ShellDesktopWriteTitle {
 
     static func setting(_ key: String) -> String {
         switch key {
-        case "position": "Position"
-        case "fullWidth": "Full Width"
-        case "fullWidthIgnoresDock": "Ignore Side Dock"
-        case "windowLevel": "Window Level"
-        case "xOffset": "X Offset"
-        case "yOffset": "Y Offset"
-        case "reserveLayoutSpace": "Reserve Space for Workspace Bar"
-        case "fullWidthNotchMode": "Notch Mode"
-        case "notchMode": "Notch Mode"
-        case "transparentBackground": "Transparent Background"
-        case "solidBlackBackground": "Solid Black Background"
-        case "showItemBackgrounds": "Show Item Backgrounds"
-        case "showAccentHighlights": "Show Accent Highlights"
-        case "enabled": "Enable Workspace Bar"
-        case "showLabels": "Show Workspace Labels"
-        case "showFloatingWindows": "Show Floating Windows"
-        case "deduplicateAppIcons": "Deduplicate App Icons"
-        case "hideEmptyWorkspaces": "Hide Empty Workspaces"
-        case "autoHide": "Automatically hide and show the workspace bar"
-        case "height": "Bar Thickness"
-        case "backgroundOpacity": "Background Opacity"
-        case "inactiveIconOpacity": "Inactive Icon Opacity"
-        case "notchActiveZoneWidth": "Active Zone Width"
-        case "fillLeftOfNotchWidth": "Fill Width"
-        case "notificationBadgeRefreshIntervalSeconds": "Refresh Interval"
-        case "autoHideRevealDelayMilliseconds": "Auto-Hide Reveal Delay"
-        case "edgeReveal": "Reveal at Screen Edge"
-        case "autoHideHideDelayMilliseconds": "Auto-Hide Hide Delay"
-        case "revealHoldMilliseconds": "Reveal Hold Delay"
-        case "values": "Background Effect"
-        case "fps": "Frame Rate"
+        case "position": String(ui: "Position")
+        case "fullWidth": String(ui: "Full Width")
+        case "fullWidthIgnoresDock": String(ui: "Ignore Side Dock")
+        case "windowLevel": String(ui: "Window Level")
+        case "xOffset": String(ui: "X Offset")
+        case "yOffset": String(ui: "Y Offset")
+        case "reserveLayoutSpace": String(ui: "Reserve Space for Workspace Bar")
+        case "fullWidthNotchMode": String(ui: "Notch Mode")
+        case "notchMode": String(ui: "Notch Mode")
+        case "transparentBackground": String(ui: "Transparent Background")
+        case "solidBlackBackground": String(ui: "Solid Black Background")
+        case "showItemBackgrounds": String(ui: "Show Item Backgrounds")
+        case "showAccentHighlights": String(ui: "Show Accent Highlights")
+        case "enabled": String(ui: "Enable Workspace Bar")
+        case "showLabels": String(ui: "Show Workspace Labels")
+        case "showFloatingWindows": String(ui: "Show Floating Windows")
+        case "deduplicateAppIcons": String(ui: "Deduplicate App Icons")
+        case "hideEmptyWorkspaces": String(ui: "Hide Empty Workspaces")
+        case "autoHide": String(ui: "Automatically hide and show the workspace bar")
+        case "height": String(ui: "Bar Thickness")
+        case "backgroundOpacity": String(ui: "Background Opacity")
+        case "inactiveIconOpacity": String(ui: "Inactive Icon Opacity")
+        case "notchActiveZoneWidth": String(ui: "Active Zone Width")
+        case "fillLeftOfNotchWidth": String(ui: "Fill Width")
+        case "notificationBadgeRefreshIntervalSeconds": String(ui: "Refresh Interval")
+        case "autoHideRevealDelayMilliseconds": String(ui: "Auto-Hide Reveal Delay")
+        case "edgeReveal": String(ui: "Reveal at Screen Edge")
+        case "autoHideHideDelayMilliseconds": String(ui: "Auto-Hide Hide Delay")
+        case "revealHoldMilliseconds": String(ui: "Reveal Hold Delay")
+        case "values": String(ui: "Background Effect")
+        case "fps": String(ui: "Frame Rate")
         default: ShellWidgetSettingsModel.title(key)
         }
     }
 
     private static func drawerSetting(_ key: String) -> String {
         switch key {
-        case "reach": "Hover Area Depth"
-        case "width": "Hover Area Length"
+        case "reach": String(ui: "Hover Area Depth")
+        case "width": String(ui: "Hover Area Length")
         default: setting(key)
         }
     }

@@ -22,7 +22,9 @@ struct SettingsLuauEdit {
         for change in derived {
             guard !fixedPaths.contains(where: { $0.starts(with: change.path) || change.path.starts(with: $0) }) else {
                 throw SettingsLuauError(
-                    message: "The replacement does not produce the requested value for \(change.path.joined(separator: ".")). Edit it in settings.luau."
+                    message: String(
+                        ui: "The replacement does not produce the requested value for \(change.path.joined(separator: ".")). Edit it in settings.luau."
+                    )
                 )
             }
             details
@@ -31,7 +33,7 @@ struct SettingsLuauEdit {
                 )
             values.set(change.value, at: change.path[...])
         }
-        let message = question + "\n\nOther settings calculated by this code will also change:\n" + details
+        let message = question + String(ui: "\n\nOther settings calculated by this code will also change:\n") + details
             .joined(separator: "\n")
         return try (message, SettingsLuauDocument.decode(values, fields: candidate.fields))
     }
@@ -152,7 +154,7 @@ extension LuauTableDocument {
             output = source
         } else {
             throw SettingsLuauError(
-                message: "Settings cannot locate a writable return value. Edit the file directly."
+                message: String(ui: "Settings cannot locate a writable return value. Edit the file directly.")
             )
         }
         guard !plan.questions.isEmpty else { return SettingsLuauEdit(source: output, question: nil, expected: nil) }
@@ -185,11 +187,13 @@ extension LuauTableDocument {
             with: ""
         ) }
         let locations = returnSites.map { site in
-            "Line \(site.line): " + String(decoding: source[site.bytes], as: UTF8.self)
+            String(ui: "Line \(site.line): ") + String(decoding: source[site.bytes], as: UTF8.self)
         }
         plan.questions
             .append(
-                "Make all returned settings editable? Your edit:\n\(requested)\n\nEvery return below will use one new local table, \(name).\n\(locations.joined(separator: "\n"))\n\nThese values will be fixed:\n\(literal)"
+                String(
+                    ui: "Make all returned settings editable? Your edit:\n\(requested)\n\nEvery return below will use one new local table, \(name).\n\(locations.joined(separator: "\n"))\n\nThese values will be fixed:\n\(literal)"
+                )
             )
         var output = source
         for site in returnSites.sorted(by: { $0.bytes.lowerBound > $1.bytes.lowerBound }) {

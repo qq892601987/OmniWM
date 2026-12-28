@@ -8,7 +8,7 @@ extension ShellDesktopBarInspector {
     var appearanceSection: some View {
         Section("Appearance") {
             slider(
-                "Bar Thickness",
+                String(ui: "Bar Thickness"),
                 key: "height",
                 value: style?.settings.height ?? bar.height,
                 range: 20 ... 200,
@@ -16,7 +16,7 @@ extension ShellDesktopBarInspector {
                 format: { "\(Int($0)) pt" }
             )
             slider(
-                "Background Opacity",
+                String(ui: "Background Opacity"),
                 key: "backgroundOpacity",
                 value: style?.settings.backgroundOpacity ?? bar.backgroundOpacity,
                 range: 0 ... 1,
@@ -24,7 +24,7 @@ extension ShellDesktopBarInspector {
                 format: { "\(Int($0 * 100))%" }
             )
             SettingsSliderRow(
-                label: "Inactive Icon Opacity",
+                label: String(ui: "Inactive Icon Opacity"),
                 value: binding(
                     "inactiveIconOpacity",
                     value: style?.settings.inactiveIconOpacity ?? bar.inactiveIconOpacity ?? 0.5,
@@ -33,7 +33,7 @@ extension ShellDesktopBarInspector {
                 range: 0 ... 1, step: 0.05,
                 valueText: "\(Int((editor.pending(editor.barTarget("inactiveIconOpacity"), as: Double.self) ?? style?.settings.inactiveIconOpacity ?? bar.inactiveIconOpacity ?? 0.5) * 100))%",
                 resetAction: { editor.set(Optional<Double>.none, key: "inactiveIconOpacity") },
-                resetHelp: "Reset to Style Defaults"
+                resetHelp: String(ui: "Reset to Style Defaults")
             )
             .help("Opacity of app icons that are not focused")
             Toggle("Transparent Background", isOn: binding(
@@ -91,13 +91,13 @@ extension ShellDesktopBarInspector {
                     }
                     let fps = editor.pending(editor.barTarget("fps", table: "barShader"), as: Int.self) ?? shader.fps
                     SettingsSliderRow(
-                        label: "Frame Rate",
+                        label: String(ui: "Frame Rate"),
                         value: Binding(
                             get: { Double(fps) },
                             set: { editor.set(Int($0), key: "fps", table: "barShader", continuous: true) }
                         ),
                         range: 0 ... 60, step: 1,
-                        valueText: fps == 0 ? "Still" : "\(fps) fps"
+                        valueText: fps == 0 ? String(ui: "Still") : "\(fps) fps"
                     )
                     SettingsCaption(
                         "Lower frame rates reduce effect rendering. Zero keeps a still background."

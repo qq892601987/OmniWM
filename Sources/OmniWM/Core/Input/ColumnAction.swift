@@ -18,13 +18,13 @@ enum ColumnAction: Equatable, Hashable {
 extension ColumnAction {
     func actionDisplayName() -> String {
         switch self {
-        case let .moveToWorkspace(idx): "Move Focused Column to Workspace \(idx + 1)"
-        case .moveToWorkspaceUp: "Move Focused Column to Workspace Up"
-        case .moveToWorkspaceDown: "Move Focused Column to Workspace Down"
-        case .moveToFirst: "Move Focused Column to First Position"
-        case .moveToLast: "Move Focused Column to Last Position"
-        case let .moveToIndex(idx): "Move Focused Column to Position \(idx)"
-        case .toggleTabbed: "Toggle Tabbed Mode for Focused Column"
+        case let .moveToWorkspace(idx): String(ui: "Move Focused Column to Workspace \(idx + 1)")
+        case .moveToWorkspaceUp: String(ui: "Move Focused Column to Workspace Up")
+        case .moveToWorkspaceDown: String(ui: "Move Focused Column to Workspace Down")
+        case .moveToFirst: String(ui: "Move Focused Column to First Position")
+        case .moveToLast: String(ui: "Move Focused Column to Last Position")
+        case let .moveToIndex(idx): String(ui: "Move Focused Column to Position \(idx)")
+        case .toggleTabbed: String(ui: "Toggle Tabbed Mode for Focused Column")
         }
     }
 

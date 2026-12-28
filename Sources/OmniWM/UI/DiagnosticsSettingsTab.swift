@@ -14,11 +14,11 @@ enum DiagnosticsActionStatus: Equatable {
 func diagnosticsRecordingStartStatus(for outcome: TraceCaptureOutcome) -> DiagnosticsActionStatus {
     switch outcome {
     case .started:
-        .success("Recording started")
+        .success(String(ui: "Recording started"))
     case .noChange:
-        .failure("A recording is already running")
+        .failure(String(ui: "A recording is already running"))
     case .stopped:
-        .failure("Unexpected recording state")
+        .failure(String(ui: "Unexpected recording state"))
     case let .writeFailed(reason):
         .failure(reason)
     }
@@ -26,12 +26,12 @@ func diagnosticsRecordingStartStatus(for outcome: TraceCaptureOutcome) -> Diagno
 
 func privateAPIProbePresentationStatus(for report: PrivateAPIProbeReport) -> DiagnosticsActionStatus {
     let failures = report.selfTests.filter { $0.outcome == .failed }.count
-    let checks = "\(report.selfTests.count) checks, \(failures) failures"
+    let checks = String(ui: "\(report.selfTests.count) checks, \(failures) failures")
     guard let foreign = report.foreign else {
         return .failure(
             failures == 0
-                ? "Inconclusive: \(checks) · no unmanaged foreign window probed"
-                : "\(checks) · no unmanaged foreign window probed"
+                ? String(ui: "Inconclusive: \(checks) · no unmanaged foreign window probed")
+                : String(ui: "\(checks) · no unmanaged foreign window probed")
         )
     }
     let moved = foreign.skylightMoved ? "yes" : "no"
@@ -44,7 +44,7 @@ func privateAPIProbePresentationStatus(for report: PrivateAPIProbeReport) -> Dia
     case .works where foreign.skylightMoved && foreign.restored:
         return .success("\(checks) · \(foreignResult)")
     case .inconclusive:
-        return .failure("Inconclusive: \(checks) · \(foreignResult)")
+        return .failure(String(ui: "Inconclusive: \(checks) · \(foreignResult)"))
     case .works,
          .failed:
         return .failure("\(checks) · \(foreignResult)")
@@ -89,8 +89,8 @@ struct DiagnosticsSettingsTab: View {
             NSWorkspace.shared.activateFileViewerSelecting([artifact.url])
             traceStatus = .success(
                 artifact.profile == .performance
-                    ? "Performance capture saved \(artifact.url.lastPathComponent)"
-                    : "Recording saved \(artifact.url.lastPathComponent)"
+                    ? String(ui: "Performance capture saved \(artifact.url.lastPathComponent)")
+                    : String(ui: "Recording saved \(artifact.url.lastPathComponent)")
             )
             reloadToken += 1
         }
@@ -250,11 +250,11 @@ struct DiagnosticsSettingsTab: View {
             case .stopped:
                 break
             case let .writeFailed(reason):
-                traceStatus = .failure("Failed to write the recording: \(reason)")
+                traceStatus = .failure(String(ui: "Failed to write the recording: \(reason)"))
             case .noChange:
-                traceStatus = .failure("No recording is running")
+                traceStatus = .failure(String(ui: "No recording is running"))
             case .started:
-                traceStatus = .failure("Unexpected recording state")
+                traceStatus = .failure(String(ui: "Unexpected recording state"))
             }
         }
     }
@@ -278,11 +278,11 @@ struct DiagnosticsSettingsTab: View {
             case .stopped:
                 break
             case let .writeFailed(reason):
-                traceStatus = .failure("Failed to write the performance capture: \(reason)")
+                traceStatus = .failure(String(ui: "Failed to write the performance capture: \(reason)"))
             case .noChange:
-                traceStatus = .failure("No performance capture is running")
+                traceStatus = .failure(String(ui: "No performance capture is running"))
             case .started:
-                traceStatus = .failure("Unexpected capture state")
+                traceStatus = .failure(String(ui: "Unexpected capture state"))
             }
         }
     }

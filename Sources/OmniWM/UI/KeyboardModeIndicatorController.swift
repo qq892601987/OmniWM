@@ -194,11 +194,11 @@ struct KeyboardModeIndicatorView: View {
 
     private var title: String {
         switch kind {
-        case .paused: "Shortcuts paused"
-        case .prefix: "Prefix · Escape cancels"
+        case .paused: String(ui: "Shortcuts paused")
+        case .prefix: String(ui: "Prefix · Escape cancels")
         case .normal,
-             .window: "Window mode · Escape exits"
-        case .named: "\(name ?? "Key mode") · Escape exits"
+             .window: String(ui: "Window mode · Escape exits")
+        case .named: String(ui: "\(name ?? String(ui: "Key mode")) · Escape exits")
         }
     }
 

@@ -18,7 +18,7 @@ struct MonitorDisplayLabel: Equatable {
 
     var accessibilityName: String {
         if let duplicateIndex {
-            return "\(name), duplicate \(duplicateIndex)"
+            return String(ui: "\(name), duplicate \(duplicateIndex)")
         }
         return name
     }
@@ -32,11 +32,15 @@ enum MonitorSettingsTabModel {
 
         var explanation: String {
             switch self {
-            case .exact: "This map is saved for the connected displays. Changes update only this map."
+            case .exact: String(ui: "This map is saved for the connected displays. Changes update only this map.")
             case .inherited:
-                "This map was saved with more displays connected. Editing or resetting it saves one of its own for the displays connected now."
+                String(
+                    ui: "This map was saved with more displays connected. Editing or resetting it saves one of its own for the displays connected now."
+                )
             case .macOS:
-                "No saved map covers the connected displays, so this shows your desk. Moving a display saves a map for them."
+                String(
+                    ui: "No saved map covers the connected displays, so this shows your desk. Moving a display saves a map for them."
+                )
             }
         }
     }
@@ -57,16 +61,16 @@ enum MonitorSettingsTabModel {
         ) -> [(direction: String, name: String)] {
             guard let selected else { return [] }
             let directions: [(String, Direction)] = [
-                ("Left", .left),
-                ("Right", .right),
-                ("Up", .up),
-                ("Down", .down)
+                (String(ui: "Left"), .left),
+                (String(ui: "Right"), .right),
+                (String(ui: "Up"), .up),
+                (String(ui: "Down"), .down)
             ]
             let grid = MonitorRouting.Grid(layout: settings, monitors: monitors)
             return directions.map { label, direction in
                 guard case let .monitor(neighbor)? = grid?.adjacent(
                     from: selected, direction: direction, wrapAround: false
-                ) else { return (label, "None") }
+                ) else { return (label, String(ui: "None")) }
                 return (label, labels[neighbor.id]?.numberedName ?? neighbor.name)
             }
         }
@@ -160,8 +164,8 @@ enum MonitorSettingsTabModel {
 extension Monitor.Orientation {
     var displayName: String {
         switch self {
-        case .horizontal: "Horizontal"
-        case .vertical: "Vertical"
+        case .horizontal: String(ui: "Horizontal")
+        case .vertical: String(ui: "Vertical")
         }
     }
 }

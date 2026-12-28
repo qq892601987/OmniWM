@@ -38,7 +38,7 @@ final class CommunityWindowController {
         if let openApp { catalog.openApp = openApp }
         if let flexRuntime { catalog.flexRuntime = flexRuntime }
         presenter.present(
-            title: "Community",
+            title: String(ui: "Community"),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             contentSize: NSSize(width: 980, height: 640),
             minSize: NSSize(width: 760, height: 480),

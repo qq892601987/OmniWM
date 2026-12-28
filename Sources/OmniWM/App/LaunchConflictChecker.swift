@@ -29,7 +29,7 @@ enum ConflictingWindowManager: CaseIterable, Equatable {
     var displayName: String {
         switch self {
         case .omniWM:
-            "Another OmniWM instance"
+            String(ui: "Another OmniWM instance")
         case .aeroSpace:
             "AeroSpace"
         case .amethyst:

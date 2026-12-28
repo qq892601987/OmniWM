@@ -8,7 +8,10 @@ import QuartzCore
 final class OverviewLayerRenderer {
     typealias Colors = OverviewRenderStyle.Colors
     typealias Metrics = OverviewRenderStyle.Metrics
-    static let searchPlaceholder = "Type to search…"
+    static var searchPlaceholder: String {
+        String(ui: "Type to search…")
+    }
+
     static let closeRevealKey = "overview.closeReveal"
 
     let root = CALayer()

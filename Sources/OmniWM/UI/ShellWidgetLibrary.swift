@@ -135,7 +135,7 @@ struct ShellWidgetLibrary: View {
         if let problem = entry.problem { return problem }
         guard case .drawer = target else { return nil }
         return switch panel {
-        case .missing: "No panel"
+        case .missing: String(ui: "No panel")
         case let .failed(problem): problem
         default: nil
         }

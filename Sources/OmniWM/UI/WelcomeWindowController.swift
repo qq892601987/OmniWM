@@ -10,8 +10,8 @@ enum WelcomeReason {
 
     var primaryActionTitle: String {
         switch self {
-        case .firstRun: "Get Started"
-        case .reopened: "Done"
+        case .firstRun: String(ui: "Get Started")
+        case .reopened: String(ui: "Done")
         }
     }
 }
@@ -38,10 +38,10 @@ enum WelcomeFeature: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .barMenus: "Bar Menus"
-        case .commandPalette: "Command Palette"
-        case .quakeTerminal: "Quake Terminal"
-        case .widgetPermissions: "Widget Permissions"
+        case .barMenus: String(ui: "Bar Menus")
+        case .commandPalette: String(ui: "Command Palette")
+        case .quakeTerminal: String(ui: "Quake Terminal")
+        case .widgetPermissions: String(ui: "Widget Permissions")
         }
     }
 
@@ -56,10 +56,10 @@ enum WelcomeFeature: CaseIterable, Identifiable {
 
     var actionTitle: String {
         switch self {
-        case .barMenus: "Read Guide"
-        case .commandPalette: "Keyboard Shortcuts…"
-        case .quakeTerminal: "Quake Terminal Settings…"
-        case .widgetPermissions: "Network & Permissions…"
+        case .barMenus: String(ui: "Read Guide")
+        case .commandPalette: String(ui: "Keyboard Shortcuts…")
+        case .quakeTerminal: String(ui: "Quake Terminal Settings…")
+        case .widgetPermissions: String(ui: "Network & Permissions…")
         }
     }
 
@@ -100,29 +100,35 @@ enum WelcomeFeature: CaseIterable, Identifiable {
             return trigger.isUnassigned ? .unassigned(text) : .assigned(text)
         }
         let tryIt: String? = if case let .assigned(text) = shortcut {
-            "Press \(text) to try it now."
+            String(ui: "Press \(text) to try it now.")
         } else {
             nil
         }
         let detail = switch self {
         case .barMenus where !barEnabled:
-            "Menu Anywhere opens the active app’s menus at the pointer."
+            String(ui: "Menu Anywhere opens the active app’s menus at the pointer.")
         case .barMenus where tryIt == nil:
-            "The Apple button on the bar opens the Apple menu, and the app name opens that app's menus. Menu Anywhere opens them at the pointer."
+            String(
+                ui: "The Apple button on the bar opens the Apple menu, and the app name opens that app's menus. Menu Anywhere opens them at the pointer."
+            )
         case .barMenus:
-            "The Apple button on the bar opens the Apple menu, and the app name opens that app's menus. Menu Anywhere opens them at the pointer; try it in another app."
+            String(
+                ui: "The Apple button on the bar opens the Apple menu, and the app name opens that app's menus. Menu Anywhere opens them at the pointer; try it in another app."
+            )
         case .commandPalette:
             sentences(
-                "Search windows, apps, files, the clipboard, app menus and OmniWM commands.",
+                String(ui: "Search windows, apps, files, the clipboard, app menus and OmniWM commands."),
                 tryIt
             )
         case .quakeTerminal:
             sentences(
-                "A terminal that drops down over any app, on any Space. Choose Ghostty, Kitty or foot.",
-                quakeEnabled ? tryIt : "Turn it on in Quake Terminal Settings."
+                String(ui: "A terminal that drops down over any app, on any Space. Choose Ghostty, Kitty or foot."),
+                quakeEnabled ? tryIt : String(ui: "Turn it on in Quake Terminal Settings.")
             )
         case .widgetPermissions:
-            "Widgets ask the first time they contact a server, and programs ask before they run. Weather and Lyrics have their own switches."
+            String(
+                ui: "Widgets ask the first time they contact a server, and programs ask before they run. Weather and Lyrics have their own switches."
+            )
         }
         return WelcomeFeatureContent(shortcut: shortcut, detail: detail)
     }
@@ -165,7 +171,7 @@ final class WelcomeWindowController {
         }
         let styleMask: NSWindow.StyleMask = [.titled, .closable, .resizable]
         presenter.present(
-            title: "Welcome to OmniWM",
+            title: String(ui: "Welcome to OmniWM"),
             styleMask: styleMask,
             contentSize: WelcomeView.minimumSize,
             minSize: NSWindow.frameRect(
@@ -250,9 +256,9 @@ struct WelcomeView: View {
 
     private var title: String {
         switch step {
-        case .system: "Check Your Mac"
-        case .setup: "Choose a starting setup"
-        case .tour: "Try OmniWM"
+        case .system: String(ui: "Check Your Mac")
+        case .setup: String(ui: "Choose a starting setup")
+        case .tour: String(ui: "Try OmniWM")
         }
     }
 
@@ -383,12 +389,12 @@ struct WelcomeView: View {
 
     private func trySetupPrompt(_ bindings: [HotkeyBinding]) -> String? {
         if setup.preset.mouseFirst {
-            return "Try dragging a tiled window by its title bar in another app."
+            return String(ui: "Try dragging a tiled window by its title bar in another app.")
         }
         guard let trigger = bindings.first(where: { $0.command == .focus(.left) && !$0.binding.isUnassigned })?.binding
         else { return nil }
         let shortcut = HotkeySettingsDisplayModel.displayString(for: trigger)
-        return "With tiled windows in front, press \(shortcut) to focus the window to the left."
+        return String(ui: "With tiled windows in front, press \(shortcut) to focus the window to the left.")
     }
 
     private var setupForm: some View {
